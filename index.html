@@ -855,6 +855,107 @@ body.theme-light .home-clock{background:linear-gradient(135deg,#e6f6fb,#e4faf3) 
 .hm-b .menu-card:nth-child(1){--mc:#ef476f; animation-delay:.22s;} .hm-b .menu-card:nth-child(2){--mc:#ffb703; animation-delay:.27s;} .hm-b .menu-card:nth-child(3){--mc:#2ec4b6; animation-delay:.32s;} .hm-b .menu-card:nth-child(4){--mc:#ff66c4; animation-delay:.37s;}
 @keyframes hmIn{from{opacity:0; transform:translateY(14px) scale(.96);} to{opacity:1; transform:none;}}
 @media (prefers-reduced-motion: reduce){ #screen-home .menu-card{animation:none;} }
+
+/* ===== Listes : titre + style + clé sur une ligne, le reste en dessous ===== */
+.song-list{gap:10px;}
+.song-item{flex-direction:column; align-items:stretch; justify-content:flex-start; gap:4px; padding:8px 10px;}
+.sl1{display:flex; align-items:center; gap:8px; height:1cm; min-width:0;}
+.song-item .sl1 .st{flex:1; min-width:0; font-size:1.15rem; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.sl1 .sty{flex:none; max-width:24%; font-size:.7rem; color:var(--text-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.song-item .sl1 .key-badge{flex:none; font-size:.9rem; padding:4px 10px;}
+.sl2:empty{display:none;}
+.sl2{font-size:.75rem; color:var(--text-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.sl3{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.sl3 > :only-child{margin-left:auto;}
+.sl3 .song-chips{margin-top:0; flex:1; min-width:0;}
+.song-open{cursor:pointer; min-width:0;}
+.medley-add-btn{flex:none; min-width:48px; min-height:44px; font-size:1.2rem;}
+.song-check{width:26px; height:26px; margin:0;}
+.song-item .rep-badge{min-height:40px;}
+.song-item .mm-order{justify-content:flex-end; gap:8px;}
+.song-item .mm-order .icon-btn{min-width:48px; min-height:44px;}
+#mymedleys-list .song-item{flex-direction:row; align-items:center; justify-content:space-between;}
+#mymedleys-list .st{font-size:1.25rem;}
+.mm-item{align-items:stretch !important;}
+/* ===== Bandeau bleu masqué : bouton accueil rangé en bas ===== */
+.screen .topbar{position:static; z-index:21; min-height:0; height:0; padding:0; margin-top:0; margin-bottom:12px; background:none; border:none; box-shadow:none;}
+.screen .topbar > :not(.home-btn:last-child){display:none;}
+.screen:not(#screen-home)::after{content:""; position:fixed; left:0; right:0; bottom:0; height:calc(60px + var(--safe-bottom)); background:var(--bg); border-top:1px solid var(--border); z-index:20;}
+.screen .topbar .home-btn:last-child{position:fixed; bottom:calc(6px + var(--safe-bottom)); left:50%; transform:translateX(-50%); z-index:21; background:#0f6e8c; border:none;}
+.screen .save-bar{bottom:calc(70px + var(--safe-bottom));}
+
+/* ===== Cartes compactes en 2 lignes ===== */
+#allsongs-list, #songsbystyle-list, #repetition-list, #search-results-list{margin-left:-12px; margin-right:-12px;}
+.song-list{gap:7px;}
+.song-item{flex-direction:row; flex-wrap:wrap; align-items:center; gap:0 8px; padding:4px 8px 6px 10px; min-height:0; border-left-width:5px;}
+.song-item > .sl1{flex:0 0 100%;}
+.song-item > .sl2{flex:1 1 0; min-width:0; font-size:.78rem;}
+.song-item > .sl3{flex:none; margin-left:auto; gap:6px;}
+.song-item .sl1 .sty{max-width:28%;}
+.song-item .sl1 .key-badge{min-width:34px; text-align:center; padding:3px 8px;}
+.song-item > .song-open{flex:0 0 100%;}
+.song-item > .mm-order{margin-left:auto; width:auto !important;}
+.song-item .sl3 .song-chips{flex:none; flex-wrap:nowrap; gap:6px;}
+.song-item .sl3 .lang-btn, .song-item .sl3 .rep-badge, .song-item .sl3 .medley-add-btn{
+  flex:none; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; align-content:center; gap:3px;
+  width:42px; min-width:42px; height:40px; min-height:40px; padding:0; border-radius:10px;
+  background:var(--card2); border:1px solid var(--border); font-size:1rem; overflow:hidden;
+}
+.song-item .sl3 .lang-pill{width:11px; height:11px; padding:0; border:none; font-size:0; background:var(--lc, #888);}
+.song-item .sl3 .lang-pill.empty{width:auto; height:auto; background:none; font-size:0;}
+.song-item .sl3 .lang-pill.empty::before{content:"🌍"; font-size:1rem;}
+.song-item .sl3 .rep-badge{font-size:0;}
+.song-item .sl3 .rep-badge::before{font-size:.9rem;}
+.song-item .sl3 .rep-badge.rep-torepeat::before{content:"🔴";}
+.song-item .sl3 .rep-badge.rep-acquired::before{content:"🟢";}
+.song-item .sl3 .song-check{width:24px; height:24px; margin:0 4px 0 0;}
+
+/* ===== v4 : cartes chansons compactes — L1 titre + clé · L2 répétition · langue · boutons ===== */
+.sty-sub{display:none;}
+#allsongs-list .sty-sub, #songsbystyle-list .sty-sub, #repetition-list .sty-sub, #search-results-list .sty-sub{display:inline;}
+#allsongs-list .song-item, #songsbystyle-list .song-item, #repetition-list .song-item, #search-results-list .song-item{
+  display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; gap:2px 6px;
+  padding:5px 8px 5px 10px; background-color:#16232b; border-color:rgba(255,255,255,.12); color:#fff;
+}
+#allsongs-list .sl1, #songsbystyle-list .sl1, #repetition-list .sl1, #search-results-list .sl1{
+  flex:0 0 100%; height:auto; min-height:0; gap:10px; align-items:center;
+}
+#allsongs-list .sl1 .st, #songsbystyle-list .sl1 .st, #repetition-list .sl1 .st, #search-results-list .sl1 .st{
+  flex:1 1 0; min-width:0; white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:anywhere;
+  font-size:1.2rem; line-height:1.15; font-weight:800; color:#fff !important; opacity:1 !important; text-shadow:none;
+}
+#allsongs-list .sl1 .sty, #songsbystyle-list .sl1 .sty, #repetition-list .sl1 .sty, #search-results-list .sl1 .sty{display:none;}
+#allsongs-list .song-item .sl1 .key-badge, #songsbystyle-list .song-item .sl1 .key-badge, #repetition-list .song-item .sl1 .key-badge, #search-results-list .song-item .sl1 .key-badge{
+  flex:none; font-family:'Baloo 2',sans-serif; font-weight:800; font-size:1.5rem; line-height:1.1;
+  min-width:46px; padding:2px 10px; border-radius:12px; text-align:center;
+  background:rgba(255,255,255,.12); color:#7ef0d6; border:1px solid rgba(255,255,255,.28);
+}
+/* ligne 2 : on aplatit sl3 et song-chips pour tout aligner sur une seule bande */
+#allsongs-list .sl3, #songsbystyle-list .sl3, #repetition-list .sl3, #search-results-list .sl3,
+#allsongs-list .sl3 .song-chips, #songsbystyle-list .sl3 .song-chips, #repetition-list .sl3 .song-chips, #search-results-list .sl3 .song-chips{display:contents;}
+#allsongs-list .rep-badge, #songsbystyle-list .rep-badge, #repetition-list .rep-badge, #search-results-list .rep-badge{
+  order:1; width:34px; min-width:34px; height:30px; min-height:30px; padding:0; margin:0;
+  background:none; border:none; box-shadow:none; border-radius:8px;
+}
+#allsongs-list .rep-badge::before, #songsbystyle-list .rep-badge::before, #repetition-list .rep-badge::before, #search-results-list .rep-badge::before{font-size:1.3rem;}
+#allsongs-list .lang-btn, #songsbystyle-list .lang-btn, #repetition-list .lang-btn, #search-results-list .lang-btn{
+  order:2; flex:none; width:auto; min-width:0; height:auto; min-height:0; padding:0; background:none; border:none;
+  display:flex; flex-wrap:nowrap; gap:4px; overflow:visible;
+}
+#allsongs-list .lang-pill, #songsbystyle-list .lang-pill, #repetition-list .lang-pill, #search-results-list .lang-pill{
+  width:auto; height:auto; padding:2px 9px; font-size:.72rem; line-height:1.2; color:#fff; white-space:nowrap;
+}
+#allsongs-list .lang-pill.empty, #songsbystyle-list .lang-pill.empty, #repetition-list .lang-pill.empty, #search-results-list .lang-pill.empty{
+  font-size:.72rem; color:#b4c3c0; border-color:rgba(255,255,255,.3); background:none;
+}
+#allsongs-list .lang-pill.empty::before, #songsbystyle-list .lang-pill.empty::before, #repetition-list .lang-pill.empty::before, #search-results-list .lang-pill.empty::before{content:none;}
+#allsongs-list .song-item > .sl2, #songsbystyle-list .song-item > .sl2, #repetition-list .song-item > .sl2, #search-results-list .song-item > .sl2{
+  order:3; flex:1 1 0; min-width:0; font-size:.7rem; color:#b4c3c0; text-align:left; padding-left:4px;
+}
+#allsongs-list .medley-add-btn, #songsbystyle-list .medley-add-btn, #repetition-list .medley-add-btn, #search-results-list .medley-add-btn{
+  order:4; margin-left:auto; width:36px; min-width:36px; height:30px; min-height:30px; font-size:1.05rem; border-radius:8px;
+  background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2);
+}
 </style>
 </head>
 <body class="theme-light">
@@ -1212,7 +1313,6 @@ body.theme-light .home-clock{background:linear-gradient(135deg,#e6f6fb,#e4faf3) 
       <div class="field tempo-row"><label>🥁 Tempo</label><input type="text" id="allsongs-tempo" inputmode="numeric" maxlength="3" placeholder="Ex : 120" oninput="cleanTempoInput(this); renderAllSongs()"></div>
       <div class="section-label" style="justify-content:space-between;">
         <span>🎶 <span id="allsongs-count"></span></span>
-        <button class="btn btn-secondary btn-sm" onclick="resetSungSongs()">↺ Réinitialiser</button>
       </div>
       <button class="btn btn-secondary btn-full" style="margin-bottom:14px;" onclick="goto('mychansons')">🎵 Parcourir par style</button>
       <div class="song-tools" id="allsongs-tools"></div>
@@ -2974,6 +3074,19 @@ function isRecentImport(c){
 function songTitleHtml(c){
   return `<div class="st${isRecentImport(c)?' recent-import':''}${c.sung?' sung':''}">${esc(c.title)}</div>`;
 }
+/* Ligne 1 : titre + style + clé ; ligne 2 : artiste en petit */
+function songHeadHtml(c, o){
+  o = o || {};
+  const st = styleById(c.styleId);
+  const cls = 'st' + (o.done===undefined ? (isRecentImport(c)?' recent-import':'') + (c.sung?' sung':'') : (o.done?' sung':''));
+  const sub = [st ? '<span class="sty-sub">'+st.emoji+' '+esc(st.name)+'</span>' : '', c.artist ? esc(c.artist) : '', c.tempo ? '🥁 '+esc(String(c.tempo)) : '', o.extra || ''].filter(Boolean).join(' · ');
+  return '<div class="sl1">' + (o.lead||'') +
+    '<div class="'+cls+'">' + (o.num ? o.num+'. ' : '') + esc(c.title) + '</div>' +
+    (st ? '<span class="sty">'+st.emoji+' '+esc(st.name)+'</span>' : '') +
+    (c.key ? '<span class="key-badge">'+esc(c.key)+'</span>' : '') +
+    '</div><div class="sl2">' + sub + '</div>';
+}
+function songFootHtml(c){ return '<div class="sl3">' + songChipsHtml(c) + medleyBtnHtml(c) + '</div>'; }
 function songCheckboxHtml(c){
   return `<input type="checkbox" class="song-check" ${c.sung?'checked':''} onclick="event.stopPropagation(); toggleSongSung('${c.id}')" title="Déjà chantée">`;
 }
@@ -3040,10 +3153,8 @@ function renderRepetition(){
     const acquired = false;
     const meta = [st? st.emoji+' '+st.name : null, c.artist || null, c.tempo ? '🥁 '+c.tempo : null].filter(Boolean).join(' · ');
     return `<div class="song-item rep-item ${acquired?'rep-acquired':''}" onclick="openSong('${c.id}', null, ${repPlaylist})" style="--sc:${songColor(c)};">
-      <div style="display:flex;align-items:center;gap:10px; min-width:0;">
-        <div style="min-width:0;">${songTitleHtml(c)}<div style="font-size:.78rem;color:var(--text-dim);">${meta||'—'}</div></div>
-      </div>
-      ${repBadgeHtml(c)}
+      ${songHeadHtml(c)}
+      <div class="sl3">${repBadgeHtml(c)}</div>
     </div>`;
   }).join('');
 }
@@ -3171,11 +3282,8 @@ function renderRepProgramList(){
     const done = p.doneIds.includes(c.id);
     const meta = [st? st.emoji+' '+st.name : null, c.artist || null].filter(Boolean).join(' · ');
     return `<div class="song-item" onclick="openSong('${c.id}', null, ${progPlaylist})" style="--sc:${songColor(c)};">
-      <div style="display:flex;align-items:center;gap:10px; min-width:0;">
-        <input type="checkbox" class="song-check" ${done?'checked':''} onclick="event.stopPropagation(); toggleRepProgramDone('${c.id}')" title="Fait aujourd'hui">
-        <div style="min-width:0;"><div class="st${done?' sung':''}">${i+1}. ${esc(c.title)}</div><div style="font-size:.78rem;color:var(--text-dim);">${meta||'—'}</div></div>
-      </div>
-      ${repBadgeHtml(c)}
+      ${songHeadHtml(c, {num:i+1, done:done, lead:`<input type="checkbox" class="song-check" ${done?'checked':''} onclick="event.stopPropagation(); toggleRepProgramDone('${c.id}')" title="Fait aujourd'hui">`})}
+      <div class="sl3">${repBadgeHtml(c)}</div>
     </div>`;
   }).join('');
 }
@@ -3238,11 +3346,8 @@ function onSearch(){
     const inTitleOrArtist = titleHit.has(c.id);
     const meta = [st? st.emoji+' '+st.name : null, c.artist || null, c.tempo ? '🥁 '+c.tempo : null].filter(Boolean).join(' · ');
     return `<div class="song-item" onclick="openSong('${c.id}', null, ${searchPlaylist})" style="--sc:${songColor(c)};">
-      <div style="display:flex;align-items:center;gap:10px;">
-        ${songCheckboxHtml(c)}
-        <div>${songTitleHtml(c)}<div style="font-size:.78rem;color:var(--text-dim);">${meta||'—'}${inTitleOrArtist?'':' · trouvé dans les paroles'}</div>${songChipsHtml(c)}</div>
-      </div>
-      ${songRightHtml(c)}
+      ${songHeadHtml(c, {extra:inTitleOrArtist?'':'trouvé dans les paroles'})}
+      ${songFootHtml(c)}
     </div>`;
   }).join('');
 }
@@ -3264,11 +3369,8 @@ function renderSongsByStyle(){
   const stylePlaylist = idsToJsArray(songs.map(c=>c.id));
   list.innerHTML = songs.map(c=>`
     <div class="song-item" onclick="openSong('${c.id}', null, ${stylePlaylist})" style="--sc:${songColor(c)};">
-      <div style="display:flex;align-items:center;gap:10px;">
-        ${songCheckboxHtml(c)}
-        <div>${songTitleHtml(c)}${c.artist?`<div style="font-size:.78rem;color:var(--text-dim);">${esc(c.artist)}</div>`:''}${songChipsHtml(c)}</div>
-      </div>
-      ${songRightHtml(c)}
+      ${songHeadHtml(c)}
+      ${songFootHtml(c)}
     </div>`).join('');
 }
 
@@ -3303,11 +3405,8 @@ function renderAllSongs(){
     const inTitleOrArtist = !nq || (titleHit && titleHit.has(c.id));
     const meta = [st? st.emoji+' '+st.name : null, c.artist || null, c.tempo ? '🥁 '+c.tempo : null].filter(Boolean).join(' · ');
     return `<div class="song-item" onclick="openSong('${c.id}', null, ${allSongsPlaylist})" style="--sc:${songColor(c)};">
-      <div style="display:flex;align-items:center;gap:10px;">
-        ${songCheckboxHtml(c)}
-        <div>${songTitleHtml(c)}<div style="font-size:.78rem;color:var(--text-dim);">${meta||'—'}${inTitleOrArtist?'':' · trouvé dans les paroles'}</div>${songChipsHtml(c)}</div>
-      </div>
-      ${songRightHtml(c)}
+      ${songHeadHtml(c, {extra:inTitleOrArtist?'':'trouvé dans les paroles'})}
+      ${songFootHtml(c)}
     </div>`;
   }).join('');
 }
@@ -3465,8 +3564,8 @@ function renderMedleyHistory(){
     if(!c) return '';
     const st = styleById(c.styleId);
     return `<div class="song-item" onclick="openSong('${c.id}', 'medley', ${historyPlaylist})" style="--sc:${songColor(c)};">
-      <div>${songTitleHtml(c)}<div style="font-size:.78rem;color:var(--text-dim);">${st? st.emoji+' '+esc(st.name):'—'}${c.artist? ' · '+esc(c.artist):''}</div></div>
-      ${songRightHtml(c)}
+      ${songHeadHtml(c)}
+      <div class="sl3">${medleyBtnHtml(c)}</div>
     </div>`;
   }).join('');
 }
@@ -3490,8 +3589,7 @@ function renderMedleyStatus(){
       if(!c) return '';
       const st = styleById(c.styleId);
       return `<div class="song-item" style="--sc:${songColor(c)}; cursor:pointer;" onclick="openSong('${c.id}', 'medley', ${pendingPlaylist})">
-        <div>${songTitleHtml(c)}<div style="font-size:.78rem;color:var(--text-dim);">${st? st.emoji+' '+esc(st.name):'—'}${c.artist? ' · '+esc(c.artist):''}${c.tempo? ' · 🥁 '+c.tempo:''}</div></div>
-        <div class="key-badge">${c.key}</div>
+        ${songHeadHtml(c)}
       </div>`;
     }).join('');
   } else {
@@ -3517,8 +3615,8 @@ function onMedleySongSearch(){
     const st = styleById(c.styleId);
     const already = medleyPendingIds.includes(c.id);
     return `<div class="song-item" style="--sc:${songColor(c)}; cursor:pointer; margin-top:8px;" onclick="addSongToMedleyPending('${c.id}')">
-      <div>${songTitleHtml(c)}<div style="font-size:.78rem;color:var(--text-dim);">${st? st.emoji+' '+esc(st.name):'—'}${c.artist? ' · '+esc(c.artist):''}${c.tempo? ' · 🥁 '+c.tempo:''}</div></div>
-      <div class="key-badge">${already? '✓ ajoutée' : '➕ ajouter'}</div>
+      ${songHeadHtml(c)}
+      <div class="sl3"><div class="key-badge">${already? '✓ ajoutée' : '➕ ajouter'}</div></div>
     </div>`;
   }).join('');
 }
@@ -3791,11 +3889,7 @@ function mmRenderSelected(){
   list.innerHTML = mmSel.map((id,i)=>{
     const c = songById(id); if(!c) return '';
     return `<div class="song-item" style="margin-bottom:6px; padding:10px 12px;">
-      <div class="key-badge" style="background:var(--accent); color:var(--bg); margin-right:10px;">${i+1}</div>
-      <div style="cursor:pointer; flex:1; min-width:0;" onclick="openSong('${c.id}', 'medley', ${pl})">
-        ${songTitleHtml(c)}
-        <div style="font-size:.76rem;color:var(--text-dim);">${c.artist? esc(c.artist)+' · ':''}${c.key}${c.tempo? ' · 🥁 '+c.tempo:''}</div>
-      </div>
+      <div class="song-open" onclick="openSong('${c.id}', 'medley', ${pl})">${songHeadHtml(c, {num:i+1})}</div>
       <div class="mm-order">
         <button class="icon-btn" onclick="mmMove('${c.id}',-1)">▲</button>
         <button class="icon-btn" onclick="mmMove('${c.id}',1)">▼</button>
@@ -3823,9 +3917,7 @@ function mmRenderList(){
     const sel = idx !== -1;
     const st = styleById(c.styleId);
     return `<div class="song-item mm-item${sel?' sel':''}" onclick="mmToggle('${c.id}')" style="--sc:${songColor(c)};">
-      <div class="mm-check">${sel? (idx+1) : ''}</div>
-      <div class="mm-body">${songTitleHtml(c)}<div style="font-size:.78rem;color:var(--text-dim);">${st? st.emoji+' '+esc(st.name):'—'}${c.artist? ' · '+esc(c.artist):''}${c.tempo? ' · 🥁 '+c.tempo:''}</div></div>
-      <div class="key-badge">${c.key||''}</div>
+      ${songHeadHtml(c, {lead:`<div class="mm-check">${sel? (idx+1) : ''}</div>`})}
     </div>`;
   }).join('');
 }
@@ -4089,11 +4181,7 @@ function renderMedleyDetail(){
     if(!c) return '';
     const st = styleById(c.styleId);
     return `<div class="song-item">
-      <div class="key-badge" style="background:var(--accent); color:var(--bg); margin-right:10px;">${i+1}</div>
-      <div style="cursor:pointer; flex:1; min-width:0;" onclick="openSong('${c.id}', 'medley-detail', ${medleyDetailPlaylist})">
-        ${songTitleHtml(c)}
-        <div style="font-size:.78rem;color:var(--text-dim);">${st? st.emoji+' '+esc(st.name):'—'}${c.artist? ' · '+esc(c.artist):''} · ${c.key}</div>
-      </div>
+      <div class="song-open" onclick="openSong('${c.id}', 'medley-detail', ${medleyDetailPlaylist})">${songHeadHtml(c, {num:i+1})}</div>
       <div class="mm-order">
         <button class="icon-btn" onclick="moveSongInMedleyDetail('${c.id}',-1)">▲</button>
         <button class="icon-btn" onclick="moveSongInMedleyDetail('${c.id}',1)">▼</button>
@@ -4256,10 +4344,7 @@ function renderMonChoixSelectedList(){
     const c = songById(id);
     if(!c) return '';
     return `<div class="song-item">
-      <div style="cursor:pointer; flex:1; display:flex; align-items:center; gap:10px;" onclick="openSong('${c.id}', 'monchoix', ${monChoixPlaylist})">
-        <div class="key-badge" style="background:var(--accent); color:var(--bg);">${i+1}</div>
-        <div>${songTitleHtml(c)}<div style="font-size:.78rem;color:var(--text-dim);">${c.artist? esc(c.artist)+' · ':''}${c.key}</div></div>
-      </div>
+      <div class="song-open" onclick="openSong('${c.id}', 'monchoix', ${monChoixPlaylist})">${songHeadHtml(c, {num:i+1})}</div>
       <button class="icon-btn" onclick="event.stopPropagation(); removeMonChoixSong('${c.id}')">🗑️</button>
     </div>`;
   }).join('');
@@ -4286,8 +4371,8 @@ function renderMonChoixAvailableList(){
       : `<div class="key-badge">${c.key}</div>`;
     const selStyle = isSel ? 'border-color:var(--accent); background:var(--bg2);' : '';
     return `<div class="song-item" style="--sc:${songColor(c)}; cursor:pointer; ${selStyle}" onclick="toggleMonChoixSong('${c.id}')">
-      <div>${songTitleHtml(c)}<div style="font-size:.78rem;color:var(--text-dim);">${c.artist? esc(c.artist):'—'}${c.tempo? ' · 🥁 '+c.tempo:''}</div></div>
-      ${badge}
+      ${songHeadHtml(c)}
+      ${isSel ? `<div class="sl3">${badge}</div>` : ''}
     </div>`;
   }).join('');
 }
