@@ -577,8 +577,8 @@ body.theme-light .fs-yt-btn{background:#ffffff; color:#0a3a4a; border:1.5px soli
 .editable img.lyrics-photo,.lyrics-box img,.fs-body img{max-width:100%; height:auto; display:block; margin:8px auto; border-radius:6px;}
 .fs-body img{width:100%;}
 /* --- Zoom plein écran : TOUTES les lettres suivent le zoom (aucune taille fixe héritée) --- */
-#fullscreen-view .fs-body *:not(rt):not(rt *),
-.lyrics-box *:not(rt):not(rt *){font-size:1em !important; line-height:inherit !important;}
+#fullscreen-view .fs-body *:not(rt):not(rt *):not(.sec-band),
+.lyrics-box *:not(rt):not(rt *):not(.sec-band){font-size:1em !important; line-height:inherit !important;}
 #fullscreen-view .fs-body small, #fullscreen-view .fs-body sub, #fullscreen-view .fs-body sup{font-size:1em !important; vertical-align:baseline !important;}
 /* les notes gardent exactement leurs lettres (Am, F#, Bm7…) : jamais de majuscules forcées */
 .fs-body rt,.lyrics-box rt,.editable rt{text-transform:none !important; letter-spacing:0;}
@@ -956,6 +956,54 @@ body.theme-light .home-clock{background:linear-gradient(135deg,#e6f6fb,#e4faf3) 
   order:4; margin-left:auto; width:36px; min-width:36px; height:30px; min-height:30px; font-size:1.05rem; border-radius:8px;
   background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2);
 }
+
+/* ===== Bandes de structure : intro, couplets 1-10, outro ===== */
+[data-sec="intro"]{--sb:#ffd60a; --sbt:#1b1b1b;}
+[data-sec="c1"]{--sb:#ff7a1a; --sbt:#fff;}
+[data-sec="c2"]{--sb:#84cc16; --sbt:#16210a;}
+[data-sec="c3"]{--sb:#00c389; --sbt:#04221a;}
+[data-sec="c4"]{--sb:#14b8a6; --sbt:#04201d;}
+[data-sec="c5"]{--sb:#38bdf8; --sbt:#06222e;}
+[data-sec="c6"]{--sb:#4d7cff; --sbt:#fff;}
+[data-sec="c7"]{--sb:#8b5cf6; --sbt:#fff;}
+[data-sec="c8"]{--sb:#d946ef; --sbt:#fff;}
+[data-sec="c9"]{--sb:#ff66a8; --sbt:#2a0716;}
+[data-sec="c10"]{--sb:#64748b; --sbt:#fff;}
+[data-sec="refrain"]{--sb:#ff2d2d; --sbt:#fff;}
+[data-sec="outro"]{--sb:#3730a3; --sbt:#fff;}
+[data-sec="prerefrain"]{--sb:#be185d; --sbt:#fff;}
+[data-sec="pont"]{--sb:#7c2d12; --sbt:#fff;}
+[data-sec="solo"]{--sb:#111827; --sbt:#ffd60a;}
+[data-sec="instru"]{--sb:#0f766e; --sbt:#fff;}
+[data-sec="final"]{--sb:#4d7c0f; --sbt:#fff;}
+:is(.editable,.lyrics-box,.fs-body) .sec-band[data-inline="1"]{display:inline-block !important; margin:4px 4px 1px 0 !important; vertical-align:middle;}
+/* bande : taille du texte, placée à gauche / centre / droite comme un texte */
+:is(.editable,.lyrics-box,.fs-body) .sec-band{
+  display:block !important; width:fit-content; max-width:100%; box-sizing:border-box;
+  margin:4px auto 1px !important; padding:0 8px; border-radius:5px; font-size:.7em !important;
+  background:var(--sb); color:var(--sbt); text-align:center !important; font-family:'Baloo 2',sans-serif; font-weight:800;
+  letter-spacing:.8px; text-transform:uppercase; box-shadow:0 1px 4px color-mix(in srgb, var(--sb) 35%, transparent);
+  -webkit-user-select:none; user-select:none; line-height:1.35 !important;
+}
+:is(.editable,.lyrics-box,.fs-body) .sec-band[data-al="left"]{margin-left:0 !important; margin-right:auto !important;}
+:is(.editable,.lyrics-box,.fs-body) .sec-band[data-al="right"]{margin-left:auto !important; margin-right:0 !important;}
+.sec-band::before{content:attr(data-label);}
+.sec-band[data-rep="1"]::after{content:" \21BB";}
+.editable .sec-band{cursor:pointer;}
+.editable .sec-band[data-rep="1"]{opacity:.85;}
+/* barre discrète : une seule ligne, défilante */
+.sec-bar{margin:0 0 8px; display:flex; flex-wrap:wrap; align-items:center; gap:4px;}
+.sec-chips{flex:1; min-width:0; display:flex; flex-wrap:nowrap; gap:5px; align-items:center; overflow-x:auto; -webkit-overflow-scrolling:touch; padding:3px 2px; scrollbar-width:none;}
+.sec-chips::-webkit-scrollbar{display:none;}
+.sec-chip{flex:none; min-width:32px; height:32px; padding:0 9px; border-radius:9px; border:2px solid transparent; background:var(--sb); color:var(--sbt); font-family:'Baloo 2',sans-serif; font-weight:800; font-size:.72rem; cursor:pointer; position:relative; opacity:.92;}
+.sec-chip:active{transform:scale(.93);}
+.sec-chip.used{border-color:var(--text);}
+.sec-chip.used::after{content:"\2713"; position:absolute; top:-5px; right:-4px; width:13px; height:13px; border-radius:50%; background:var(--text); color:var(--bg); font-size:.5rem; line-height:13px; text-align:center;}
+.sec-chips .sec-lbl{flex:none; font-size:.6rem; font-weight:800; color:var(--text-dim); margin:0 1px; letter-spacing:1px;}
+.sec-help{flex:none; width:26px; height:26px; border-radius:50%; border:1px solid var(--border); background:transparent; color:var(--text-dim); font-weight:800; font-size:.75rem;}
+.sec-hint{display:none; flex:0 0 100%; font-size:.72rem; line-height:1.35; color:var(--text-dim); text-transform:none; padding:6px 8px; border-radius:10px; background:var(--ic-bg);}
+.sec-hint.open{display:block;}
+.sec-hint strong{color:var(--text);}
 </style>
 </head>
 <body class="theme-light">
@@ -1601,6 +1649,11 @@ body.theme-light .home-clock{background:linear-gradient(135deg,#e6f6fb,#e4faf3) 
             <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" onmousedown="event.preventDefault()" onclick="pasteImageIntoLyrics()">🖼️ Coller la photo des paroles ici (telle quelle)</button>
           </div>
           <input type="file" id="img-lyrics-input-here" accept="image/*" style="display:none;" onchange="handleLyricsImageHere(event)">
+          <div class="sec-bar" id="sec-bar">
+            <div class="sec-chips" id="sec-chips"></div>
+            <button type="button" class="sec-help" onmousedown="event.preventDefault()" onclick="document.getElementById('sec-hint').classList.toggle('open')" aria-label="Aide">?</button>
+            <div class="sec-hint" id="sec-hint">🎼 Touche une pastille pour poser une bande, puis écris les paroles dessous. <strong>2ᵉ touche sur la même pastille = bande ↻ : les paroles se remettent toutes seules.</strong> Touche une bande pour la placer à gauche, au centre ou à droite, la monter, la descendre ou la supprimer.</div>
+          </div>
           <div class="lyrics-edit-columns">
             <div class="editable" id="input-lyrics" contenteditable="true" placeholder="Écris ou colle les paroles ici..."></div>
             <div id="note-grid-panel">
@@ -1822,6 +1875,25 @@ body.theme-light .home-clock{background:linear-gradient(135deg,#e6f6fb,#e4faf3) 
       <button type="button" class="btn btn-primary" onclick="langAddFromModal()">➕</button>
     </div>
     <button class="btn btn-secondary btn-full" style="margin-top:12px;" onclick="closeLangPicker()">Terminé</button>
+  </div>
+</div>
+
+<!-- Bande de structure : changer / supprimer -->
+<div class="modal-overlay" id="sec-modal">
+  <div class="modal-sheet">
+    <h3 id="sec-modal-title">Bande</h3>
+    <div class="hint" id="sec-modal-hint" style="margin-bottom:12px;"></div>
+    <div class="align-seg" id="sec-align-seg" style="margin-bottom:10px;">
+      <button type="button" data-al="left" onclick="secSetAlign('left')">⬅️ Gauche</button>
+      <button type="button" data-al="center" onclick="secSetAlign('center')">↔️ Centré</button>
+      <button type="button" data-al="right" onclick="secSetAlign('right')">Droite ➡️</button>
+    </div>
+    <button type="button" class="btn btn-primary btn-full" id="sec-toggle-btn" onclick="secToggleRepeat()"></button>
+    <button type="button" class="btn btn-secondary btn-full" style="margin-top:8px;" id="sec-inline-btn" onclick="secToggleInline()"></button>
+    <button type="button" class="btn btn-secondary btn-full" style="margin-top:8px;" onclick="secMoveBand(-1)">⬆️ Monter la bande</button>
+    <button type="button" class="btn btn-secondary btn-full" style="margin-top:8px;" onclick="secMoveBand(1)">⬇️ Descendre la bande</button>
+    <button type="button" class="btn btn-danger btn-full" style="margin-top:8px;" onclick="secDeleteBand()">🗑️ Supprimer la bande</button>
+    <button type="button" class="btn btn-secondary btn-full" style="margin-top:8px;" onclick="closeSecModal()">Fermer</button>
   </div>
 </div>
 
@@ -2413,6 +2485,7 @@ let state = {
   ],
   medleys:[],
   langs:[],
+  customSecs:[],
   lastImport:null,
   repProgram:{ids:[], doneIds:[], mode:'all', filterStyleId:'', filterArtist:'', filterListId:'', count:5, prioritize:true}
 };
@@ -2509,6 +2582,7 @@ async function loadData(){
     if(Array.isArray(data.songs)) state.songs = data.songs;
     if(Array.isArray(data.medleys)) state.medleys = data.medleys;
     if(Array.isArray(data.langs)) state.langs = data.langs;
+    if(Array.isArray(data.customSecs)) state.customSecs = data.customSecs;
     if(data.langsV3) state.langsV3 = true;
     if(data.colorsRandomV1) state.colorsRandomV1 = true;
     if(data.lastImport && typeof data.lastImport === 'object') state.lastImport = data.lastImport;
@@ -4397,7 +4471,7 @@ function renderSongLyricsScreen(c){
   document.getElementById('ly-note-refrain').value = c.noteRefrain || '';
   document.getElementById('ly-note-solo').value = c.noteSolo || '';
   document.getElementById('ly-note-intro').value = c.noteIntro || '';
-  document.getElementById('ly-body').innerHTML = c.lyrics || '<p style="color:var(--text-dim)">(paroles vides)</p>';
+  document.getElementById('ly-body').innerHTML = expandSectionRepeats(c.lyrics || '') || '<p style="color:var(--text-dim)">(paroles vides)</p>';
   renderChordsBar('ly-chords-bar', c.lyrics);
   openYoutubeFromLyricsInit(c);
   const ytBtn = document.getElementById('ly-youtube-btn');
@@ -4523,7 +4597,8 @@ function fsFormatLines(html){
       if(ch.nodeType===3){ append(ch.cloneNode(), wrappers); }
       else if(ch.nodeType===1){
         const tag = ch.tagName;
-        if(tag==='BR'){ flush(); }
+        if(ch.classList && ch.classList.contains('sec-band')){ if(cur.childNodes.length) flush(); lines.push(ch.cloneNode(true)); }
+        else if(tag==='BR'){ flush(); }
         else if(tag==='RUBY' || tag==='IMG'){ append(ch.cloneNode(true), wrappers); }
         else if(/^(P|DIV|LI|H[1-6]|UL|OL)$/.test(tag)){
           if(cur.childNodes.length) flush();
@@ -4573,7 +4648,7 @@ function applyFullscreenSong(c){
   document.getElementById('fs-title').textContent = c.title.toUpperCase();
   document.getElementById('fs-key-value').textContent = '🎹 '+c.key;
   const fsB = document.getElementById('fs-body');
-  fsB.innerHTML = fsFormatLines(c.lyrics || '');
+  fsB.innerHTML = fsFormatLines(expandSectionRepeats(c.lyrics || ''));
   fsB.classList.remove('fs-align-left','fs-align-right');
   if(c.fsAlign==='left') fsB.classList.add('fs-align-left');
   else if(c.fsAlign==='right') fsB.classList.add('fs-align-right');
@@ -4908,7 +4983,7 @@ function openAddSong(existing){
     document.getElementById('input-style').value = existing.styleId;
     document.getElementById('input-key').value = existing.key;
     document.getElementById('input-tempo').value = existing.tempo || '';
-    document.getElementById('input-lyrics').innerHTML = existing.lyrics || '';
+    document.getElementById('input-lyrics').innerHTML = existing.lyrics || ''; updateSecChips();
     document.getElementById('save-song-btn').textContent = '💾 Enregistrer les modifications';
     editingKeyBeforeChange = existing.key;
     renderExtraStylesCheckboxes(existing.extraStyleIds || []);
@@ -4927,7 +5002,7 @@ function openAddSong(existing){
     editLangIds = []; renderEditLangs();
     document.getElementById('input-key').value = 'C';
     document.getElementById('input-tempo').value = '';
-    document.getElementById('input-lyrics').innerHTML = '';
+    document.getElementById('input-lyrics').innerHTML = ''; updateSecChips();
     document.getElementById('save-song-btn').textContent = '💾 Enregistrer la chanson';
     editingKeyBeforeChange = 'C';
     renderExtraStylesCheckboxes([]);
@@ -5265,6 +5340,12 @@ function cleanAllFormatting(){
         const tag = child.tagName;
         if(tag === 'BR'){ html += '<br>'; }
         else if(tag === 'RUBY'){ html += child.outerHTML; }
+        else if(child.classList && child.classList.contains('sec-band')){ html += child.outerHTML; }
+        else if(tag === 'DIV' || tag === 'P'){
+          const inner = walk(child), nx = child.nextSibling;
+          const nextBand = nx && nx.nodeType === 1 && nx.classList.contains('sec-band');
+          html += (inner === '<br>') ? '<br>' : inner + ((nx && !nextBand) ? '<br>' : '');
+        }
         else { html += walk(child); }
       }
     });
@@ -6474,6 +6555,197 @@ function applySongView(list, k, keepOrder){
   }[v.sort] || function(){ return 0; };
   out.sort(cmp);
   return out;
+}
+
+
+/* ============ BANDES DE STRUCTURE (intro / couplets 1-10 / outro) ============ */
+const SEC_LIST = [{id:'intro',label:'INTRO'}].concat(Array.from({length:10},(_,i)=>({id:'c'+(i+1),label:'COUPLET '+(i+1)})), [{id:'refrain',label:'REFRAIN'},{id:'prerefrain',label:'PRÉ-REFRAIN',chip:'PRÉ-REF.'},{id:'pont',label:'PONT'},{id:'solo',label:'SOLO'},{id:'instru',label:'INSTRUMENTAL',chip:'INSTRU.'},{id:'final',label:'FINAL'},{id:'outro',label:'OUTRO'}]);
+function secCustom(id){ return (state.customSecs||[]).find(e=>e.id===id) || null; }
+function secLabel(id){ const x = SEC_LIST.find(e=>e.id===id) || secCustom(id); return x ? x.label : id.toUpperCase(); }
+function addCustomSec(){
+  const v = prompt('Nom de la nouvelle bande (ex : Dédicace, Chœur, Pré-couplet…) :');
+  if(v === null) return;
+  const name = v.trim().replace(/\s+/g,' ').toUpperCase().slice(0,16);
+  if(!name) return;
+  if(!Array.isArray(state.customSecs)) state.customSecs = [];
+  let c = state.customSecs.find(e=>e.label === name);
+  if(!c){ c = {id:'x'+Date.now().toString(36), label:name, color:hslToHex(Math.floor(Math.random()*360), 70, 40)}; state.customSecs.push(c); saveData(); }
+  buildSecBar(); insertSecBand(c.id);
+}
+function buildSecBar(){
+  const w = document.getElementById('sec-chips'); if(!w) return;
+  const chip = function(id, txt){ return '<button type="button" class="sec-chip" data-sec="'+id+'"'+(secCustom(id) ? ' style="--sb:'+secCustom(id).color+'; --sbt:#fff;"' : '')+' onmousedown="event.preventDefault()" onclick="insertSecBand(\''+id+'\')">'+txt+'</button>'; };
+  let h = chip('intro','INTRO') + '<span class="sec-lbl">COUPLET</span>';
+  for(let i=1;i<=10;i++) h += chip('c'+i, i);
+  SEC_LIST.slice(11).forEach(function(e){ h += chip(e.id, e.chip || e.label); });
+  (state.customSecs||[]).forEach(function(e){ h += chip(e.id, e.label); });
+  h += '<button type="button" class="sec-chip sec-add" onmousedown="event.preventDefault()" onclick="addCustomSec()" title="Créer une bande avec ton nom">＋</button>';
+  w.innerHTML = h;
+  updateSecChips();
+}
+function updateSecChips(){
+  const box = document.getElementById('input-lyrics'); if(!box) return;
+  document.querySelectorAll('#sec-chips .sec-chip').forEach(function(b){
+    b.classList.toggle('used', !!box.querySelector('.sec-band[data-sec="'+b.dataset.sec+'"]'));
+  });
+}
+function secIsEmptyNode(n){
+  if(n.nodeType === 3) return !n.textContent.replace(/[\s ]/g,'');
+  if(n.nodeType !== 1) return true;
+  if(n.nodeName === 'BR') return true;
+  if(n.querySelector && n.querySelector('img,ruby')) return false;
+  if(n.nodeName === 'IMG' || n.nodeName === 'RUBY') return false;
+  return !n.textContent.replace(/[\s ]/g,'');
+}
+let secLastAlign = 'center';
+function makeSecBand(id, isRep){
+  const b = document.createElement('div');
+  b.className = 'sec-band'; b.setAttribute('data-sec', id); b.setAttribute('data-label', secLabel(id));
+  b.setAttribute('contenteditable', 'false');
+  const cu = secCustom(id);
+  if(cu){ b.style.setProperty('--sb', cu.color); b.style.setProperty('--sbt', '#fff'); }
+  if(isRep) b.setAttribute('data-rep', '1');
+  if(secLastAlign !== 'center') b.setAttribute('data-al', secLastAlign);
+  return b;
+}
+function insertSecBand(id){
+  const box = document.getElementById('input-lyrics'); if(!box) return;
+  box.focus();
+  const sel = window.getSelection();
+  let range = null;
+  if(sel.rangeCount && box.contains(sel.anchorNode)) range = sel.getRangeAt(0).cloneRange();
+  else if(lyricsSavedRange && box.contains(lyricsSavedRange.startContainer)) range = lyricsSavedRange.cloneRange();
+  else { range = document.createRange(); range.selectNodeContents(box); range.collapse(false); }
+  const isRep = !!box.querySelector('.sec-band[data-sec="'+id+'"]:not([data-rep="1"])');
+  const band = makeSecBand(id, isRep);
+  let top = range.startContainer;
+  if(top === box){
+    box.insertBefore(band, box.childNodes[range.startOffset] || null);
+  } else {
+    while(top && top.parentNode !== box) top = top.parentNode;
+    if(top && top.nodeType === 1 && /^(DIV|P)$/.test(top.nodeName) && !top.classList.contains('sec-band')){
+      if(secIsEmptyNode(top)) box.insertBefore(band, top);     /* ligne vide : la bande se pose au-dessus */
+      else box.insertBefore(band, top.nextSibling);              /* ligne écrite : la bande se pose dessous */
+    } else {
+      range.collapse(true); range.insertNode(band);              /* texte posé directement : on coupe ici */
+    }
+  }
+  let next = band.nextSibling;
+  if(!next || (next.nodeType === 1 && next.classList.contains('sec-band'))){
+    const line = document.createElement('div'); line.appendChild(document.createElement('br'));
+    box.insertBefore(line, next); next = line;
+  }
+  const r = document.createRange();
+  if(next.nodeType === 3){ r.setStart(next, 0); } else { r.setStart(next, 0); }
+  r.collapse(true); sel.removeAllRanges(); sel.addRange(r);
+  lyricsSavedRange = r.cloneRange();
+  try{ band.scrollIntoView({block:'nearest', behavior:'smooth'}); }catch(e){}
+  box.dispatchEvent(new Event('input', {bubbles:true}));
+  updateSecChips();
+}
+/* ---- toucher une bande dans l'éditeur ---- */
+let secEditBand = null;
+function openSecModal(band){
+  secEditBand = band;
+  const rep = band.getAttribute('data-rep') === '1';
+  document.getElementById('sec-modal-title').textContent = band.getAttribute('data-label') + (rep ? ' ↻' : '');
+  document.getElementById('sec-modal-hint').textContent = rep
+    ? 'Cette bande répète les paroles du même bloc, sans les réécrire. Si tu écris du texte dessous, c’est ton texte qui s’affichera à la place.'
+    : 'Écris les paroles sous la bande. Tu peux la transformer en répétition d’un bloc déjà écrit.';
+  document.getElementById('sec-toggle-btn').textContent = rep ? '✎ Écrire un texte différent (plus de répétition)' : '↻ En faire une répétition';
+  document.getElementById('sec-inline-btn').textContent = band.getAttribute('data-inline') === '1' ? '⬇️ Remettre sur sa propre ligne' : '⇆ Mettre à côté de la bande d\u2019avant';
+  const al = band.getAttribute('data-al') || 'center';
+  document.querySelectorAll('#sec-align-seg button').forEach(function(x){ x.classList.toggle('active', x.dataset.al === al); });
+  document.getElementById('sec-modal').classList.add('active');
+}
+function secToggleInline(){
+  const b = secEditBand; if(!b) return;
+  if(b.getAttribute('data-inline') === '1'){ b.removeAttribute('data-inline'); }
+  else {
+    let p = b.previousSibling;
+    while(p && !(p.nodeType === 1 && p.classList.contains('sec-band')) && secIsEmptyNode(p)){ const q = p.previousSibling; p = q; }
+    if(!(p && p.nodeType === 1 && p.classList.contains('sec-band'))){ alert('Il n\u2019y a pas de bande juste avant celle-ci.'); return; }
+    /* on retire les lignes vides entre les deux bandes, puis on les met sur la même ligne */
+    let n = b.previousSibling; while(n && n !== p){ const q = n.previousSibling; n.remove(); n = q; }
+    p.setAttribute('data-inline','1'); b.setAttribute('data-inline','1');
+  }
+  closeSecModal(); document.getElementById('input-lyrics').dispatchEvent(new Event('input',{bubbles:true})); updateSecChips();
+}
+function secSetAlign(al){
+  if(!secEditBand) return;
+  if(al === 'center') secEditBand.removeAttribute('data-al'); else secEditBand.setAttribute('data-al', al);
+  secLastAlign = al;
+  document.querySelectorAll('#sec-align-seg button').forEach(function(x){ x.classList.toggle('active', x.dataset.al === al); });
+  document.getElementById('input-lyrics').dispatchEvent(new Event('input',{bubbles:true}));
+}
+function closeSecModal(){ document.getElementById('sec-modal').classList.remove('active'); secEditBand = null; }
+function secToggleRepeat(){
+  if(!secEditBand) return;
+  if(secEditBand.getAttribute('data-rep') === '1') secEditBand.removeAttribute('data-rep'); else secEditBand.setAttribute('data-rep','1');
+  closeSecModal(); document.getElementById('input-lyrics').dispatchEvent(new Event('input',{bubbles:true})); updateSecChips();
+}
+function secDeleteBand(){
+  if(!secEditBand) return;
+  secEditBand.remove(); closeSecModal();
+  document.getElementById('input-lyrics').dispatchEvent(new Event('input',{bubbles:true})); updateSecChips();
+}
+function secMoveBand(dir){
+  const b = secEditBand; if(!b) return;
+  /* la bande voyage avec son bloc de paroles (jusqu'à la bande suivante) */
+  const block = [b]; let n = b.nextSibling;
+  while(n && !(n.nodeType === 1 && n.classList.contains('sec-band'))){ block.push(n); n = n.nextSibling; }
+  const box = b.parentNode;
+  if(dir > 0){
+    if(!n) return;
+    let end = n.nextSibling;
+    while(end && !(end.nodeType === 1 && end.classList.contains('sec-band'))) end = end.nextSibling;
+    const nb = []; let m = n; while(m && m !== end){ nb.push(m); m = m.nextSibling; }
+    nb.forEach(function(x){ box.insertBefore(x, b); });
+  } else {
+    let p = b.previousSibling, start = null;
+    while(p){ if(p.nodeType === 1 && p.classList.contains('sec-band')){ start = p; break; } p = p.previousSibling; }
+    if(!start) return;
+    block.forEach(function(x){ box.insertBefore(x, start); });
+  }
+  closeSecModal(); box.dispatchEvent(new Event('input',{bubbles:true})); updateSecChips();
+}
+(function(){
+  const box = document.getElementById('input-lyrics'); if(!box) return;
+  box.addEventListener('click', function(e){
+    const band = e.target.closest ? e.target.closest('.sec-band') : null;
+    if(!band || !box.contains(band)) return;
+    if(box.classList.contains('note-mode-active')) return;
+    e.preventDefault(); openSecModal(band);
+  });
+  box.addEventListener('input', updateSecChips);
+  buildSecBar();
+})();
+/* ---- affichage : une bande ↻ sans texte reprend les paroles du bloc d'origine ---- */
+function expandSectionRepeats(html){
+  if(!html || html.indexOf('sec-band') === -1) return html;
+  const root = document.createElement('div'); root.innerHTML = html;
+  const kids = Array.prototype.slice.call(root.childNodes);
+  const secs = []; let cur = null;
+  kids.forEach(function(n){
+    if(n.nodeType === 1 && n.classList.contains('sec-band')){ cur = {band:n, nodes:[]}; secs.push(cur); }
+    else if(cur) cur.nodes.push(n);
+  });
+  secs.forEach(function(sc, i){
+    sc.band.removeAttribute('contenteditable');
+    if(sc.band.getAttribute('data-rep') !== '1') return;
+    if(!sc.nodes.every(secIsEmptyNode)) return;               /* il a son propre texte : on le garde */
+    const id = sc.band.getAttribute('data-sec');
+    let src = null;
+    for(let j = i - 1; j >= 0 && !src; j--) if(secs[j].band.getAttribute('data-sec') === id && secs[j].band.getAttribute('data-rep') !== '1') src = secs[j];
+    for(let j = i + 1; j < secs.length && !src; j++) if(secs[j].band.getAttribute('data-sec') === id && secs[j].band.getAttribute('data-rep') !== '1') src = secs[j];
+    if(!src) return;
+    let rowEnd = sc.band;
+    for(let k = i + 1; k < secs.length && secs[k].band.getAttribute('data-inline') === '1' && secs[k-1].nodes.every(secIsEmptyNode); k++) rowEnd = secs[k].band;
+    let ref = rowEnd._tail || rowEnd;
+    src.nodes.forEach(function(n){ const cl = n.cloneNode(true); ref.parentNode.insertBefore(cl, ref.nextSibling); ref = cl; });
+    rowEnd._tail = ref;
+  });
+  return root.innerHTML;
 }
 
 /* ============ APPLI CAPACITOR : sauvegardes envoyées vers « Enregistrer / Partager » ============ */
