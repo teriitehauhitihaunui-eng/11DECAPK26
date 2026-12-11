@@ -1,0 +1,89 @@
+name: Construire l'APK HITIHAUNUI
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['index.html']
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Créer le projet Android (index.html reste identique)
+        run: |
+          mkdir -p build/www
+          cd build
+          cp ../index.html www/index.html
+          npm init -y > /dev/null
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/app@6 @capacitor/filesystem@6 @capacitor/share@6
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.hitihaunui.app",
+            "appName": "HITIHAUNUI",
+            "webDir": "www",
+            "backgroundColor": "#052e39"
+          }
+          EOF
+          npx cap add android
+          npx cap sync android
+
+      - name: Plein écran (sans barres, caméra comprise)
+        run: |
+          cat > build/android/app/src/main/java/com/hitihaunui/app/MainActivity.java <<'EOF'
+          package com.hitihaunui.app;
+
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.view.WindowManager;
+          import androidx.core.view.WindowCompat;
+          import androidx.core.view.WindowInsetsCompat;
+          import androidx.core.view.WindowInsetsControllerCompat;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+            @Override
+            public void onCreate(Bundle savedInstanceState) {
+              super.onCreate(savedInstanceState);
+              if (Build.VERSION.SDK_INT >= 28) {
+                getWindow().getAttributes().layoutInDisplayCutoutMode =
+                  WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+              }
+              hideBars();
+            }
+
+            private void hideBars() {
+              WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+              WindowInsetsControllerCompat c = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+              c.hide(WindowInsetsCompat.Type.systemBars());
+              c.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            }
+
+            @Override
+            public void onWindowFocusChanged(boolean hasFocus) {
+              super.onWindowFocusChanged(hasFocus);
+              if (hasFocus) hideBars();
+            }
+          }
+          EOF
+
+      - name: Construire l'APK
+        working-directory: build/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HITIHAUNUI-apk
+          path: build/android/app/build/outputs/apk/debug/app-debug.apk
