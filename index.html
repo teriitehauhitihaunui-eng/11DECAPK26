@@ -1032,6 +1032,16 @@ body[data-screen="home"] #back-fab{display:none;}
 .fd-styles{display:flex; flex-wrap:wrap; gap:6px;}
 .fd-chip{padding:7px 12px; border-radius:18px; border:2px solid var(--sc); background:transparent; color:var(--text); font-weight:700; font-size:.82rem;}
 .fd-chip.on{background:var(--sc); color:#fff;}
+
+.br-tabs{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:2px 0 16px;}
+.br-tab{min-height:58px; border-radius:16px; border:2px solid var(--tc); background:transparent; color:var(--text); font-family:'Baloo 2',sans-serif; font-weight:800; font-size:.95rem; line-height:1.15; padding:6px 8px;}
+.br-tab.on{background:var(--tc); color:#fff; box-shadow:0 5px 16px rgba(0,0,0,.25);}
+#screen-mychansons .fab-folder{display:none !important;}
+#screen-mychansons[data-tab="folder"] .fab-folder{display:inline-flex !important;}
+#screen-mychansons[data-tab="folder"] .fab-style{display:none !important;}
+#fp-list{display:block !important;}
+#fp-list > .song-item{flex:none !important; margin-bottom:8px; min-height:60px; height:auto;}
+#mymedleys-list .song-item,#folder-list .song-item{border-left:6px solid var(--sc, var(--border));}
 </style>
 </head>
 <body class="theme-light" data-screen="home">
@@ -1073,9 +1083,9 @@ body[data-screen="home"] #back-fab{display:none;}
           <span class="ic">🎼</span>
           <span class="txt"><strong>Styles</strong></span>
         </button>
-        <button class="menu-card" onclick="openLangPicker(null)">
-          <span class="ic">🌍</span>
-          <span class="txt"><strong>Langues</strong></span>
+        <button class="menu-card" onclick="openFolders()">
+          <span class="ic">📁</span>
+          <span class="txt"><strong>Dossiers</strong></span>
         </button>
     </div>
     <div class="home-section">🎯 Medleys et répétition</div>
@@ -1088,9 +1098,9 @@ body[data-screen="home"] #back-fab{display:none;}
           <span class="ic">🗂️</span>
           <span class="txt"><strong>Mes Medleys</strong></span>
         </button>
-        <button class="menu-card" onclick="playLastMedley()">
-          <span class="ic">▶️</span>
-          <span class="txt"><strong>Dernier medley</strong></span>
+        <button class="menu-card" onclick="openLangPicker(null)">
+          <span class="ic">🌍</span>
+          <span class="txt"><strong>Langues</strong></span>
         </button>
         <button class="menu-card" onclick="openRepetition()">
           <span class="ic">📋</span>
@@ -1304,6 +1314,9 @@ body[data-screen="home"] #back-fab{display:none;}
         <button class="btn btn-secondary" style="flex:1;" onclick="document.getElementById('medley-import-file-input').click()">⬆️ Importer</button>
       </div>
       <input type="file" id="medley-import-file-input" accept="application/json,.json" style="display:none;" onchange="onMedleyImportFileSelected(event)">
+      <button class="btn btn-secondary btn-full" style="margin-bottom:10px;" onclick="playLastMedley()">▶️ Jouer le dernier medley</button>
+      <div class="search-wrap" style="margin-bottom:12px;"><span class="sic">🔎</span>
+        <input type="text" id="mymedleys-q" placeholder="Rechercher un medley (nom ou chanson)..." oninput="renderMyMedleysList()"></div>
       <div class="song-list" id="mymedleys-list"></div>
     </div>
   </div>
@@ -1393,7 +1406,10 @@ body[data-screen="home"] #back-fab{display:none;}
       <div class="section-label" style="justify-content:space-between;">
         <span>🎶 <span id="allsongs-count"></span></span>
       </div>
-      <button class="btn btn-secondary btn-full" style="margin-bottom:14px;" onclick="goto('mychansons')">🎵 Parcourir par style</button>
+      <div class="br-tabs" style="margin-bottom:14px;">
+        <button type="button" class="br-tab on" style="--tc:#7c3aed;" onclick="setBrowseTab('style'); goto('mychansons')">🎼 Parcourir par style</button>
+        <button type="button" class="br-tab on" style="--tc:#f97316;" onclick="openFolders()">📁 Parcourir par dossier</button>
+      </div>
       <div class="song-tools" id="allsongs-tools"></div>
       <div class="song-list" id="allsongs-list"></div>
     </div>
@@ -1473,7 +1489,7 @@ body[data-screen="home"] #back-fab{display:none;}
   </div>
 
   <!-- ===== MES CHANSONS ===== -->
-  <div class="screen" id="screen-mychansons">
+  <div class="screen" id="screen-mychansons" data-tab="style">
     <div class="topbar">
       <button class="back-btn" onclick="back()">←</button>
       <div class="title">🎵 Mes chansons</div>
@@ -1489,14 +1505,16 @@ body[data-screen="home"] #back-fab{display:none;}
         <div class="song-list" id="search-results-list"></div>
       </div>
       <div id="style-browser">
-        <div class="section-label">🎼 Choisir un style</div>
-        <div class="style-grid" id="style-grid"></div>
-        <div class="section-label" style="margin-top:18px;">📁 Mes dossiers</div>
-        <div class="style-grid" id="folder-grid"></div>
-        <button class="btn btn-secondary btn-full" style="margin-top:10px;" onclick="openFolderModal()">➕ Nouveau dossier</button>
+        <div class="br-tabs">
+          <button type="button" class="br-tab" id="br-tab-style" style="--tc:#7c3aed;" onclick="setBrowseTab('style')">🎼 Parcourir par style</button>
+          <button type="button" class="br-tab" id="br-tab-folder" style="--tc:#f97316;" onclick="setBrowseTab('folder')">📁 Parcourir par dossier</button>
+        </div>
+        <div id="br-pane-style"><div class="style-grid" id="style-grid"></div></div>
+        <div id="br-pane-folder" style="display:none;"><div class="style-grid" id="folder-grid"></div></div>
       </div>
     </div>
-    <button type="button" class="btn btn-primary add-style-fab" onclick="openAddStyleModal()">➕ Ajouter un style</button>
+    <button type="button" class="btn btn-primary add-style-fab fab-style" onclick="openAddStyleModal()">➕ Ajouter un style</button>
+    <button type="button" class="btn btn-primary add-style-fab fab-folder" onclick="openFolderModal()">➕ Nouveau dossier</button>
   </div>
 
   <!-- ===== DOSSIER ===== -->
@@ -1973,14 +1991,15 @@ body[data-screen="home"] #back-fab{display:none;}
   </div>
 </div>
 <div class="modal-overlay" id="folder-pick-modal">
-  <div class="modal-sheet" style="max-height:90vh; overflow-y:auto;">
-    <h3>➕ Chansons du dossier</h3>
-    <div class="hint" style="margin-bottom:8px;">Toutes les chansons de l'appli. Touche pour ajouter ou retirer.</div>
-    <div class="search-wrap" style="margin-bottom:8px;"><span class="sic">🔎</span>
+  <div class="modal-sheet" style="height:92vh; max-height:92vh; display:flex; flex-direction:column; overflow:hidden; padding-bottom:0;">
+    <h3 id="fp-title" style="flex:none;">➕ Chansons du dossier</h3>
+    <div class="search-wrap" style="margin-bottom:8px; flex:none;"><span class="sic">🔎</span>
       <input type="text" id="fp-q" placeholder="Titre, artiste ou numéro..." oninput="renderFolderPicker()"></div>
-    <div class="song-tools" id="fp-tools"></div>
-    <div class="song-list" id="fp-list"></div>
-    <button type="button" class="btn btn-primary btn-full" style="margin-top:12px;" onclick="closeFolderPicker()">Terminé</button>
+    <div class="song-tools" id="fp-tools" style="flex:none;"></div>
+    <div class="song-list" id="fp-list" style="flex:1; min-height:0; overflow-y:auto; padding-bottom:8px;"></div>
+    <div style="flex:none; padding:10px 0 calc(10px + var(--safe-bottom)); background:var(--card, var(--bg)); border-top:1px solid var(--border);">
+      <button type="button" class="btn btn-primary btn-full" id="fp-done" onclick="closeFolderPicker()">✅ Terminé</button>
+    </div>
   </div>
 </div>
 
@@ -4156,12 +4175,15 @@ function renderMyMedleysList(){
     list.innerHTML = '<div class="empty-state"><span class="ic">🗂️</span>Aucun medley enregistré pour l\'instant.<br>Crée-en un avec « Aléatoire » ou « Manuel », ou importe un fichier.</div>';
     return;
   }
-  const sorted = state.medleys.slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
+  const mq = norm(((document.getElementById('mymedleys-q')||{}).value||'').trim());
+  let sorted = state.medleys.slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
+  if(mq){ const tk = mq.split(/\s+/); sorted = sorted.filter(m=>{ const h = norm(m.name+' '+(m.songIds||[]).map(id=>{const c=songById(id);return c?c.title:'';}).join(' ')); return tk.every(t=>h.includes(t)); }); }
+  if(!sorted.length){ list.innerHTML = '<div class="empty-state"><span class="ic">🔎</span>Aucun medley trouvé.</div>'; return; }
   list.innerHTML = sorted.map(m=>{
     const titles = (m.songIds||[]).map(id=>songById(id)).filter(Boolean).map(c=>c.title);
     const preview = titles.slice(0,3).map(esc).join(' · ') + (titles.length>3 ? ' …' : '');
     return `
-    <div class="song-item" style="cursor:pointer;" onclick="openMedleyDetail('${m.id}')">
+    <div class="song-item" style="cursor:pointer; --sc:${medleyColor(m)};" onclick="openMedleyDetail('${m.id}')">
       <div style="min-width:0; flex:1;"><div class="st">${esc(m.name)}</div><div style="font-size:.78rem;color:var(--text-dim);">${m.songIds.length} chanson${m.songIds.length>1?'s':''}</div><div style="font-size:.74rem;color:var(--text-dim);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${preview}</div></div>
       <button class="icon-btn" onclick="event.stopPropagation(); deleteMedleyFromList('${m.id}')">🗑️</button>
     </div>`;
@@ -7028,7 +7050,7 @@ function confirmFolderModal(){
   if(!Array.isArray(state.folders)) state.folders = [];
   let created = false, f = folderModalId ? folderById(folderModalId) : null;
   if(f) f.name = name;
-  else { f = {id:uid(), name:name, color:randomStyleColor(), styleIds:[], songIds:[]}; state.folders.push(f); created = true; }
+  else { f = {id:uid(), name:name, color:randomColor(state.styles.map(x=>x.color).concat(state.folders.map(x=>x.color)).filter(Boolean)), styleIds:[], songIds:[]}; state.folders.push(f); created = true; }
   saveData(); closeFolderModal(); renderFolderGrid();
   if(created) openFolder(f.id); else if(currentScreen === 'folder') renderFolderScreen();
 }
@@ -7082,6 +7104,9 @@ function renderFolderPicker(){
   songs = applySongView(songs, 'fp');
   const direct = new Set(f.songIds||[]);
   const viaStyle = new Set(folderSongs({styleIds:f.styleIds, songIds:[]}).map(c=>c.id));
+  const nb = (f.songIds||[]).length;
+  document.getElementById('fp-done').textContent = '✅ Terminé' + (nb ? ' · ' + nb + ' ajoutée' + (nb>1?'s':'') : '');
+  document.getElementById('fp-title').textContent = '➕ Chansons de « ' + f.name + ' » (' + songs.length + ')';
   document.getElementById('fp-list').innerHTML = songs.map(function(c){
     const on = direct.has(c.id);
     return '<div class="song-item mm-item'+(on?' sel':'')+'" onclick="fpToggle(\''+c.id+'\')" style="--sc:'+songColor(c)+';">'
@@ -7104,6 +7129,24 @@ function mmStartFromFolder(id){
 buildChordBuilder();
 document.body.setAttribute('data-screen', currentScreen);
 
+
+/* ============ ONGLETS PARCOURIR / MEDLEYS COULEUR ============ */
+function setBrowseTab(t){
+  const scr = document.getElementById('screen-mychansons'); scr.setAttribute('data-tab', t);
+  document.getElementById('br-pane-style').style.display = t==='style' ? '' : 'none';
+  document.getElementById('br-pane-folder').style.display = t==='folder' ? '' : 'none';
+  document.getElementById('br-tab-style').classList.toggle('on', t==='style');
+  document.getElementById('br-tab-folder').classList.toggle('on', t==='folder');
+}
+function openFolders(){
+  try{ renderStyleGrid(); }catch(e){}
+  setBrowseTab('folder'); goto('mychansons');
+}
+function medleyColor(m){
+  if(!m.color){ m.color = randomColor((state.medleys||[]).map(x=>x.color).filter(Boolean)); saveData(); }
+  return m.color;
+}
+setBrowseTab('style');
 /* ============ APPLI CAPACITOR : sauvegardes envoyées vers « Enregistrer / Partager » ============ */
 (function(){
   const P = window.Capacitor && Capacitor.Plugins;
