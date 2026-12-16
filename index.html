@@ -1042,6 +1042,66 @@ body[data-screen="home"] #back-fab{display:none;}
 #fp-list{display:block !important;}
 #fp-list > .song-item{flex:none !important; margin-bottom:8px; min-height:60px; height:auto;}
 #mymedleys-list .song-item,#folder-list .song-item{border-left:6px solid var(--sc, var(--border));}
+
+.aud-bar{position:relative; margin:8px 0; padding:6px 8px; border-radius:14px; border:2px solid var(--sc, var(--accent)); background:var(--card2, transparent);}
+.aud-head{display:flex; justify-content:space-between; gap:8px; font-size:.68rem; font-weight:800; color:var(--text-dim); margin-bottom:4px;}
+.aud-main{display:flex; gap:8px; align-items:center;}
+.aud-wrap{flex:none; width:160px; height:90px; border-radius:8px; overflow:hidden; background:#000;}
+.aud-wrap iframe{width:160px; height:90px; border:0; display:block;}
+.aud-side{flex:1; min-width:0;}
+.aud-ctrl{display:flex; gap:4px; justify-content:center;}
+.aud-b{height:36px; min-width:0; flex:1; padding:0 4px; border-radius:18px; border:2px solid var(--border); background:var(--bg2); color:var(--text); font-family:'Baloo 2',sans-serif; font-weight:800; font-size:.8rem;}
+.aud-play{flex:1.2; background:var(--accent); border-color:var(--accent); color:#fff; font-size:1rem;}
+.aud-line{display:grid; grid-template-columns:1fr 1fr; margin-top:6px; font-size:.7rem; font-weight:700; color:var(--text-dim);}
+.aud-line input{grid-column:1/-1; width:100%; margin:0 0 2px; accent-color:var(--accent);}
+.aud-bar.off .aud-main{display:none;}
+
+.cal-card{align-items:stretch !important; text-align:left;}
+.cal-head{display:flex; align-items:center; justify-content:space-between; gap:8px; text-transform:capitalize;}
+.cal-head strong{font-family:'Baloo 2',sans-serif; font-size:1.1rem;}
+.cal-nav{width:42px; height:42px; border-radius:21px; border:2px solid var(--border); background:var(--bg2); color:var(--text); font-size:1.4rem; font-weight:800;}
+.cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:4px;}
+.cal-dow{font-size:.65rem; font-weight:800; color:var(--text-dim); text-align:center; padding:2px 0;}
+.cal-d{position:relative; aspect-ratio:1/1; min-height:40px; border-radius:10px; border:2px solid transparent; background:var(--bg2); color:var(--text); font-family:'Baloo 2',sans-serif; font-weight:800; font-size:.95rem; padding:0;}
+.cal-d.out{opacity:.35;}
+.cal-d.today{border-color:var(--accent); box-shadow:0 0 0 2px var(--accent) inset;}
+.cal-d.sel{background:var(--accent); color:#fff;}
+.cal-d.g-p{background:#fde7c7; color:#7a3e00;}
+.cal-d.g-ok{background:#c8f2d4; color:#0b5a2a;}
+.cal-d.sel.g-p,.cal-d.sel.g-ok{outline:3px solid var(--accent);}
+.cal-d .pay{position:absolute; top:1px; right:2px; font-size:.6rem;}
+.cal-d .nb{position:absolute; bottom:1px; left:0; right:0; font-size:.55rem; font-weight:700;}
+.cal-legend{display:flex; flex-wrap:wrap; gap:10px; font-size:.68rem; color:var(--text-dim); font-weight:700;}
+.lg{display:inline-block; width:10px; height:10px; border-radius:3px; vertical-align:middle;}
+.lg-p{background:#f59e0b;} .lg-ok{background:#22c55e;}
+.paie-scope{width:100%; padding:8px; border-radius:10px;}
+.pa-sum{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:8px 0;}
+.pa-sum div{padding:8px; border-radius:10px; background:var(--bg2); font-size:.72rem; font-weight:700; color:var(--text-dim);}
+.pa-sum b{display:block; font-size:1rem; color:var(--text); font-family:'Baloo 2',sans-serif;}
+.pa-mus{border:2px solid var(--border); border-radius:12px; margin-bottom:6px; padding:6px 10px; background:var(--bg2);}
+.pa-mus summary{cursor:pointer; display:flex; justify-content:space-between; gap:8px; font-weight:800; font-size:.9rem;}
+.pa-mus summary span{font-size:.72rem; font-weight:700; color:var(--text-dim);}
+.pa-line{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-top:1px dashed var(--border); font-size:.78rem;}
+.pa-line button,.gig-paid{border-radius:14px; border:2px solid var(--border); padding:4px 10px; font-weight:800; font-size:.72rem; background:var(--card); color:var(--text);}
+.pa-line button.ok,.gig-paid.ok{background:#22c55e; border-color:#22c55e; color:#fff;}
+.pa-line button.wait,.gig-paid.wait{background:#f59e0b; border-color:#f59e0b; color:#fff;}
+.day-item{border:2px solid var(--border); border-left-width:8px; border-radius:12px; padding:10px 12px; margin-bottom:8px; background:var(--bg2); cursor:pointer;}
+.day-item.g-p{border-left-color:#f59e0b;} .day-item.g-ok{border-left-color:#22c55e;}
+.day-item strong{display:block; font-size:1rem;} .day-item span{font-size:.75rem; color:var(--text-dim); font-weight:700;}
+.gig-sheet{height:94vh; max-height:94vh; display:flex !important; flex-direction:column; overflow:hidden; padding-bottom:0 !important;}
+.gig-scroll{flex:1; min-height:0; overflow-y:auto; padding-bottom:10px;}
+.gig-foot{flex:none; display:flex; gap:8px; padding:10px 0 calc(10px + var(--safe-bottom)); border-top:1px solid var(--border);}
+.gig-seg{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:6px 0 10px;}
+.gig-seg button{min-height:46px; border-radius:12px; border:2px solid var(--border); background:var(--bg2); color:var(--text); font-weight:800; font-size:.82rem;}
+.gig-seg button.on{color:#fff;} #gig-st-prevue.on{background:#f59e0b; border-color:#f59e0b;} #gig-st-ok.on{background:#22c55e; border-color:#22c55e;}
+.gig-lbl{font-size:.75rem; font-weight:800; color:var(--text-dim); margin:8px 0 4px;}
+.gig-mrow{display:grid; grid-template-columns:1fr 92px; gap:6px; margin-bottom:8px; padding:8px; border:2px solid var(--border); border-radius:12px; background:var(--bg2);}
+.gig-mrow input{width:100%; padding:8px; border-radius:8px; min-width:0;}
+.gig-mrow .gig-row2{grid-column:1/-1; display:flex; gap:6px; justify-content:space-between; align-items:center;}
+.gig-tot{margin:10px 0; padding:10px; border-radius:12px; background:var(--bg2); border:2px solid var(--accent); font-size:.82rem; font-weight:700; line-height:1.7;}
+.gig-sheet .field input,.gig-sheet .field textarea{width:100%; box-sizing:border-box; text-transform:none;}
+.gig-mrow input{text-transform:none;}
+.gig-tot b{font-family:'Baloo 2',sans-serif;}
 </style>
 </head>
 <body class="theme-light" data-screen="home">
@@ -1121,6 +1181,26 @@ body[data-screen="home"] #back-fab{display:none;}
         <div class="clk-time" id="clk-time">--:--:--</div>
         <div class="clk-date" id="clk-date"></div>
         <div class="clk-sub">Heure et date de ton téléphone</div>
+      </div>
+      <div class="clock-card cal-card" id="cal-card">
+        <div class="clk-label">📅 Calendrier des animations</div>
+        <div class="cal-head">
+          <button type="button" class="cal-nav" onclick="calNav(-1)" aria-label="Mois précédent">‹</button>
+          <strong id="cal-title">—</strong>
+          <button type="button" class="cal-nav" onclick="calNav(1)" aria-label="Mois suivant">›</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="calToday()">📍 Aujourd'hui</button>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-legend"><span><i class="lg lg-p"></i> Animation prévue</span><span><i class="lg lg-ok"></i> Animation OK</span><span>💰 Paie en attente</span><span>🔔 Rappel actif</span></div>
+        <button type="button" class="btn btn-primary btn-full" onclick="gigOpenEditor(null, calSel)">➕ Nouvelle animation</button>
+      </div>
+      <div class="clock-card cal-card" id="paie-card">
+        <div class="clk-label">📊 Suivi animations, musiciens et paie</div>
+        <select id="paie-scope" class="paie-scope" onchange="renderPaie()">
+          <option value="month">Ce mois</option>
+          <option value="all">Toutes les animations</option>
+        </select>
+        <div id="paie-body" style="width:100%;"></div>
       </div>
       <div class="clock-card">
         <div class="clk-label">⏱ Décompte</div>
@@ -1592,13 +1672,6 @@ body[data-screen="home"] #back-fab{display:none;}
       <div class="lyrics-box" id="ly-body"></div>
       <div class="song-chips" id="ly-chips" style="margin:10px 0;"></div>
       <div class="chords-bar" id="ly-chords-bar"></div>
-      <div class="yt-tempo-box">
-        <label>▶️ Adresse YouTube (pour le tempo)</label>
-        <div class="yt-tempo-row">
-          <input type="url" id="ly-yt-input" placeholder="https://www.youtube.com/watch?v=..." oninput="saveSongYoutube()">
-          <button type="button" class="btn btn-primary btn-sm" onclick="openSongYoutube()">▶️ Ouvrir</button>
-        </div>
-      </div>
       <div class="lyrics-actions">
         <button class="btn btn-secondary" id="ly-youtube-btn" onclick="">▶️ Voir le clip YouTube</button>
         <button class="btn btn-secondary" onclick="editCurrentSong()">✏️ Modifier</button>
@@ -1999,6 +2072,43 @@ body[data-screen="home"] #back-fab{display:none;}
     <div class="song-list" id="fp-list" style="flex:1; min-height:0; overflow-y:auto; padding-bottom:8px;"></div>
     <div style="flex:none; padding:10px 0 calc(10px + var(--safe-bottom)); background:var(--card, var(--bg)); border-top:1px solid var(--border);">
       <button type="button" class="btn btn-primary btn-full" id="fp-done" onclick="closeFolderPicker()">✅ Terminé</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="day-modal">
+  <div class="modal-sheet" style="max-height:88vh; overflow-y:auto;">
+    <h3 id="day-title">📅</h3>
+    <div id="day-list"></div>
+    <button type="button" class="btn btn-primary btn-full" style="margin-top:10px;" onclick="gigOpenEditor(null, calSel)">➕ Ajouter une animation ce jour</button>
+    <button type="button" class="btn btn-secondary btn-full" style="margin-top:8px;" onclick="document.getElementById('day-modal').classList.remove('active')">Fermer</button>
+  </div>
+</div>
+<div class="modal-overlay" id="gig-modal">
+  <div class="modal-sheet gig-sheet">
+    <h3 id="gig-head">🎤 Animation</h3>
+    <div class="gig-scroll">
+      <div class="field"><label>Nom de l'animation</label><input type="text" id="gig-title" placeholder="Ex : Mariage Teiva, Soirée hôtel…" oninput="gigDraft.title=this.value"></div>
+      <div class="field"><label>📅 Date</label><input type="date" id="gig-date" onchange="gigDraft.date=this.value"></div>
+      <div class="field"><label>🕐 Heure de l'animation</label><input type="time" id="gig-time" onchange="gigDraft.time=this.value"></div>
+      <div class="field"><label>🔔 Rappel (alarme dans l'appli)</label><select id="gig-remind" onchange="gigDraft.remind=this.value"></select></div>
+      <div class="field"><label>📍 Lieu</label><input type="text" id="gig-place" placeholder="Lieu (facultatif)" oninput="gigDraft.place=this.value"></div>
+      <div class="gig-seg">
+        <button type="button" id="gig-st-prevue" onclick="gigSetStatus('prevue')">🗓️ Animation prévue</button>
+        <button type="button" id="gig-st-ok" onclick="gigSetStatus('ok')">✅ Animation OK</button>
+      </div>
+      <div class="field"><label>💵 Somme totale de l'animation (F)</label><input type="number" inputmode="numeric" id="gig-total" placeholder="0" oninput="gigDraft.total=parseFloat(this.value)||0; gigRecalc()"></div>
+      <div class="gig-lbl">🎸 Musiciens et paie</div>
+      <div id="gig-mus"></div>
+      <button type="button" class="btn btn-secondary btn-full" onclick="gigAddMusician()">➕ Ajouter un musicien</button>
+      <datalist id="gig-names"></datalist>
+      <div class="gig-tot" id="gig-tot"></div>
+      <div class="field"><label>📝 Bloc-notes</label><textarea id="gig-notes" rows="4" placeholder="Programme, matériel, contact, remarques…" oninput="gigDraft.notes=this.value"></textarea></div>
+    </div>
+    <div class="gig-foot">
+      <button type="button" class="btn btn-primary" style="flex:2;" onclick="gigSave()">💾 Enregistrer</button>
+      <button type="button" class="btn btn-danger" id="gig-del" style="flex:1;" onclick="gigDelete()">🗑️</button>
+      <button type="button" class="btn btn-secondary" style="flex:1;" onclick="gigClose()">✖</button>
     </div>
   </div>
 </div>
@@ -2597,6 +2707,7 @@ let state = {
   medleys:[],
   langs:[],
   customSecs:[],
+  gigs:[],
   folders:[],
   lastSongId:null,
   noteHistory:[],
@@ -2698,6 +2809,7 @@ async function loadData(){
     if(Array.isArray(data.langs)) state.langs = data.langs;
     if(Array.isArray(data.customSecs)) state.customSecs = data.customSecs;
     if(Array.isArray(data.folders)) state.folders = data.folders;
+    if(Array.isArray(data.gigs)) state.gigs = data.gigs;
     if(Array.isArray(data.noteHistory)) state.noteHistory = data.noteHistory;
     if(data.lastSongId) state.lastSongId = data.lastSongId;
     if(data.langsV3) state.langsV3 = true;
@@ -2728,6 +2840,7 @@ async function loadData(){
 
 let saveTimer=null;
 function saveData(){
+  try{ fixSongNums(); }catch(e){}
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
   clearTimeout(saveTimer);
   saveTimer = setTimeout(async ()=>{
@@ -2968,6 +3081,7 @@ function alChanged(){
   alPersist(); alRender();
 }
 function alCheck(){
+  try{ gigCheckReminders(); }catch(e){}
   if(!alOn) return;
   if(Date.now() >= alAt){
     const hm = document.getElementById('al-time').value;
@@ -2995,6 +3109,8 @@ function alInit(){
 }
 
 function openClock(){
+  calSel = ymd(new Date()); { const t = new Date(); calY = t.getFullYear(); calM = t.getMonth(); }
+  try{ renderCalendar(); renderPaie(); }catch(e){}
   updateClock();
   cdRender();
   goto('clock');
@@ -3042,6 +3158,7 @@ function goto(screenId, resetStack){
   document.getElementById('screen-'+screenId).classList.add('active');
   currentScreen = screenId;
   document.body.setAttribute('data-screen', currentScreen);
+  if(currentScreen !== 'lyrics') audStop();
   if(screenId==='home') renderHomeStats();
   window.scrollTo(0,0);
 }
@@ -3053,6 +3170,7 @@ function back(){
   document.getElementById('screen-'+prev).classList.add('active');
   currentScreen = prev;
   document.body.setAttribute('data-screen', currentScreen);
+  if(currentScreen !== 'lyrics') audStop();
   if(prev==='home') renderHomeStats();
   if(prev==='medley-detail'){ try{ renderMedleyDetail(); }catch(e){} }
   if(prev==='mymedleys'){ try{ renderMyMedleysList(); }catch(e){} }
@@ -3271,14 +3389,18 @@ function songTitleHtml(c){
   return `<div class="st${isRecentImport(c)?' recent-import':''}${c.sung?' sung':''}">${esc(c.title)}</div>`;
 }
 /* Ligne 1 : titre + style + clé ; ligne 2 : artiste en petit */
-function ensureSongNums(){
-  const seen = new Set(); let max = 0; const miss = [];
-  state.songs.forEach(function(c,i){ if(c.num>0 && !seen.has(c.num)){ seen.add(c.num); if(c.num>max) max=c.num; } else miss.push([c,i]); });
-  if(!miss.length) return false;
-  miss.sort(function(a,b){ return ((a[0].addedAt||0)-(b[0].addedAt||0)) || (a[1]-b[1]); });
-  miss.forEach(function(m){ m[0].num = ++max; });
-  saveData(); return true;
+function fixSongNums(){
+  const n = state.songs.length; const seen = new Set(); let ok = true;
+  for(let i=0;i<n;i++){ const k = state.songs[i].num; if(!(k>=1 && k<=n) || seen.has(k)){ ok = false; break; } seen.add(k); }
+  if(ok) return false;
+  const arr = state.songs.map(function(c,i){ return [c,i]; });
+  arr.sort(function(a,b){
+    return ((a[0].num>0?a[0].num:1e9)-(b[0].num>0?b[0].num:1e9)) || ((a[0].addedAt||0)-(b[0].addedAt||0)) || (a[1]-b[1]);
+  });
+  arr.forEach(function(x,i){ x[0].num = i+1; });
+  return true;
 }
+function ensureSongNums(){ if(fixSongNums()){ saveData(); return true; } return false; }
 function songHeadHtml(c, o){
   o = o || {};
   if(!(c.num>0)) ensureSongNums();
@@ -4623,6 +4745,7 @@ function renderSongLyricsScreen(c){
   document.getElementById('ly-body').innerHTML = expandSectionRepeats(c.lyrics || '') || '<p style="color:var(--text-dim)">(paroles vides)</p>';
   renderChordsBar('ly-chords-bar', c.lyrics);
   openYoutubeFromLyricsInit(c);
+  try{ audInit(c); }catch(e){}
   const ytBtn = document.getElementById('ly-youtube-btn');
   if(ytBtn){
     if(c.youtubeUrl){
@@ -4693,6 +4816,7 @@ function saveSongYoutube(){
   const inp = document.getElementById('ly-yt-input');
   if(!c || !inp) return;
   c.youtubeUrl = inp.value.trim();
+  try{ if(audYtId(c.youtubeUrl) !== audVid) audInit(c); }catch(e){}
   saveData();
   const ytBtn = document.getElementById('ly-youtube-btn');
   if(ytBtn){
@@ -6056,6 +6180,7 @@ function exportData(){
     songs:state.songs,
     medleys:state.medleys,
     folders:state.folders||[],
+    gigs:state.gigs||[],
     customSecs:state.customSecs||[]
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
@@ -6120,6 +6245,7 @@ function importData(event){
       });
       state.medleys = incomingMedleys;
       if(Array.isArray(data.folders)) state.folders = data.folders;
+      if(Array.isArray(data.gigs)) state.gigs = data.gigs;
       if(Array.isArray(data.customSecs)) state.customSecs = data.customSecs;
       if(data.theme === 'light' || data.theme === 'dark') state.theme = data.theme;
       applyTheme();
@@ -7147,6 +7273,260 @@ function medleyColor(m){
   return m.color;
 }
 setBrowseTab('style');
+
+/* ============ PISTE AUDIO (YouTube, son seul) ============ */
+let audPlayer = null, audVid = '', audTimer = null, audApiState = 0, audDrag = false, audWantPlay = false;
+function audYtId(u){
+  const m = String(u||'').match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : '';
+}
+function audFmt(t){ t = Math.max(0, Math.floor(t||0)); return Math.floor(t/60) + ':' + ('0'+(t%60)).slice(-2); }
+function audMsg(t){ const e = document.getElementById('aud-msg'); if(e) e.textContent = t || ''; }
+function audInit(c){
+  audStop();
+  audVid = audYtId(c.youtubeUrl);
+  const bar = document.getElementById('aud-bar'); if(!bar) return;
+  bar.classList.toggle('off', !audVid);
+  audMsg(audVid ? '' : 'Ajoute un lien YouTube plus bas');
+  document.getElementById('aud-range').value = 0;
+  document.getElementById('aud-cur').textContent = '0:00';
+  document.getElementById('aud-dur').textContent = '0:00';
+}
+function audLoadApi(cb){
+  if(window.YT && YT.Player){ cb(); return; }
+  (window.__audQ = window.__audQ || []).push(cb);
+  if(audApiState === 1) return;
+  audApiState = 1;
+  window.onYouTubeIframeAPIReady = function(){ audApiState = 2; (window.__audQ||[]).splice(0).forEach(function(f){ f(); }); };
+  const t = document.createElement('script'); t.src = 'https://www.youtube.com/iframe_api';
+  t.onerror = function(){ audApiState = 0; window.__audQ = []; audMsg('Connexion internet requise'); };
+  document.head.appendChild(t);
+}
+function audToggle(){
+  if(!audVid) return;
+  if(!audPlayer){
+    audMsg('Chargement…'); audWantPlay = true;
+    audLoadApi(function(){
+      if(!audWantPlay || audPlayer) return;
+      const host = document.getElementById('aud-host'); if(!host) return;
+      audPlayer = new YT.Player('aud-host', {
+        width:'160', height:'90', videoId: audVid,
+        playerVars:{playsinline:1, controls:0, disablekb:1, fs:0, rel:0, modestbranding:1},
+        events:{
+          onReady:function(e){ audMsg(''); try{ e.target.playVideo(); }catch(x){} audStartTimer(); },
+          onStateChange:function(e){ audUiState(e.data); },
+          onError:function(){ audMsg('Lecture impossible pour cette vidéo'); audUiState(-1); }
+        }
+      });
+    });
+    return;
+  }
+  try{
+    const st = audPlayer.getPlayerState();
+    if(st === 1 || st === 3) audPlayer.pauseVideo(); else audPlayer.playVideo();
+  }catch(e){}
+}
+function audUiState(st){
+  const b = document.getElementById('aud-play'); if(!b) return;
+  b.textContent = (st === 1 || st === 3) ? '⏸️' : '▶️';
+  if(st === 1) audMsg('');
+}
+function audStartTimer(){
+  clearInterval(audTimer);
+  audTimer = setInterval(function(){
+    if(!audPlayer || !audPlayer.getCurrentTime || audDrag) return;
+    try{
+      const cur = audPlayer.getCurrentTime(), dur = audPlayer.getDuration() || 0;
+      document.getElementById('aud-cur').textContent = audFmt(cur);
+      document.getElementById('aud-dur').textContent = audFmt(dur);
+      if(dur > 0) document.getElementById('aud-range').value = Math.round(cur / dur * 1000);
+    }catch(e){}
+  }, 400);
+}
+function audSeekBy(d){
+  if(!audPlayer || !audPlayer.seekTo) return;
+  try{
+    const dur = audPlayer.getDuration() || 0;
+    audPlayer.seekTo(Math.min(Math.max(0, audPlayer.getCurrentTime() + d), dur || 1e6), true);
+  }catch(e){}
+}
+function audScrub(v){
+  audDrag = true;
+  try{ const dur = audPlayer ? (audPlayer.getDuration() || 0) : 0; document.getElementById('aud-cur').textContent = audFmt(dur * v / 1000); }catch(e){}
+}
+function audScrubEnd(v){
+  try{ if(audPlayer){ const dur = audPlayer.getDuration() || 0; audPlayer.seekTo(dur * v / 1000, true); } }catch(e){}
+  audDrag = false;
+}
+function audStop(){
+  audWantPlay = false; clearInterval(audTimer); audTimer = null; audDrag = false;
+  if(audPlayer){ try{ audPlayer.stopVideo(); }catch(e){} try{ audPlayer.destroy(); }catch(e){} audPlayer = null; }
+  const w = document.getElementById('aud-wrap'); if(w && !document.getElementById('aud-host')) w.innerHTML = '<div id="aud-host"></div>';
+  const b = document.getElementById('aud-play'); if(b) b.textContent = '▶️';
+}
+
+/* ============ CALENDRIER / ANIMATIONS / PAIE ============ */
+let calY = 0, calM = 0, calSel = '', gigDraft = null;
+const GIG_REMIND = [['','🚫 Aucun rappel'],['0','À l\'heure de l\'animation'],['15','15 min avant'],['30','30 min avant'],['60','1 heure avant'],['120','2 heures avant'],['180','3 heures avant'],['1440','1 jour avant'],['2880','2 jours avant']];
+function gigRemindLabel(g){ const o = GIG_REMIND.find(x=>x[0] === String(g.remind)); return (g.remind === '' || g.remind == null || !o) ? '' : o[1]; }
+function gigEventTime(g){ const t = (g.time || '18:00').split(':'), d = (g.date || '').split('-'); return new Date(+d[0], +d[1]-1, +d[2], +t[0], +t[1]).getTime(); }
+function gigDue(g){
+  if(g.remind === '' || g.remind == null || g.remFired || g.status === 'ok') return false;
+  const ev = gigEventTime(g), now = Date.now();
+  return now >= ev - (+g.remind) * 60000 && now < ev + 6 * 3600000;
+}
+function gigCheckReminders(){
+  if(alarmActive || !state.gigs || !state.gigs.length) return;
+  for(let i=0;i<state.gigs.length;i++){
+    const g = state.gigs[i];
+    if(gigDue(g)){
+      g.remFired = true; saveData();
+      const d = new Date(g.date + 'T12:00:00').toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
+      ringAlarm('🔔 ' + (g.title || 'Animation') + ' · ' + d + ' à ' + (g.time || '18:00'));
+      try{ renderCalendar(); }catch(e){}
+      break;
+    }
+  }
+}
+const MOIS_FR = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function ymd(d){ return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2); }
+function fmtF(n){ return Math.round(n||0).toLocaleString('fr-FR') + ' F'; }
+function gigsOn(date){ return (state.gigs||[]).filter(g=>g.date === date); }
+function gigPending(g){ return (g.musicians||[]).some(m=>!m.paid && (m.amount||0) > 0); }
+function calInit(){
+  const t = new Date(); if(!calY){ calY = t.getFullYear(); calM = t.getMonth(); }
+  if(!calSel) calSel = ymd(t);
+}
+function calToday(){ const t = new Date(); calY = t.getFullYear(); calM = t.getMonth(); calSel = ymd(t); renderCalendar(); renderPaie(); }
+function calNav(d){ calM += d; if(calM < 0){ calM = 11; calY--; } if(calM > 11){ calM = 0; calY++; } renderCalendar(); renderPaie(); }
+function renderCalendar(){
+  calInit();
+  const g = document.getElementById('cal-grid'); if(!g) return;
+  document.getElementById('cal-title').textContent = MOIS_FR[calM] + ' ' + calY;
+  const today = ymd(new Date());
+  const first = new Date(calY, calM, 1); const lead = (first.getDay() + 6) % 7;
+  const start = new Date(calY, calM, 1 - lead);
+  let h = ['L','M','M','J','V','S','D'].map(d=>'<div class="cal-dow">'+d+'</div>').join('');
+  for(let i=0;i<42;i++){
+    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    const k = ymd(d); const gs = gigsOn(k);
+    let cls = 'cal-d' + (d.getMonth() !== calM ? ' out' : '') + (k === today ? ' today' : '') + (k === calSel ? ' sel' : '');
+    if(gs.length) cls += gs.every(x=>x.status === 'ok') ? ' g-ok' : ' g-p';
+    h += '<button type="button" class="'+cls+'" onclick="calOpenDay(\''+k+'\')">'+d.getDate()
+      + (gs.some(gigPending) ? '<span class="pay">💰</span>' : '')
+      + (gs.some(function(x){ return x.status !== 'ok' && gigRemindLabel(x); }) ? '<span class="pay" style="left:2px; right:auto;">🔔</span>' : '')
+      + (gs.length > 1 ? '<span class="nb">'+gs.length+' anim.</span>' : '') + '</button>';
+    if(i === 34 && new Date(start.getFullYear(), start.getMonth(), start.getDate() + 35).getMonth() !== calM) break;
+  }
+  g.innerHTML = h;
+}
+function calOpenDay(k){
+  calSel = k; renderCalendar();
+  const d = new Date(k + 'T12:00:00');
+  document.getElementById('day-title').textContent = '📅 ' + d.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  const gs = gigsOn(k);
+  document.getElementById('day-list').innerHTML = gs.length ? gs.map(function(x){
+    const n = (x.musicians||[]).length, att = (x.musicians||[]).filter(m=>!m.paid && m.amount > 0).length;
+    return '<div class="day-item '+(x.status==='ok'?'g-ok':'g-p')+'" onclick="gigOpenEditor(\''+x.id+'\')"><strong>'+esc(x.title||'Animation')+'</strong>'
+      + '<span>'+(x.status==='ok'?'✅ Animation OK':'🗓️ Animation prévue')+' · 🕐 '+(x.time||'18:00')+(gigRemindLabel(x)&&x.status!=='ok'?' · 🔔 '+gigRemindLabel(x):'')+' · 💵 '+fmtF(x.total)+' · 🎸 '+n+' musicien'+(n>1?'s':'')+(att?' · 💰 '+att+' en attente':'')+'</span></div>';
+  }).join('') : '<div class="hint" style="margin:8px 0;">Aucune animation ce jour. Ajoute-en une pour ouvrir ton bloc-notes de suivi.</div>';
+  document.getElementById('day-modal').classList.add('active');
+}
+function gigOpenEditor(id, date){
+  document.getElementById('day-modal').classList.remove('active');
+  const ex = id ? (state.gigs||[]).find(x=>x.id === id) : null;
+  gigDraft = ex ? JSON.parse(JSON.stringify(ex)) : {id:uid(), date:date || ymd(new Date()), title:'', place:'', status:'prevue', total:0, notes:'', musicians:[], time:'18:00', remind:'60'};
+  gigDraft._new = !ex;
+  document.getElementById('gig-head').textContent = ex ? '🎤 Modifier l\'animation' : '🎤 Nouvelle animation';
+  document.getElementById('gig-title').value = gigDraft.title;
+  document.getElementById('gig-date').value = gigDraft.date;
+  document.getElementById('gig-place').value = gigDraft.place || '';
+  document.getElementById('gig-time').value = gigDraft.time || '18:00';
+  if(gigDraft.remind == null) gigDraft.remind = '';
+  document.getElementById('gig-remind').innerHTML = GIG_REMIND.map(function(o){ return '<option value="'+o[0]+'">'+o[1]+'</option>'; }).join('');
+  document.getElementById('gig-remind').value = String(gigDraft.remind);
+  document.getElementById('gig-total').value = gigDraft.total || '';
+  document.getElementById('gig-notes').value = gigDraft.notes || '';
+  document.getElementById('gig-del').style.display = ex ? '' : 'none';
+  const names = {}; (state.gigs||[]).forEach(g=>(g.musicians||[]).forEach(m=>{ if(m.name) names[m.name] = 1; }));
+  document.getElementById('gig-names').innerHTML = Object.keys(names).map(n=>'<option value="'+esc(n)+'">').join('');
+  gigSetStatus(gigDraft.status); gigRenderMus();
+  document.getElementById('gig-modal').classList.add('active');
+}
+function gigSetStatus(st){
+  gigDraft.status = st;
+  document.getElementById('gig-st-prevue').classList.toggle('on', st === 'prevue');
+  document.getElementById('gig-st-ok').classList.toggle('on', st === 'ok');
+}
+function gigAddMusician(){ gigDraft.musicians.push({id:uid(), name:'', amount:0, paid:false}); gigRenderMus(); }
+function gigRemoveMus(i){ gigDraft.musicians.splice(i,1); gigRenderMus(); }
+function gigTogglePaidDraft(i){ gigDraft.musicians[i].paid = !gigDraft.musicians[i].paid; gigRenderMus(); }
+function gigRenderMus(){
+  document.getElementById('gig-mus').innerHTML = gigDraft.musicians.map(function(m,i){
+    return '<div class="gig-mrow"><input type="text" list="gig-names" placeholder="Nom du musicien" value="'+esc(m.name)+'" oninput="gigDraft.musicians['+i+'].name=this.value">'
+      + '<input type="number" inputmode="numeric" placeholder="F" value="'+(m.amount||'')+'" oninput="gigDraft.musicians['+i+'].amount=parseFloat(this.value)||0; gigRecalc()">'
+      + '<div class="gig-row2"><button type="button" class="gig-paid '+(m.paid?'ok':'wait')+'" onclick="gigTogglePaidDraft('+i+')">'+(m.paid?'✅ Payé':'⏳ En attente')+'</button>'
+      + '<button type="button" class="icon-btn" onclick="gigRemoveMus('+i+')">🗑️</button></div></div>';
+  }).join('');
+  gigRecalc();
+}
+function gigRecalc(){
+  const ms = gigDraft.musicians, sum = ms.reduce((a,m)=>a+(m.amount||0),0);
+  const paid = ms.filter(m=>m.paid).reduce((a,m)=>a+(m.amount||0),0);
+  document.getElementById('gig-tot').innerHTML =
+    '💵 Total animation : <b>'+fmtF(gigDraft.total)+'</b><br>🎸 Somme des musiciens : <b>'+fmtF(sum)+'</b><br>'
+    + '✅ Déjà payé : <b>'+fmtF(paid)+'</b> · ⏳ En attente : <b>'+fmtF(sum-paid)+'</b><br>🏦 Reste après paie : <b>'+fmtF((gigDraft.total||0)-sum)+'</b>';
+}
+function gigClose(){ document.getElementById('gig-modal').classList.remove('active'); gigDraft = null; }
+function gigSave(){
+  if(!gigDraft) return;
+  if(!gigDraft.date){ alert('Choisis une date.'); return; }
+  const g = JSON.parse(JSON.stringify(gigDraft)); delete g._new; g.remFired = false; g.time = g.time || '18:00';
+  g.title = (g.title||'').trim() || 'Animation';
+  g.musicians = g.musicians.filter(m=>(m.name||'').trim() || m.amount).map(m=>({id:m.id, name:(m.name||'').trim() || 'Musicien', amount:m.amount||0, paid:!!m.paid}));
+  if(!Array.isArray(state.gigs)) state.gigs = [];
+  const i = state.gigs.findIndex(x=>x.id === g.id);
+  if(i >= 0) state.gigs[i] = g; else state.gigs.push(g);
+  saveData(); calSel = g.date;
+  const d = new Date(g.date + 'T12:00:00'); calY = d.getFullYear(); calM = d.getMonth();
+  gigClose(); renderCalendar(); renderPaie();
+}
+function gigDelete(){
+  if(!gigDraft || !confirm('Supprimer cette animation ?')) return;
+  state.gigs = (state.gigs||[]).filter(x=>x.id !== gigDraft.id);
+  saveData(); gigClose(); renderCalendar(); renderPaie();
+}
+function gigTogglePaid(gid, mid){
+  const g = (state.gigs||[]).find(x=>x.id === gid); if(!g) return;
+  const m = g.musicians.find(x=>x.id === mid); if(!m) return;
+  m.paid = !m.paid; saveData(); renderCalendar(); renderPaie();
+}
+function renderPaie(){
+  const body = document.getElementById('paie-body'); if(!body) return;
+  calInit();
+  const scope = document.getElementById('paie-scope').value;
+  const pref = calY + '-' + ('0'+(calM+1)).slice(-2);
+  const gs = (state.gigs||[]).filter(g=>scope === 'all' || (g.date||'').indexOf(pref) === 0).sort((a,b)=>a.date.localeCompare(b.date));
+  const tot = gs.reduce((a,g)=>a+(g.total||0),0);
+  const nbP = gs.filter(g=>g.status !== 'ok').length, nbOk = gs.length - nbP;
+  const by = {};
+  gs.forEach(g=>(g.musicians||[]).forEach(m=>{ const k = m.name; (by[k] = by[k] || {tot:0, paid:0, lines:[]}); by[k].tot += m.amount||0; if(m.paid) by[k].paid += m.amount||0; by[k].lines.push({g:g, m:m}); }));
+  const names = Object.keys(by).sort(function(a,b){ return a.localeCompare(b,'fr'); });
+  const sumMus = names.reduce((a,n)=>a+by[n].tot,0), sumPaid = names.reduce((a,n)=>a+by[n].paid,0);
+  let h = '<div class="pa-sum"><div>🗓️ Prévues<b>'+nbP+'</b></div><div>✅ Animations OK<b>'+nbOk+'</b></div>'
+    + '<div>💵 Total animations<b>'+fmtF(tot)+'</b></div><div>🎸 Total musiciens<b>'+fmtF(sumMus)+'</b></div>'
+    + '<div>✅ Payé<b>'+fmtF(sumPaid)+'</b></div><div>⏳ En attente<b>'+fmtF(sumMus-sumPaid)+'</b></div></div>';
+  if(!names.length) h += '<div class="hint">Aucun musicien enregistré sur cette période.</div>';
+  h += names.map(function(n){
+    const b = by[n];
+    return '<details class="pa-mus"><summary><strong>🎸 '+esc(n)+'</strong><span>'+fmtF(b.tot)+' · payé '+fmtF(b.paid)+' · attente '+fmtF(b.tot-b.paid)+'</span></summary>'
+      + b.lines.map(function(l){
+        return '<div class="pa-line"><span>'+l.g.date.split('-').reverse().join('/')+' · '+esc(l.g.title)+'<br><b>'+fmtF(l.m.amount)+'</b></span>'
+          + '<button type="button" class="'+(l.m.paid?'ok':'wait')+'" onclick="gigTogglePaid(\''+l.g.id+'\',\''+l.m.id+'\')">'+(l.m.paid?'✅ Payé':'⏳ En attente')+'</button></div>';
+      }).join('') + '</details>';
+  }).join('');
+  body.innerHTML = h;
+}
 /* ============ APPLI CAPACITOR : sauvegardes envoyées vers « Enregistrer / Partager » ============ */
 (function(){
   const P = window.Capacitor && Capacitor.Plugins;
