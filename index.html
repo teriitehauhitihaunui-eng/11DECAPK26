@@ -1102,6 +1102,121 @@ body[data-screen="home"] #back-fab{display:none;}
 .gig-sheet .field input,.gig-sheet .field textarea{width:100%; box-sizing:border-box; text-transform:none;}
 .gig-mrow input{text-transform:none;}
 .gig-tot b{font-family:'Baloo 2',sans-serif;}
+
+/* ===== Arrangement / pastilles ===== */
+.sec-tools{flex:0 0 100%; display:flex; flex-wrap:wrap; gap:6px; margin-top:2px;}
+.sec-tool{height:30px; padding:0 11px; border-radius:15px; border:2px solid var(--border); background:var(--bg2); color:var(--text); font-weight:800; font-size:.72rem; text-transform:none;}
+.sec-tool.on{background:var(--accent); border-color:var(--accent); color:#fff;}
+.arr-card{margin:8px 0; padding:8px 10px; border-radius:14px; border:2px solid var(--sc, var(--accent)); background:var(--card);}
+.arr-head{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.arr-tg{background:transparent; border:none; color:var(--text); font-size:.85rem; padding:4px 0; text-align:left; text-transform:none;}
+.arr-tg span{color:var(--text-dim); font-weight:700; font-size:.72rem;}
+.arr-acts{display:flex; gap:6px;}
+.arr-mini{height:30px; padding:0 10px; border-radius:15px; border:2px solid var(--border); background:var(--bg2); color:var(--text); font-weight:800; font-size:.72rem; text-transform:none;}
+.arr-pills{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+.arr-card.off .arr-pills,.arr-card.off .arr-detail{display:none;}
+.arr-pill{flex:none; display:inline-flex; flex-direction:column; align-items:flex-start; justify-content:center; min-width:46px; min-height:36px; padding:3px 10px; border-radius:11px; border:2px solid transparent; background:var(--sb, #475569); color:var(--sbt, #fff); font-family:'Baloo 2',sans-serif; line-height:1.1; text-transform:none; position:relative;}
+.arr-pill b{font-size:.7rem; letter-spacing:.3px; text-transform:uppercase;}
+.arr-pill span{font-size:.78rem; font-weight:800; opacity:.95;}
+.arr-pill em{position:absolute; top:-6px; right:-4px; font-size:.7rem; font-style:normal;}
+.arr-pill.rep{opacity:.88;}
+.arr-pill.on{outline:3px solid #fff; box-shadow:0 0 0 5px rgba(0,0,0,.35); transform:scale(1.05);}
+.arr-detail{margin-top:8px; font-size:.85rem; line-height:1.5; display:none; padding:8px 10px; border-radius:10px; background:var(--bg2);}
+.arr-detail.open{display:block;}
+.arr-empty{font-size:.78rem; color:var(--text-dim);}
+.fs-arr{position:fixed; top:calc(60px + var(--safe-top)); left:0; right:0; z-index:99999; display:flex; gap:6px; align-items:center; overflow-x:auto; padding:4px max(10px, env(safe-area-inset-left,0px)) 6px; background:linear-gradient(#000 75%, rgba(0,0,0,0)); scrollbar-width:none; -webkit-overflow-scrolling:touch;}
+.fs-arr::-webkit-scrollbar{display:none;}
+.fs-arr .arr-pill{min-height:34px; padding:2px 9px;}
+.fs-arr-pop{position:fixed; top:calc(106px + var(--safe-top)); left:10px; right:10px; max-width:640px; margin:0 auto; z-index:99999; background:rgba(0,0,0,.93); border:3px solid #fff; border-radius:14px; padding:10px 14px; color:#fff; font-size:1rem; line-height:1.5; max-height:38vh; overflow:auto; text-transform:none;}
+.fs-arr-pop b{font-family:'Baloo 2',sans-serif; letter-spacing:.5px;}
+#fullscreen-view.arr-on .fs-content{padding-top:calc(108px + var(--safe-top)) !important;}
+
+/* ===== Affichage adaptatif : téléphones, S24 Ultra, tablettes, iPad ===== */
+.app{min-height:100vh; min-height:100dvh;}
+@media (max-width:359px){
+  html{font-size:15px;}
+  #screen-home .menu-grid.g4{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .style-grid > .style-card{flex-basis:calc((100% - 10px) / 2) !important;}
+  .br-tab{font-size:.82rem;}
+}
+@media (min-width:600px){
+  html{font-size:17px;}
+  .app,.app{max-width:720px;}
+  .style-grid > .style-card{flex-basis:calc((100% - 30px) / 4) !important;}
+  .modal-overlay{justify-content:center;}
+  .modal-sheet{max-width:600px; margin-left:auto; margin-right:auto; border-radius:22px 22px 0 0;}
+  #screen-home .menu-card{padding:18px 6px !important;}
+  #screen-home .menu-card .ic{width:54px; height:54px; font-size:1.8rem;}
+  #screen-home .menu-card .txt strong{font-size:.86rem;}
+  .fs-content{max-width:900px;}
+  .fs-arr{justify-content:center;}
+}
+@media (min-width:900px){
+  html{font-size:18px;}
+  .app{max-width:980px;}
+  .style-grid > .style-card{flex-basis:calc((100% - 40px) / 5) !important;}
+  #screen-home .menu-grid.g4{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .song-list,.menu-grid{max-width:100%;}
+}
+@media (min-width:1200px){
+  html{font-size:19px;}
+  .app{max-width:1120px;}
+}
+@media (orientation:landscape) and (max-height:520px){
+  html{font-size:15px;}
+  .app{max-width:100%;}
+  .fs-arr{top:calc(54px + var(--safe-top));}
+  #fullscreen-view.arr-on .fs-content{padding-top:calc(96px + var(--safe-top)) !important;}
+  .gig-sheet,.modal-sheet{max-height:96vh;}
+}
+@supports (height:100dvh){ .gig-sheet{height:94dvh; max-height:94dvh;} }
+
+/* ===== v5 : accordéons colorés, suggestions, repère ] ×N, photo ===== */
+.acc{border-left:6px solid var(--ac,#64748b);}
+.acc>summary{color:var(--ac,inherit);}
+.acc>summary::after{color:var(--ac,var(--accent));}
+.acc-teal{--ac:#0d9488;} .acc-violet{--ac:#7c3aed;} .acc-blue{--ac:#2563eb;} .acc-green{--ac:#16a34a;} .acc-orange{--ac:#f97316;} .acc-photo{--ac:#db2777;}
+.acc[open]{background:color-mix(in srgb, var(--ac) 6%, var(--card));}
+.acc-photo>summary{background:linear-gradient(100deg,#ec4899,#f97316); color:#fff; border-radius:12px 12px 0 0;}
+.acc-photo:not([open])>summary{border-radius:12px;}
+.acc-photo>summary::after{color:#fff;}
+.btn-photo{background:linear-gradient(100deg,#ec4899,#f97316) !important; color:#fff !important; border:none !important; font-weight:800; box-shadow:0 4px 14px rgba(236,72,153,.35);}
+.mm-filters.acc>summary{color:var(--ac);}
+.sug-pill{border:1px solid var(--border); background:var(--card); color:var(--text-dim); border-radius:14px; padding:4px 11px; font-size:.72rem; font-weight:800; margin:-2px 0 6px; cursor:pointer;}
+.sug-pill.on{background:#fef3c7; border-color:#f59e0b; color:#92400e;}
+#sug-panel{margin:0 0 10px;}
+.sug-head{font-size:.72rem; font-weight:800; letter-spacing:.4px; margin:6px 2px 4px; text-transform:uppercase;}
+.sug-box{border:1px solid #fcd34d; background:#fffbeb; border-radius:12px; padding:6px; margin-bottom:6px; color:#451a03;}
+.sug-box.dup{border-color:#f87171; background:#fef2f2; color:#7f1d1d;}
+.sug-row{display:flex; align-items:center; gap:8px; width:100%; text-align:left; border:none; background:transparent; padding:6px 6px; border-radius:9px; cursor:pointer; color:inherit; font:inherit;}
+.sug-row:active{background:rgba(0,0,0,.06);}
+.sug-t{flex:1; min-width:0; display:flex; flex-direction:column; text-transform:none;}
+.sug-t b{font-size:.88rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.sug-t small{font-size:.7rem; opacity:.8; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.sug-tags{display:flex; gap:3px; flex:none; flex-wrap:wrap; justify-content:flex-end; max-width:45%;}
+.sug-tags i{font-style:normal; font-size:.62rem; font-weight:800; padding:1px 6px; border-radius:8px; background:#fde68a; color:#78350f; text-transform:none;}
+.sug-box.dup .sug-tags i{background:#fecaca; color:#7f1d1d;}
+.sug-off{display:block; margin:2px 4px 0 auto; border:none; background:transparent; color:var(--text-dim); font-size:.68rem; text-decoration:underline; cursor:pointer;}
+.sug-inline{margin:-6px 0 10px; font-size:.78rem; color:var(--text-dim);}
+.sug-inline .sug-chip{display:inline-block; margin:2px 4px 2px 0; padding:2px 9px; border-radius:11px; background:#fef3c7; color:#78350f; font-weight:700; text-transform:none;}
+.sug-inline .sug-chip.same{background:#fecaca; color:#7f1d1d;}
+.xmark{display:inline-block; background:#f59e0b; color:#1f1300; border-radius:6px; padding:0 7px; margin:0 2px 0 0; font-family:'Baloo 2',sans-serif; font-weight:800; font-size:.85em; text-transform:none !important; letter-spacing:.3px; -webkit-user-select:none; user-select:none; vertical-align:baseline; line-height:1.3;}
+.editable .xmark{cursor:pointer;}
+.sec-tool.sec-x{background:#f59e0b; border-color:#f59e0b; color:#1f1300; text-transform:none;}
+.x-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
+.x-grid button{height:48px; border-radius:12px; border:2px solid #f59e0b; background:#fffbeb; color:#78350f; font-family:'Baloo 2',sans-serif; font-weight:800; font-size:1.1rem;}
+/* medley en couleurs */
+#mm-tabbtn-random.active{background:linear-gradient(120deg,#06b6d4,#3b82f6); color:#fff;}
+#mm-tabbtn-manual.active{background:linear-gradient(120deg,#f97316,#ec4899); color:#fff;}
+#mm-tabbtn-random:not(.active){border-bottom:4px solid #06b6d4;}
+#mm-tabbtn-manual:not(.active){border-bottom:4px solid #f97316;}
+#screen-medley .section-label,#screen-mymedleys .section-label{color:#7c3aed;}
+#screen-medley #mm-panel{border-left:6px solid #7c3aed; background:color-mix(in srgb,#7c3aed 5%,var(--card));}
+#screen-medley .mm-panel-head strong{color:#7c3aed;}
+#screen-medley #mm-save-btn{background:linear-gradient(120deg,#16a34a,#0d9488) !important; color:#fff !important; border:none;}
+#screen-medley #medley-tab-random>.btn-primary:first-of-type{background:linear-gradient(120deg,#2563eb,#7c3aed) !important; color:#fff !important;}
+#screen-medley .mm-sticky{border-top:3px solid #7c3aed;}
+#screen-medley .field>label{color:var(--text);}
 </style>
 </head>
 <body class="theme-light" data-screen="home">
@@ -1247,11 +1362,11 @@ body[data-screen="home"] #back-fab{display:none;}
     <div class="menu-grid" style="padding:18px;">
       <button class="menu-card" onclick="openAddSong()">
         <span class="ic">✍️</span>
-        <span class="txt"><strong>Écrire moi-même</strong><span>Titre, style, tonalité, paroles</span></span>
+        <span class="txt"><strong>Studio d’écriture</strong><span>Titre, style, tonalité, paroles et bandes</span></span>
       </button>
       <button class="menu-card" onclick="openPhotoImport()">
-        <span class="ic">📷</span>
-        <span class="txt"><strong>Ajouter une photo des paroles</strong><span>La photo est ajoutée telle quelle, sans lecture ni modification</span></span>
+        <span class="ic" style="background:linear-gradient(135deg,#ec4899,#f97316); color:#fff;">📸</span>
+        <span class="txt"><strong>Capture de paroles</strong><span>Une photo, posée telle quelle dans une nouvelle chanson</span></span>
       </button>
     </div>
   </div>
@@ -1268,7 +1383,7 @@ body[data-screen="home"] #back-fab{display:none;}
       <button type="button" class="mm-tab" id="mm-tabbtn-manual" onclick="setMedleyTab('manual')">✋ Sélection manuelle</button>
     </div>
     <div id="medley-tab-random" style="padding:18px;">
-      <div class="section-label">🎚️ Filtres (facultatifs)</div>
+      <details class="opt acc acc-blue" id="mr-filters"><summary>🎚️ Filtres : style, tonalité, artiste, tempo</summary><div class="opt-body">
       <div class="field">
         <label>🎼 Style</label>
         <select id="medley-style-select" onchange="onMedleyFilterChange()"></select>
@@ -1286,6 +1401,8 @@ body[data-screen="home"] #back-fab{display:none;}
         <select id="medley-artist-select" onchange="onMedleyFilterChange()"></select>
       </div>
       <div class="field tempo-row"><label>🥁 Tempo</label><input type="text" id="medley-tempo-input" inputmode="numeric" maxlength="3" placeholder="Ex : 120" oninput="cleanTempoInput(this); onMedleyFilterChange()"></div>
+      </div></details>
+      <details class="opt acc acc-orange" id="mr-pick"><summary>🎵 Chanson précise et nombre proposé</summary><div class="opt-body">
       <div class="field">
         <label>🎵 Chanson (ajouter une chanson précise)</label>
         <div class="search-wrap">
@@ -1303,6 +1420,7 @@ body[data-screen="home"] #back-fab{display:none;}
         </select>
       </div>
 
+      </div></details>
       <div class="settings-row" style="margin-top:6px;">
         <div class="lbl-w"><strong id="medley-progress-txt">0 / 0 validées</strong><span id="medley-eligible-txt">Toutes les chansons</span></div>
       </div>
@@ -1351,7 +1469,7 @@ body[data-screen="home"] #back-fab{display:none;}
         <span class="sic">🔎</span>
         <input type="text" id="mm-q" placeholder="Rechercher un titre ou un artiste..." oninput="mmOnFilter()">
       </div>
-      <details class="mm-filters" id="mm-filters">
+      <details class="mm-filters acc acc-blue" id="mm-filters">
         <summary id="mm-filters-sum">🎚️ Filtres : style, note, artiste, tempo</summary>
         <div class="mm-grid2">
           <div class="field"><label>🎼 Style</label><select id="mm-style" onchange="mmOnFilter()"></select></div>
@@ -1363,10 +1481,11 @@ body[data-screen="home"] #back-fab{display:none;}
         <button type="button" class="btn btn-secondary btn-sm btn-full" style="margin-top:10px;" onclick="mmClearFilters()">♻️ Effacer les filtres</button>
       </details>
 
-      <div class="field" style="margin:12px 0 4px;">
-        <label>📂 Prendre une chanson qui est déjà dans un autre medley</label>
-        <select id="mm-othermedley" onchange="mmOnOtherMedley()"></select>
-      </div>
+      <details class="mm-filters acc acc-orange" id="mm-other"><summary>📂 Prendre une chanson d’un autre medley</summary>
+        <div class="field" style="margin:4px 0 0;">
+          <select id="mm-othermedley" onchange="mmOnOtherMedley()"></select>
+        </div>
+      </details>
 
       <div class="section-label" id="mm-list-label">🎵 Chansons</div>
       <div class="song-tools" id="mm-tools"></div>
@@ -1650,24 +1769,6 @@ body[data-screen="home"] #back-fab{display:none;}
           <span class="pill" id="ly-tempo" style="display:none;">🥁 Tempo</span>
         </div>
         <div class="lyrics-meta" id="ly-extra-styles" style="display:none;"></div>
-        <div class="song-notes-grid">
-          <div class="note-box">
-            <label>📝 Couplet</label>
-            <textarea id="ly-note-couplet" rows="2" placeholder="Note couplet…" oninput="saveSongNote('Couplet')"></textarea>
-          </div>
-          <div class="note-box">
-            <label>📝 Refrain</label>
-            <textarea id="ly-note-refrain" rows="2" placeholder="Note refrain…" oninput="saveSongNote('Refrain')"></textarea>
-          </div>
-          <div class="note-box">
-            <label>📝 Solo</label>
-            <textarea id="ly-note-solo" rows="2" placeholder="Note solo…" oninput="saveSongNote('Solo')"></textarea>
-          </div>
-          <div class="note-box">
-            <label>📝 Intro</label>
-            <textarea id="ly-note-intro" rows="2" placeholder="Note intro…" oninput="saveSongNote('Intro')"></textarea>
-          </div>
-        </div>
       </div>
       <div class="lyrics-box" id="ly-body"></div>
       <div class="song-chips" id="ly-chips" style="margin:10px 0;"></div>
@@ -1686,7 +1787,7 @@ body[data-screen="home"] #back-fab{display:none;}
   <div class="screen" id="screen-addsong">
     <div class="topbar">
       <button class="back-btn" onclick="back()">←</button>
-      <div class="title" id="addsong-title">➕ Ajouter une chanson</div>
+      <div class="title" id="addsong-title">✍️ Studio d’écriture</div>
       <button class="home-btn" id="save-song-btn-top" onclick="saveSong()" title="Enregistrer">💾</button>
       <button class="home-btn" onclick="goto('home',true)">🏠</button>
     </div>
@@ -1698,8 +1799,12 @@ body[data-screen="home"] #back-fab{display:none;}
         </div>
         <div class="field">
           <label>Artiste</label>
-          <input type="text" id="input-artist" placeholder="Ex : Bobby Holcomb">
+          <input type="text" id="input-artist" list="dl-artists" autocomplete="off" placeholder="Ex : Bobby Holcomb"><datalist id="dl-artists"></datalist>
         </div>
+      </div>
+      <div id="sug-wrap">
+        <button type="button" class="sug-pill" id="sug-toggle" onclick="toggleSuggest()">💡 Suggestions : OUI</button>
+        <div id="sug-panel"></div>
       </div>
       <div class="field">
         <label>Style principal</label>
@@ -1722,6 +1827,7 @@ body[data-screen="home"] #back-fab{display:none;}
       </div>
       <div class="hint" style="margin:-4px 0 12px;">🎵 Changer la clé transpose automatiquement les notes déjà posées.</div>
 
+      <details class="opt acc acc-teal" id="acc-lang"><summary>🌍 Langues et alignement</summary><div class="opt-body">
       <div class="field">
         <label>🌍 Langues de la chanson</label>
         <div class="song-chips" id="input-langs"></div>
@@ -1736,6 +1842,8 @@ body[data-screen="home"] #back-fab{display:none;}
         </div>
       </div>
 
+      </div></details>
+
       <div class="field">
         <label>Paroles</label>
         <div class="row2" style="margin-bottom:10px;">
@@ -1744,7 +1852,7 @@ body[data-screen="home"] #back-fab{display:none;}
         </div>
         <div id="lyrics-edit-anchor"></div>
         <div id="lyrics-edit-wrap">
-          <details class="opt opt-tools">
+          <details class="opt opt-tools acc acc-violet">
             <summary>🎨 Outils : couleurs, notes, zoom</summary>
             <div class="opt-body">
           <div class="toolbar">
@@ -1794,14 +1902,18 @@ body[data-screen="home"] #back-fab{display:none;}
               <div class="hint">💡 Sélectionne un mot puis touche une couleur pour le surligner. Pour les notes : choisis-en une dans le tableau, puis touche une lettre des paroles.</div>
             </div>
           </details>
-          <div style="display:flex; gap:8px; margin:0 0 8px;">
-            <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" onmousedown="event.preventDefault()" onclick="pasteImageIntoLyrics()">🖼️ Coller la photo des paroles ici (telle quelle)</button>
-          </div>
+          <details class="opt acc acc-photo" id="acc-photo"><summary>📸 Capture de paroles · importer une photo</summary><div class="opt-body">
+            <button type="button" class="btn btn-photo btn-full" onmousedown="event.preventDefault()" onclick="pasteImageIntoLyrics()">📸 Capturer la photo des paroles ici</button>
+            <div class="hint" style="margin-top:8px;">La photo se pose telle quelle, sans lecture ni modification, à l’endroit de ton curseur.</div>
+          </div></details>
           <input type="file" id="img-lyrics-input-here" accept="image/*" style="display:none;" onchange="handleLyricsImageHere(event)">
           <div class="sec-bar" id="sec-bar">
             <div class="sec-chips" id="sec-chips"></div>
             <button type="button" class="sec-help" onmousedown="event.preventDefault()" onclick="document.getElementById('sec-hint').classList.toggle('open')" aria-label="Aide">?</button>
-            <div class="sec-hint" id="sec-hint">🎼 Touche une pastille pour poser une bande, puis écris les paroles dessous. <strong>2ᵉ touche sur la même pastille = bande ↻ : les paroles se remettent toutes seules.</strong> Touche une bande pour la placer à gauche, au centre ou à droite, la monter, la descendre ou la supprimer.</div>
+            <div class="sec-tools">
+              <button type="button" class="sec-tool" id="sec-pill-btn" onmousedown="event.preventDefault()" onclick="secTogglePillOnly()">🏷️ Pastille seule</button>
+            </div>
+            <div class="sec-hint" id="sec-hint">🎼 Touche une pastille pour poser une bande, puis écris les paroles dessous. <strong>2ᵉ touche sur la même pastille = pastille seule, sans réécrire les paroles : elle se pose au curseur, côte à côte avec la pastille d’avant. Touche-la ensuite pour la déplacer, la mettre dessous ou afficher les paroles.</strong> Touche une bande pour la placer à gauche, au centre ou à droite, la monter, la descendre ou la supprimer.</div>
           </div>
           <div class="lyrics-edit-columns">
             <div class="editable" id="input-lyrics" contenteditable="true" placeholder="Écris ou colle les paroles ici..."></div>
@@ -1829,9 +1941,7 @@ body[data-screen="home"] #back-fab{display:none;}
         </div>
       </div>
 
-      <details class="opt">
-        <summary>⚙️ Plus d'options (facultatif)</summary>
-        <div class="opt-body">
+      <details class="opt acc acc-blue" id="acc-link"><summary>🔗 Clip YouTube et recherche</summary><div class="opt-body">
           <div class="field">
             <label>Lien YouTube du clip</label>
             <input type="url" id="input-youtube" placeholder="https://www.youtube.com/watch?v=...">
@@ -1839,6 +1949,18 @@ body[data-screen="home"] #back-fab{display:none;}
               <button type="button" class="btn btn-secondary btn-sm" onclick="searchYoutubeClip()">🔎 Chercher le clip sur YouTube</button>
             </div>
           </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Chercher les paroles et accords</label>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="searchSongOnline('google')">🔎 Google</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="searchSongOnline('ultimate-guitar')">🎸 Ultimate Guitar</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="searchSongOnline('youtube')">▶️ YouTube</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="searchSongOnline('tontonremy')">🎻 Tonton Rémy</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="searchSongOnline('parolestahitiennes')">🌺 Paroles tahitiennes</button>
+            </div>
+          </div>
+      </div></details>
+      <details class="opt acc acc-green" id="acc-notes"><summary>🎼 Styles et notes de jeu</summary><div class="opt-body">
       <div class="field">
         <label>Autres styles (facultatif)</label>
         <div class="hint" style="margin-bottom:8px;">Coche les styles supplémentaires dans lesquels cette chanson doit aussi apparaître.</div>
@@ -1866,18 +1988,7 @@ body[data-screen="home"] #back-fab{display:none;}
               </div>
             </div>
           </div>
-          <div class="field" style="margin-bottom:0;">
-            <label>Chercher les paroles et accords</label>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button type="button" class="btn btn-secondary btn-sm" onclick="searchSongOnline('google')">🔎 Google</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="searchSongOnline('ultimate-guitar')">🎸 Ultimate Guitar</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="searchSongOnline('youtube')">▶️ YouTube</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="searchSongOnline('tontonremy')">🎻 Tonton Rémy</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="searchSongOnline('parolestahitiennes')">🌺 Paroles tahitiennes</button>
-            </div>
-          </div>
-        </div>
-      </details>
+      </div></details>
 
       <button class="btn btn-primary btn-full save-bar" id="save-song-btn" onclick="saveSong()">💾 Enregistrer la chanson</button>
     </div>
@@ -2615,8 +2726,11 @@ function confirmImportModal(){
   const box = document.getElementById('input-lyrics');
   const hasExisting = box.innerHTML && plainText(box.innerHTML).trim().length>0;
   if(hasExisting && !confirm('Ça va remplacer les paroles déjà présentes dans le formulaire par la version importée. Continuer ?')) return;
-  box.innerHTML = convertPastedSongText(raw);
+  const _pasted = convertPastedSongText(raw);
+  if(!dupConfirm(document.getElementById('input-title').value.trim(), document.getElementById('input-artist').value.trim(), _pasted, editingSongId, 'Tu colles les paroles de')) return;
+  box.innerHTML = _pasted;
   closeImportModal();
+  try{ sugRefresh(); }catch(e){}
 }
 /* Recherche internet pour trouver comment se joue le morceau
    (intro / couplet / refrain / solo), puis ouvre la fenêtre de collage. */
@@ -2690,6 +2804,7 @@ function confirmNotesImportModal(){
 
 let state = {
   theme:'light',
+  suggestOn:true,
   themeDefaultV2:true,
   fsFontSize:1.7,
   edFontSize:1,
@@ -2707,6 +2822,7 @@ let state = {
   medleys:[],
   langs:[],
   customSecs:[],
+  arrOn:true,
   gigs:[],
   folders:[],
   lastSongId:null,
@@ -2807,9 +2923,11 @@ async function loadData(){
     if(Array.isArray(data.songs)) state.songs = data.songs;
     if(Array.isArray(data.medleys)) state.medleys = data.medleys;
     if(Array.isArray(data.langs)) state.langs = data.langs;
+    if(typeof data.suggestOn === 'boolean') state.suggestOn = data.suggestOn;
     if(Array.isArray(data.customSecs)) state.customSecs = data.customSecs;
     if(Array.isArray(data.folders)) state.folders = data.folders;
     if(Array.isArray(data.gigs)) state.gigs = data.gigs;
+    if(typeof data.arrOn === 'boolean') state.arrOn = data.arrOn;
     if(Array.isArray(data.noteHistory)) state.noteHistory = data.noteHistory;
     if(data.lastSongId) state.lastSongId = data.lastSongId;
     if(data.langsV3) state.langsV3 = true;
@@ -4738,12 +4856,9 @@ function renderSongLyricsScreen(c){
   document.getElementById('ly-key').textContent = '🎹 '+c.key;
   const tpEl = document.getElementById('ly-tempo');
   if(tpEl){ tpEl.textContent = '🥁 '+(c.tempo||''); tpEl.style.display = c.tempo ? '' : 'none'; }
-  document.getElementById('ly-note-couplet').value = c.noteCouplet || '';
-  document.getElementById('ly-note-refrain').value = c.noteRefrain || '';
-  document.getElementById('ly-note-solo').value = c.noteSolo || '';
-  document.getElementById('ly-note-intro').value = c.noteIntro || '';
   document.getElementById('ly-body').innerHTML = expandSectionRepeats(c.lyrics || '') || '<p style="color:var(--text-dim)">(paroles vides)</p>';
   renderChordsBar('ly-chords-bar', c.lyrics);
+  try{ renderLyArr(c); }catch(e){}
   openYoutubeFromLyricsInit(c);
   try{ audInit(c); }catch(e){}
   const ytBtn = document.getElementById('ly-youtube-btn');
@@ -4928,6 +5043,7 @@ function applyFullscreenSong(c){
   else if(c.fsAlign!=='center') fsB.classList.add('fs-align-left');
   document.getElementById('fs-body').style.fontSize = (typeof c.fsFontSize === 'number' ? c.fsFontSize : state.fsFontSize)+'rem';
   renderChordsBar('fs-chords-bar', c.lyrics);
+  try{ renderFsArr(c); }catch(e){}
   updateFsYoutubeBtn(c);
   const fsView = document.getElementById('fullscreen-view');
   if(fsView) fsView.scrollTop = typeof c.fsScrollTop === 'number' ? c.fsScrollTop : 0;
@@ -5108,6 +5224,7 @@ function fsResumeIfNeeded(){
   return true;
 }
 function exitFullscreen(){
+  try{ fsArrHide(); }catch(e){}
   setFsAutoScroll(false);
   fsHideIntro();
   fsKeepAwake(false);
@@ -5250,7 +5367,7 @@ function openAddSong(existing){
   if(typeof setNoteMode === 'function') setNoteMode('off');
   if(existing){
     editingSongId = existing.id;
-    document.getElementById('addsong-title').textContent = '✏️ Modifier la chanson';
+    document.getElementById('addsong-title').textContent = '✏️ Studio · Modifier';
     document.getElementById('input-title').value = existing.title;
     document.getElementById('input-artist').value = existing.artist || '';
     document.getElementById('input-youtube').value = existing.youtubeUrl || '';
@@ -5270,7 +5387,7 @@ function openAddSong(existing){
     editLangIds = (existing.langIds || []).slice(); renderEditLangs();
   } else {
     editingSongId = null;
-    document.getElementById('addsong-title').textContent = '➕ Ajouter une chanson';
+    document.getElementById('addsong-title').textContent = '✍️ Studio d’écriture';
     document.getElementById('input-title').value = '';
     document.getElementById('input-artist').value = '';
     document.getElementById('input-youtube').value = '';
@@ -5526,11 +5643,7 @@ function addSongFromOcrText(rawText){
     : '<p><em>(Peu de texte détecté sur la photo — modifie cette chanson pour compléter les paroles.)</em></p>';
   const styleId = state.styles.length ? state.styles[0].id : '';
   const key = detectedKey || 'C';
-  const dup = findDuplicateSong(title, lyricsHtml, null);
-  if(dup){
-    const proceed = confirm('⚠️ Cette photo ressemble à une chanson déjà enregistrée : « '+dup.song.title+' » ('+dup.reason+'). Continuer quand même et créer une chanson séparée ?');
-    if(!proceed) return;
-  }
+  if(!dupConfirm(title, '', lyricsHtml, null, 'Tu ajoutes (photo)')) return;
   const newSong = {fsAlign:editSongAlign, id:uid(), title, artist:'', styleId, key, lyrics:lyricsHtml, modifiedAt:Date.now()};
   if(!newSong.addedAt) newSong.addedAt = Date.now(); state.songs.push(newSong);
   saveData();
@@ -5561,11 +5674,9 @@ function saveSong(){
   const noteIntro = document.getElementById('edit-note-intro').value.trim();
   const lyrics = document.getElementById('input-lyrics').innerHTML.trim();
   if(!title){ alert('Merci de donner un titre à la chanson.'); return; }
-  const dup = findDuplicateSong(title, lyrics, editingSongId);
-  if(dup){
-    const proceed = confirm('⚠️ Cette chanson ressemble à « '+dup.song.title+' » ('+dup.reason+'). Veux-tu quand même l\'enregistrer comme une chanson séparée ?');
-    if(!proceed) return;
-  }
+  { const _ex = editingSongId ? songById(editingSongId) : null;
+    const _chg = !_ex || uNorm(_ex.title) !== uNorm(title) || uNorm(_ex.artist) !== uNorm(artist);
+    if(_chg && !dupConfirm(title, artist, lyrics, editingSongId, 'Tu enregistres')) return; }
   if(editingSongId){
     const c = songById(editingSongId);
     c.title = title; c.artist = artist; c.youtubeUrl = youtubeUrl; c.styleId = styleId; c.extraStyleIds = extraStyleIds; c.key = key; c.tempo = tempo; c.lyrics = lyrics;
@@ -5616,7 +5727,7 @@ function cleanAllFormatting(){
         const tag = child.tagName;
         if(tag === 'BR'){ html += '<br>'; }
         else if(tag === 'RUBY'){ html += child.outerHTML; }
-        else if(child.classList && child.classList.contains('sec-band')){ html += child.outerHTML; }
+        else if(child.classList && (child.classList.contains('sec-band') || child.classList.contains('xmark'))){ html += child.outerHTML; }
         else if(tag === 'DIV' || tag === 'P'){
           const inner = walk(child), nx = child.nextSibling;
           const nextBand = nx && nx.nodeType === 1 && nx.classList.contains('sec-band');
@@ -6885,6 +6996,7 @@ function secIsEmptyNode(n){
   return !n.textContent.replace(/[\s ]/g,'');
 }
 let secLastAlign = 'left';
+let secPillOnly = false, secAutoBackup = null;
 function makeSecBand(id, isRep){
   const b = document.createElement('div');
   b.className = 'sec-band'; b.setAttribute('data-sec', id); b.setAttribute('data-label', secLabel(id));
@@ -6895,41 +7007,64 @@ function makeSecBand(id, isRep){
   if(secLastAlign !== 'left') b.setAttribute('data-al', secLastAlign);
   return b;
 }
+function secFragEmpty(frag){ const d = document.createElement('div'); d.appendChild(frag); return secIsEmptyNode(d) && !d.querySelector('.xmark'); }
 function insertSecBand(id){
   const box = document.getElementById('input-lyrics'); if(!box) return;
-  box.focus();
+  /* on relève l'endroit du curseur AVANT de redonner le focus (sinon il peut sauter au début) */
   const sel = window.getSelection();
   let range = null;
-  if(sel.rangeCount && box.contains(sel.anchorNode)) range = sel.getRangeAt(0).cloneRange();
+  const liveSel = sel.rangeCount && box.contains(sel.anchorNode) && document.activeElement === box;
+  if(liveSel) range = sel.getRangeAt(0).cloneRange();
   else if(lyricsSavedRange && box.contains(lyricsSavedRange.startContainer)) range = lyricsSavedRange.cloneRange();
+  else if(sel.rangeCount && box.contains(sel.anchorNode)) range = sel.getRangeAt(0).cloneRange();
   else { range = document.createRange(); range.selectNodeContents(box); range.collapse(false); }
+  if(!range.collapsed) range.collapse(false);
+  box.focus();
   const isRep = !!box.querySelector('.sec-band[data-sec="'+id+'"]:not([data-rep="1"])');
-  const band = makeSecBand(id, isRep);
+  const pillOnly = isRep || secPillOnly;
+  const band = makeSecBand(id, pillOnly);
+  if(pillOnly) band.setAttribute('data-hide', '1');
   let top = range.startContainer;
   if(top === box){
     box.insertBefore(band, box.childNodes[range.startOffset] || null);
   } else {
     while(top && top.parentNode !== box) top = top.parentNode;
     if(top && top.nodeType === 1 && /^(DIV|P)$/.test(top.nodeName) && !top.classList.contains('sec-band')){
-      if(secIsEmptyNode(top)) box.insertBefore(band, top);     /* ligne vide : la bande se pose au-dessus */
-      else box.insertBefore(band, top.nextSibling);              /* ligne écrite : la bande se pose dessous */
+      const pre = document.createRange(); pre.setStart(top, 0); pre.setEnd(range.startContainer, range.startOffset);
+      const post = document.createRange(); post.setStart(range.startContainer, range.startOffset); post.setEnd(top, top.childNodes.length);
+      const preEmpty = secFragEmpty(pre.cloneContents()), postEmpty = secFragEmpty(post.cloneContents());
+      if(preEmpty) box.insertBefore(band, top);                    /* curseur au début (ou ligne vide) : bande au-dessus */
+      else if(postEmpty) box.insertBefore(band, top.nextSibling);   /* curseur en fin de ligne : bande dessous */
+      else {                                                        /* curseur au milieu : on coupe la ligne ici */
+        const rest = document.createElement(top.nodeName);
+        rest.appendChild(post.extractContents());
+        box.insertBefore(band, top.nextSibling);
+        box.insertBefore(rest, band.nextSibling);
+      }
     } else {
-      range.collapse(true); range.insertNode(band);              /* texte posé directement : on coupe ici */
+      range.collapse(true); range.insertNode(band);                /* texte posé directement : on coupe ici */
     }
   }
   let next = band.nextSibling;
-  if(!next || (next.nodeType === 1 && next.classList.contains('sec-band'))){
+  const isBand = function(n){ return n && n.nodeType === 1 && n.classList.contains('sec-band'); };
+  if(pillOnly){
+    /* pastille seule : côte à côte avec la pastille d'avant, sans réécrire de paroles */
+    let pv = band.previousSibling; const gap = [];
+    while(pv && !isBand(pv) && secIsEmptyNode(pv)){ gap.push(pv); pv = pv.previousSibling; }
+    if(isBand(pv) && pv.getAttribute('data-hide') === '1'){ gap.forEach(function(g){ g.remove(); }); pv.setAttribute('data-inline','1'); band.setAttribute('data-inline','1'); }
+    next = band.nextSibling;
+    if(!next){ const line = document.createElement('div'); line.appendChild(document.createElement('br')); box.appendChild(line); next = line; }
+  } else if(!next || isBand(next)){
     const line = document.createElement('div'); line.appendChild(document.createElement('br'));
     box.insertBefore(line, next); next = line;
   }
   const r = document.createRange();
-  if(next.nodeType === 3){ r.setStart(next, 0); } else { r.setStart(next, 0); }
+  if(isBand(next)){ r.setStartAfter(band); } else { r.setStart(next, 0); }
   r.collapse(true); sel.removeAllRanges(); sel.addRange(r);
   lyricsSavedRange = r.cloneRange();
   try{ band.scrollIntoView({block:'nearest', behavior:'smooth'}); }catch(e){}
   box.dispatchEvent(new Event('input', {bubbles:true}));
   updateSecChips();
-  if(isRep) setTimeout(function(){ openSecModal(band); }, 60);
 }
 /* ---- toucher une bande dans l'éditeur ---- */
 let secEditBand = null;
@@ -6938,7 +7073,7 @@ function openSecModal(band){
   const rep = band.getAttribute('data-rep') === '1';
   document.getElementById('sec-modal-title').textContent = band.getAttribute('data-label') + (rep ? ' ↻' : '');
   document.getElementById('sec-modal-hint').textContent = rep
-    ? 'Cette bande répète les paroles du même bloc, sans les réécrire. Si tu écris du texte dessous, c’est ton texte qui s’affichera à la place.'
+    ? 'Pastille seule : les paroles ne sont pas réécrites, elle sert de repère pour l’arrangement. Tu peux la placer où tu veux, à côté ou dessous, ou afficher les paroles répétées avec le bouton ci-dessous.'
     : 'Écris les paroles sous la bande. Tu peux la transformer en répétition d’un bloc déjà écrit.';
   const hb = document.getElementById('sec-hide-btn');
   hb.style.display = rep ? '' : 'none';
@@ -7527,6 +7662,528 @@ function renderPaie(){
   }).join('');
   body.innerHTML = h;
 }
+
+/* ============ ARRANGEMENT : pastilles, accords par section, plein écran ============ */
+let arrLy = [], arrFs = [], arrRaf = 0, arrPopTimer = null, arrLyOpen = -1;
+function arrPlain(h){ return String(h||'').replace(/<rt[^>]*>[\s\S]*?<\/rt>/gi,'').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\u00a0/g,' '); }
+function arrNorm(t){ return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim(); }
+function arrNoteField(id){
+  if(id === 'intro') return 'noteIntro';
+  if(/^c\d+$/.test(id)) return 'noteCouplet';
+  if(id === 'refrain' || id === 'prerefrain') return 'noteRefrain';
+  if(id === 'solo') return 'noteSolo';
+  return '';
+}
+function arrStyle(id){ const cu = secCustom(id); return cu ? '--sb:'+cu.color+'; --sbt:#fff;' : ''; }
+function arrCompress(list){
+  const a = []; list.forEach(function(x){ if(a[a.length-1] !== x) a.push(x); });
+  const n = a.length;
+  for(let p = 1; p <= n/2; p++){
+    if(n % p) continue;
+    let ok = true; for(let i = p; i < n && ok; i++) if(a[i] !== a[i % p]) ok = false;
+    if(ok) return {list:a.slice(0,p), times:n/p};
+  }
+  return {list:a, times:1};
+}
+function arrChordsText(it){
+  if(!it.chords || !it.chords.length) return '';
+  const c = arrCompress(it.chords);
+  return c.list.join(' · ') + (c.times > 1 ? ' ×' + c.times : '');
+}
+function buildArrangement(c){
+  const root = document.createElement('div'); root.innerHTML = c.lyrics || '';
+  const arr = []; let cur = null, bi = 0;
+  Array.prototype.slice.call(root.childNodes).forEach(function(n){
+    if(n.nodeType === 1 && n.classList.contains('sec-band')){
+      const id = n.getAttribute('data-sec');
+      cur = {id:id, label:n.getAttribute('data-label') || secLabel(id), rep:n.getAttribute('data-rep') === '1', style:arrStyle(id), chords:[], bi:bi++};
+      arr.push(cur);
+    } else if(cur && n.nodeType === 1){
+      Array.prototype.forEach.call(n.querySelectorAll('rt'), function(r){ const t = r.textContent.trim(); if(t) cur.chords.push(t); });
+    }
+  });
+  arr.forEach(function(it){
+    if(!it.chords.length){
+      const src = arr.find(function(o){ return o.id === it.id && o.chords.length; });
+      if(src) it.chords = src.chords.slice();
+    }
+    const f = arrNoteField(it.id); it.note = f ? (c[f] || '').trim() : '';
+  });
+  /* notes écrites pour des sections qui n'ont pas de pastille */
+  [['noteIntro','INTRO','intro'],['noteCouplet','COUPLET','c1'],['noteRefrain','REFRAIN','refrain'],['noteSolo','SOLO','solo']].forEach(function(f){
+    const t = (c[f[0]] || '').trim(); if(!t) return;
+    if(arr.some(function(o){ return arrNoteField(o.id) === f[0]; })) return;
+    arr.push({id:f[2], label:f[1], rep:false, style:'', chords:[], bi:-1, note:t});
+  });
+  if(!arr.length){
+    const all = []; Array.prototype.forEach.call(root.querySelectorAll('rt'), function(r){ const t = r.textContent.trim(); if(t && all.indexOf(t) === -1) all.push(t); });
+    if(all.length) arr.push({id:'x', label:'ACCORDS', rep:false, style:'--sb:#475569; --sbt:#fff;', chords:all, bi:-1, note:''});
+  }
+  return arr;
+}
+function arrPillsHtml(arr, where){
+  return arr.map(function(it, i){
+    const ch = arrChordsText(it);
+    return '<button type="button" class="arr-pill'+(it.rep ? ' rep' : '')+'" data-i="'+i+'" data-sec="'+it.id+'" style="'+it.style+'" onclick="event.stopPropagation(); arrTap('+i+',\''+where+'\')">'
+      + '<b>'+esc(it.label)+(it.rep ? ' ↻' : '')+'</b>' + (ch ? '<span>'+esc(ch)+'</span>' : '') + (it.note ? '<em>📝</em>' : '') + '</button>';
+  }).join('');
+}
+function arrDetailHtml(it){
+  const ch = arrChordsText(it);
+  return '<b>'+esc(it.label)+(it.rep ? ' ↻' : '')+'</b>'
+    + (ch ? '<div>🎹 '+esc(ch)+'</div>' : '')
+    + (it.note ? '<div>📝 '+esc(it.note)+'</div>' : '')
+    + (!ch && !it.note ? '<div style="opacity:.7;">Aucune note pour cette section. Pose des notes sur les paroles ou écris-les dans « Note » de la chanson.</div>' : '');
+}
+function renderLyArr(c){
+  const card = document.getElementById('ly-arr'); if(!card) return;
+  const has = !!arrPlain(c.lyrics).trim();
+  card.style.display = has ? '' : 'none';
+  if(!has) return;
+  arrLy = buildArrangement(c); arrLyOpen = -1;
+  const on = state.arrOn !== false;
+  card.classList.toggle('off', !on);
+  document.getElementById('ly-arr-chev').textContent = on ? '▾' : '▸';
+  document.getElementById('ly-arr-n').textContent = arrLy.length ? '(' + arrLy.length + ')' : '';
+  document.getElementById('ly-arr-pills').innerHTML = arrLy.length ? arrPillsHtml(arrLy, 'ly') : '<div class="arr-empty">Pas encore de pastilles. Touche « ✨ Auto » : l’appli lit les paroles et pose INTRO, COUPLETS et REFRAIN toute seule.</div>';
+  const d = document.getElementById('ly-arr-detail'); d.classList.remove('open'); d.innerHTML = '';
+  document.getElementById('ly-arr-undo').style.display = c.lyricsBackup ? '' : 'none';
+}
+function renderFsArr(c){
+  const el = document.getElementById('fs-arr'), fv = document.getElementById('fullscreen-view'); if(!el || !fv) return;
+  arrFs = buildArrangement(c);
+  const show = state.arrOn !== false && arrFs.length > 0;
+  fv.classList.toggle('arr-on', show);
+  el.style.display = show ? 'flex' : 'none';
+  el.innerHTML = show ? arrPillsHtml(arrFs, 'fs') : '';
+  el.scrollLeft = 0;
+  const pop = document.getElementById('fs-arr-pop'); if(pop) pop.style.display = 'none';
+  const b = document.getElementById('fs-arr-btn'); if(b) b.style.opacity = state.arrOn !== false ? '1' : '.5';
+  if(!fv._arrScroll){ fv._arrScroll = true; fv.addEventListener('scroll', arrOnScroll, {passive:true}); }
+  arrOnScroll();
+}
+function fsArrHide(){
+  const el = document.getElementById('fs-arr'); if(el) el.style.display = 'none';
+  const pop = document.getElementById('fs-arr-pop'); if(pop) pop.style.display = 'none';
+  const fv = document.getElementById('fullscreen-view'); if(fv) fv.classList.remove('arr-on');
+}
+function toggleArr(){
+  state.arrOn = state.arrOn === false; saveData();
+  const c = songById(currentSongId); if(!c) return;
+  renderLyArr(c);
+  if(document.getElementById('fullscreen-view').style.display !== 'none') renderFsArr(c);
+}
+function arrTap(i, where){
+  const arr = where === 'fs' ? arrFs : arrLy, it = arr[i]; if(!it) return;
+  const body = document.getElementById(where === 'fs' ? 'fs-body' : 'ly-body');
+  if(it.bi >= 0 && body){
+    const b = body.querySelectorAll('.sec-band')[it.bi];
+    if(b){
+      if(where === 'fs'){ const fv = document.getElementById('fullscreen-view'); fv.scrollTo({top: fv.scrollTop + b.getBoundingClientRect().top - 118, behavior:'smooth'}); }
+      else b.scrollIntoView({block:'center', behavior:'smooth'});
+    }
+  }
+  if(where === 'fs'){
+    const pop = document.getElementById('fs-arr-pop'); const pill = document.querySelector('#fs-arr .arr-pill[data-i="'+i+'"]');
+    pop.innerHTML = arrDetailHtml(it);
+    pop.style.borderColor = pill ? getComputedStyle(pill).backgroundColor : '#fff';
+    pop.style.display = 'block';
+    clearTimeout(arrPopTimer); arrPopTimer = setTimeout(function(){ pop.style.display = 'none'; }, 7000);
+  } else {
+    const d = document.getElementById('ly-arr-detail');
+    if(arrLyOpen === i){ d.classList.remove('open'); arrLyOpen = -1; return; }
+    arrLyOpen = i; d.innerHTML = arrDetailHtml(it); d.classList.add('open');
+  }
+}
+function arrOnScroll(){
+  if(arrRaf) return;
+  arrRaf = requestAnimationFrame(function(){
+    arrRaf = 0;
+    const strip = document.getElementById('fs-arr'); if(!strip || strip.style.display === 'none') return;
+    const bands = document.querySelectorAll('#fs-body .sec-band'); let idx = -1;
+    for(let i = 0; i < bands.length; i++){ if(bands[i].getBoundingClientRect().top <= 150) idx = i; else break; }
+    let act = null;
+    strip.querySelectorAll('.arr-pill').forEach(function(p){
+      const it = arrFs[+p.dataset.i]; const on = !!it && it.bi === idx && idx >= 0;
+      p.classList.toggle('on', on); if(on) act = p;
+    });
+    if(act){
+      const target = act.offsetLeft - strip.clientWidth / 2 + act.offsetWidth / 2;
+      if(Math.abs(strip.scrollLeft - target) > 40) strip.scrollTo({left: target, behavior:'smooth'});
+    }
+  });
+}
+
+/* ============ ARRANGEMENT AUTOMATIQUE (lecture de la structure des paroles) ============ */
+const ARR_LABEL_RE = /^\s*[\[\(\{#*\-–—\s]*(intro(?:duction)?|couplet|verse|strophe|refrain|chorus|pr[ée][\s-]*refrain|pre[\s-]*chorus|pont|bridge|solo|instrumental|final|outro|fin)\s*(\d{1,2})?\s*[\]\)\}:.\-–—*\s]*$/i;
+function arrLabelId(word, num, st){
+  const w = arrNorm(word).replace(/ /g,'');
+  if(w.indexOf('intro') === 0) return 'intro';
+  if(w === 'couplet' || w === 'verse' || w === 'strophe'){ if(num) st.cNum = Math.max(st.cNum, num); else st.cNum++; return 'c' + Math.min(num || st.cNum, 10); }
+  if(w === 'prerefrain' || w === 'prechorus') return 'prerefrain';
+  if(w === 'refrain' || w === 'chorus') return 'refrain';
+  if(w === 'pont' || w === 'bridge') return 'pont';
+  if(w === 'solo') return 'solo';
+  if(w === 'instrumental') return 'instru';
+  if(w === 'final') return 'final';
+  return 'outro';
+}
+function arrLines(root){
+  const lines = []; let cur = '';
+  const flush = function(){ lines.push(cur); cur = ''; };
+  const esc2 = function(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+  const walk = function(n){
+    if(n.nodeType === 3){ const parts = n.textContent.split('\n'); parts.forEach(function(t,i){ if(i > 0) flush(); cur += esc2(t); }); }
+    else if(n.nodeType === 1){
+      if(n.nodeName === 'BR'){ flush(); }
+      else if(/^(DIV|P|LI|H[1-6])$/.test(n.nodeName)){ if(cur !== '') flush(); Array.prototype.forEach.call(n.childNodes, walk); if(cur !== '') flush(); }
+      else cur += n.outerHTML;
+    }
+  };
+  Array.prototype.forEach.call(root.childNodes, walk);
+  if(cur !== '') flush();
+  return lines;
+}
+function autoStructureHtml(html){
+  const root = document.createElement('div'); root.innerHTML = html || '';
+  root.querySelectorAll('.sec-band').forEach(function(b){ b.remove(); });
+  const lines = arrLines(root);
+  let blocks = [], cur = null;
+  lines.forEach(function(l){
+    if(!arrPlain(l).trim()) cur = null;
+    else { if(!cur){ cur = {lines:[]}; blocks.push(cur); } cur.lines.push(l); }
+  });
+  if(!blocks.length) return null;
+  if(blocks.length === 1 && blocks[0].lines.length >= 8){ const L = blocks[0].lines; blocks = []; for(let i = 0; i < L.length; i += 4) blocks.push({lines:L.slice(i, i+4)}); }
+  blocks.forEach(function(b){
+    const m = ARR_LABEL_RE.exec(arrPlain(b.lines[0]));
+    if(m){ b.label = m[1]; b.num = m[2] ? parseInt(m[2],10) : 0; b.lines.shift(); }
+    b.key = arrNorm(b.lines.map(arrPlain).join(' '));
+    b.words = new Set(b.key.split(' ').filter(function(w){ return w.length > 1; }));
+  });
+  const n = blocks.length;
+  const jac = function(a,b){ if(!a.size || !b.size) return 0; let it = 0; a.forEach(function(x){ if(b.has(x)) it++; }); return it / (a.size + b.size - it); };
+  const grp = blocks.map(function(_,i){ return i; });
+  const find = function(i){ while(grp[i] !== i){ grp[i] = grp[grp[i]]; i = grp[i]; } return i; };
+  for(let i = 0; i < n; i++) for(let j = i+1; j < n; j++){
+    if(blocks[i].key.length < 6 || blocks[j].key.length < 6) continue;
+    if(blocks[i].key === blocks[j].key || jac(blocks[i].words, blocks[j].words) >= 0.72) grp[find(j)] = find(i);
+  }
+  const groups = {}; blocks.forEach(function(_,i){ const g = find(i); (groups[g] = groups[g] || []).push(i); });
+  let refRoot = null, best = 1;
+  Object.keys(groups).forEach(function(g){
+    const m = groups[g]; if(m.length < 2) return;
+    const lab = m.some(function(i){ return blocks[i].label && /refrain|chorus/i.test(blocks[i].label) && !/pr/i.test(blocks[i].label); });
+    const score = m.length + (lab ? 100 : 0);
+    if(score > best){ best = score; refRoot = +g; }
+  });
+  const refIdx = refRoot == null ? [] : groups[refRoot];
+  const st = {cNum:0}, seen = {}, out = [];
+  blocks.forEach(function(b, i){
+    const g = find(i); let id, rep = false;
+    if(seen[g]){ id = seen[g]; rep = true; }
+    else {
+      if(b.label) id = arrLabelId(b.label, b.num, st);
+      else if(g === refRoot) id = 'refrain';
+      else if(i === 0 && b.lines.length <= 1 && n > 2 && groups[g].length === 1 && refRoot != null && i < refIdx[0]) id = 'intro';
+      else if(i === n-1 && n > 3 && groups[g].length === 1 && b.lines.length <= 3 && refRoot != null && i > refIdx[refIdx.length-1]) id = 'outro';
+      else if(refRoot != null && groups[g].length === 1 && refIdx.length >= 2 && i > refIdx[0] && i < refIdx[refIdx.length-1] && i > 0 && find(i-1) === refRoot && i < n-1 && find(i+1) === refRoot && st.cNum >= 2) id = 'pont';
+      else { st.cNum++; id = 'c' + Math.min(st.cNum, 10); }
+      seen[g] = id;
+    }
+    out.push({id:id, rep:rep, lines:b.lines});
+  });
+  const wrap = document.createElement('div');
+  out.forEach(function(o){
+    const band = makeSecBand(o.id, o.rep); if(o.rep) band.setAttribute('data-hide','1');
+    wrap.appendChild(band);
+    if(!o.rep) o.lines.forEach(function(l){ const d = document.createElement('div'); d.innerHTML = l || '<br>'; wrap.appendChild(d); });
+  });
+  return {html: wrap.innerHTML, summary: out.map(function(o){ return secLabel(o.id) + (o.rep ? ' ↻' : ''); }).join(' → ')};
+}
+function arrAuto(){
+  const c = songById(currentSongId);
+  if(!c || !arrPlain(c.lyrics).trim()){ alert('Écris d’abord les paroles de la chanson.'); return; }
+  const hasBands = (c.lyrics || '').indexOf('sec-band') !== -1;
+  if(!confirm((hasBands ? 'Les pastilles actuelles seront remplacées.\n\n' : '') + 'L’appli va lire les paroles, repérer les couplets et le refrain, poser les pastilles et remplacer les refrains répétés par une simple pastille ↻.\n\nTu pourras annuler avec ↩.')) return;
+  const r = autoStructureHtml(c.lyrics);
+  if(!r){ alert('Je n’ai pas trouvé de paroles à structurer.'); return; }
+  c.lyricsBackup = c.lyrics; c.lyrics = r.html; saveData();
+  renderSongLyricsScreen(c);
+  const d = document.getElementById('ly-arr-detail'); d.innerHTML = '<b>✨ Arrangement posé</b><div>' + esc(r.summary) + '</div><div style="opacity:.7;">Vérifie, puis touche ↩ pour revenir aux paroles d’origine.</div>'; d.classList.add('open');
+}
+function arrUndo(){
+  const c = songById(currentSongId); if(!c || !c.lyricsBackup) return;
+  c.lyrics = c.lyricsBackup; delete c.lyricsBackup; saveData(); renderSongLyricsScreen(c);
+}
+function secTogglePillOnly(){
+  secPillOnly = !secPillOnly;
+  document.getElementById('sec-pill-btn').classList.toggle('on', secPillOnly);
+}
+function secAutoEditor(){
+  const box = document.getElementById('input-lyrics'); if(!box) return;
+  if(!arrPlain(box.innerHTML).trim()){ alert('Écris d’abord les paroles.'); return; }
+  if(!confirm('Poser automatiquement INTRO / COUPLETS / REFRAIN à partir des paroles ? Les refrains répétés deviennent une simple pastille ↻. Tu pourras annuler avec ↩.')) return;
+  const r = autoStructureHtml(box.innerHTML); if(!r){ alert('Rien à structurer.'); return; }
+  secAutoBackup = box.innerHTML; box.innerHTML = r.html;
+  box.dispatchEvent(new Event('input', {bubbles:true})); updateSecChips();
+  document.getElementById('sec-undo-btn').style.display = '';
+}
+function secUndoEditor(){
+  const box = document.getElementById('input-lyrics'); if(secAutoBackup == null) return;
+  box.innerHTML = secAutoBackup; secAutoBackup = null;
+  box.dispatchEvent(new Event('input', {bubbles:true})); updateSecChips();
+  document.getElementById('sec-undo-btn').style.display = 'none';
+}
+
+/* ============ v5 : doublons, suggestions, repère ] ×N, accordéons exclusifs ============ */
+function $id(x){ return document.getElementById(x); }
+function uNorm(s){
+  return String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[\u02bb\u02bc\u2018\u2019'`\u00b4]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+}
+function uTokens(s){
+  const n = uNorm(s); if(!n) return [];
+  const out = [];
+  n.split(' ').forEach(function(t){
+    if(t.length > 2 && /[\u3040-\u30ff\u3400-\u9fff\u0e00-\u0e7f]/.test(t)){ for(let i=0;i<t.length-1;i++) out.push(t.substr(i,2)); }
+    else out.push(t);
+  });
+  return out;
+}
+function uLyricsText(html){
+  const d = document.createElement('div'); d.innerHTML = html || '';
+  d.querySelectorAll('rt,.sec-band,.xmark,img').forEach(function(n){ n.remove(); });
+  return d.textContent || '';
+}
+const _lyCache = new Map();
+function songLy(c){
+  let e = _lyCache.get(c.id);
+  if(!e || e.s !== c.lyrics){
+    const toks = uTokens(uLyricsText(c.lyrics));
+    e = {s:c.lyrics, set:new Set(toks), txt:toks.join(' ')};
+    _lyCache.set(c.id, e);
+  }
+  return e;
+}
+function uLev(a,b){
+  if(a===b) return 0; if(Math.abs(a.length-b.length) > 2) return 3;
+  const m=a.length, n=b.length, d=[]; for(let i=0;i<=m;i++){ d[i]=[i]; } for(let j=1;j<=n;j++) d[0][j]=j;
+  for(let i=1;i<=m;i++) for(let j=1;j<=n;j++) d[i][j]=Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return d[m][n];
+}
+/* doublons : titre, artiste, paroles (toutes langues) */
+function findDuplicates(title, artist, lyricsHtml, excludeId){
+  const nt = uNorm(title), na = uNorm(artist);
+  const toks = uTokens(uLyricsText(lyricsHtml)), ws = new Set(toks);
+  const out = [];
+  state.songs.forEach(function(c){
+    if(c.id === excludeId) return;
+    const reasons = []; let sc = 0;
+    const ct = uNorm(c.title), ca = uNorm(c.artist);
+    const sameArtist = !!(na && ca && na === ca);
+    if(nt && ct){
+      if(ct === nt){ reasons.push(sameArtist ? 'même titre et même artiste' : 'titre identique'); sc += 100; }
+      else if(nt.length >= 5 && ct.length >= 5 && (uLev(ct, nt) <= 1 || ((ct.indexOf(nt) !== -1 || nt.indexOf(ct) !== -1) && Math.min(ct.length, nt.length)/Math.max(ct.length, nt.length) >= 0.6))){
+        reasons.push('titre très proche'); sc += 60;
+      }
+    }
+    if(ws.size >= 8){
+      const e = songLy(c);
+      if(e.set.size >= 8){
+        let common = 0; ws.forEach(function(w){ if(e.set.has(w)) common++; });
+        const jac = common / (ws.size + e.set.size - common);
+        const cont = common / Math.min(ws.size, e.set.size);
+        if(jac >= 0.8){ reasons.push('paroles très similaires ('+Math.round(jac*100)+' %)'); sc += 90; }
+        else if(cont >= 0.92 && Math.min(ws.size, e.set.size) >= 12){ reasons.push('paroles déjà présentes ('+Math.round(cont*100)+' %)'); sc += 70; }
+      }
+    }
+    if(reasons.length){ if(sameArtist && reasons.join('').indexOf('artiste') === -1) reasons.push('même artiste'); out.push({song:c, reasons:reasons, score:sc}); }
+  });
+  out.sort(function(a,b){ return b.score - a.score; });
+  return out;
+}
+function dupConfirm(title, artist, html, excludeId, what){
+  const d = findDuplicates(title, artist, html, excludeId);
+  if(!d.length) return true;
+  let m = '⚠️ DOUBLON POSSIBLE\n\n' + (what || 'Tu ajoutes') + ' « ' + (title || 'sans titre') + ' »' + (artist ? ' (' + artist + ')' : '') + '\n\nDéjà dans ton répertoire :\n';
+  d.slice(0,5).forEach(function(x){
+    m += '• n°' + (x.song.num || '?') + ' « ' + x.song.title + ' »' + (x.song.artist ? ' — ' + x.song.artist : '') + '\n   → ' + x.reasons.join(' · ') + '\n';
+  });
+  if(d.length > 5) m += '… et ' + (d.length - 5) + ' autre(s)\n';
+  return confirm(m + '\nAjouter quand même ?');
+}
+
+/* suggestions des chansons existantes (titre, artiste, paroles) */
+function sugUpdateToggle(){
+  const b = $id('sug-toggle'); if(!b) return;
+  b.textContent = state.suggestOn ? '💡 Suggestions : OUI' : '🔕 Suggestions : NON';
+  b.classList.toggle('on', !!state.suggestOn);
+}
+function toggleSuggest(){
+  state.suggestOn = !state.suggestOn; saveData(); sugUpdateToggle(); sugRefresh();
+  document.querySelectorAll('.sug-inline').forEach(function(x){ x.innerHTML = ''; });
+}
+function sugRowHtml(c, tags){
+  const st = styleById(c.styleId);
+  return '<button type="button" class="sug-row" onclick="sugOpen(\''+c.id+'\')"><span class="sg-no">'+(c.num||'')+'</span><span class="sug-t"><b>'+esc(c.title)+'</b><small>'+esc(c.artist||'—')+(st?' · '+esc(st.name):'')+'</small></span><span class="sug-tags">'+tags.map(function(t){ return '<i>'+esc(t)+'</i>'; }).join('')+'</span></button>';
+}
+function sugOpen(id){ try{ openSong(id, 'addsong'); }catch(e){} }
+function sugCompute(){
+  const title = $id('input-title').value, artist = $id('input-artist').value;
+  const lyHtml = $id('input-lyrics').innerHTML;
+  const dups = findDuplicates(title, artist, lyHtml, editingSongId);
+  const dupIds = new Set(dups.map(function(d){ return d.song.id; }));
+  const map = new Map();
+  const add = function(c, tag, sc){ let e = map.get(c.id); if(!e){ e = {c:c, tags:[], sc:0}; map.set(c.id, e); } if(e.tags.indexOf(tag) === -1) e.tags.push(tag); e.sc += sc; };
+  const tq = uNorm(title), aq = uNorm(artist);
+  const tw = tq.split(' ').filter(Boolean), aw = aq.split(' ').filter(Boolean);
+  state.songs.forEach(function(c){
+    if(c.id === editingSongId || dupIds.has(c.id)) return;
+    const ct = uNorm(c.title), ca = uNorm(c.artist);
+    if(tq.length >= 2 && tw.every(function(w){ return ct.indexOf(w) !== -1; })) add(c, 'titre', ct.indexOf(tq) === 0 ? 80 : 60);
+    if(aq.length >= 2 && ca && aw.every(function(w){ return ca.indexOf(w) !== -1; })) add(c, 'artiste', 40);
+  });
+  const qt = uTokens(uLyricsText(lyHtml));
+  if(qt.length >= 4){
+    const qset = new Set(qt.slice(0,60));
+    const wins = [qt.slice(0,6).join(' '), qt.slice(-6).join(' ')].filter(function(w){ return w.length >= 12; });
+    state.songs.forEach(function(c){
+      if(c.id === editingSongId || dupIds.has(c.id)) return;
+      const e = songLy(c); if(!e.set.size) return;
+      let common = 0; qset.forEach(function(w){ if(e.set.has(w)) common++; });
+      const ratio = common / qset.size;
+      const phrase = wins.some(function(w){ return e.txt.indexOf(w) !== -1; });
+      if(phrase || (qset.size >= 5 && ratio >= 0.7)) add(c, 'paroles', phrase ? 90 : Math.round(ratio*70));
+    });
+  }
+  const list = Array.from(map.values()).sort(function(a,b){ return b.sc - a.sc; }).slice(0,6);
+  return {dups:dups, list:list};
+}
+function sugRefresh(){
+  const p = $id('sug-panel'); if(!p) return;
+  sugUpdateToggle();
+  if(!state.suggestOn){ p.innerHTML = ''; return; }
+  let r; try{ r = sugCompute(); }catch(e){ p.innerHTML = ''; return; }
+  let h = '';
+  if(r.dups.length){
+    h += '<div class="sug-box dup"><div class="sug-head">⚠️ Doublon possible</div>' + r.dups.slice(0,4).map(function(d){ return sugRowHtml(d.song, d.reasons); }).join('') + '</div>';
+  }
+  if(r.list.length){
+    h += '<div class="sug-box"><div class="sug-head">💡 Déjà dans ton répertoire</div>' + r.list.map(function(x){ return sugRowHtml(x.c, x.tags); }).join('') + '</div>';
+  }
+  if(h) h += '<button type="button" class="sug-off" onclick="toggleSuggest()">🔕 Désactiver les suggestions</button>';
+  p.innerHTML = h;
+}
+let _sugT = null;
+function sugSoon(){ clearTimeout(_sugT); _sugT = setTimeout(sugRefresh, 320); }
+function sugFillArtists(){
+  const dl = $id('dl-artists'); if(!dl) return;
+  const seen = new Set(), arr = [];
+  state.songs.forEach(function(c){ const a = (c.artist||'').trim(); const k = uNorm(a); if(a && !seen.has(k)){ seen.add(k); arr.push(a); } });
+  arr.sort(function(a,b){ return a.localeCompare(b,'fr'); });
+  dl.innerHTML = state.suggestOn ? arr.map(function(a){ return '<option value="'+esc(a)+'">'; }).join('') : '';
+}
+(function(){
+  ['input-title','input-artist'].forEach(function(id){ const e = $id(id); if(e) e.addEventListener('input', sugSoon); });
+  const ly = $id('input-lyrics'); if(ly) ly.addEventListener('input', sugSoon);
+  const _oas = openAddSong;
+  openAddSong = function(){
+    const r = _oas.apply(this, arguments);
+    try{ sugFillArtists(); sugRefresh(); }catch(e){}
+    return r;
+  };
+  sugUpdateToggle();
+})();
+/* suggestions « existe déjà » sous les champs de nom (styles, dossiers, langues, medleys) */
+function sugAttachInline(id, getNames){
+  const inp = $id(id); if(!inp || inp._sugOn) return; inp._sugOn = true;
+  const box = document.createElement('div'); box.className = 'sug-inline'; inp.insertAdjacentElement('afterend', box);
+  const upd = function(){
+    if(!state.suggestOn){ box.innerHTML = ''; return; }
+    const q = uNorm(inp.value); if(!q){ box.innerHTML = ''; return; }
+    const names = (getNames() || []).filter(function(n){ return n && uNorm(n).indexOf(q) !== -1; }).slice(0,6);
+    if(!names.length){ box.innerHTML = ''; return; }
+    box.innerHTML = 'Déjà existant : ' + names.map(function(n){ return '<span class="sug-chip'+(uNorm(n)===q?' same':'')+'">'+esc(n)+(uNorm(n)===q?' ⚠️':'')+'</span>'; }).join('') +
+      ' <button type="button" class="sug-off" style="display:inline;" onclick="toggleSuggest()">🔕 Désactiver</button>';
+  };
+  inp.addEventListener('input', upd); inp.addEventListener('focus', upd);
+}
+(function(){
+  sugAttachInline('style-name-input', function(){ return state.styles.map(function(s){ return s.name; }); });
+  sugAttachInline('folder-name-input', function(){ return (state.folders||[]).map(function(s){ return s.name; }); });
+  sugAttachInline('lang-new-input', function(){ return (state.langs||[]).map(function(s){ return s.name; }); });
+  sugAttachInline('addmedley-name', function(){ return (state.medleys||[]).map(function(s){ return s.name; }); });
+  sugAttachInline('mm-name', function(){ return (state.medleys||[]).map(function(s){ return s.name; }); });
+})();
+
+/* position du curseur : relevée en continu */
+(function(){
+  const box = $id('input-lyrics'); if(!box) return;
+  const keep = function(){ const s = window.getSelection(); if(s && s.rangeCount && box.contains(s.anchorNode)) lyricsSavedRange = s.getRangeAt(0).cloneRange(); };
+  ['keyup','mouseup','touchend','blur','input','focus'].forEach(function(ev){ box.addEventListener(ev, keep); });
+})();
+
+/* repère ] ×N devant un paragraphe */
+let xLast = 2, xEdit = null;
+function xUpdateBtn(){ const b = $id('sec-x-btn'); if(b) b.textContent = '] ×' + xLast; }
+function insertXMark(){
+  const box = $id('input-lyrics'); if(!box) return;
+  const sel = window.getSelection();
+  let range = null;
+  if(sel.rangeCount && box.contains(sel.anchorNode) && document.activeElement === box) range = sel.getRangeAt(0).cloneRange();
+  else if(lyricsSavedRange && box.contains(lyricsSavedRange.startContainer)) range = lyricsSavedRange.cloneRange();
+  else { range = document.createRange(); range.selectNodeContents(box); range.collapse(false); }
+  range.collapse(true);
+  box.focus();
+  const s = document.createElement('span');
+  s.className = 'xmark'; s.setAttribute('contenteditable','false'); s.setAttribute('data-x', xLast); s.textContent = '] ×' + xLast;
+  let anchor = range.startContainer;
+  while(anchor && anchor !== box && !(anchor.nodeType === 1 && anchor.classList.contains('sec-band'))) anchor = anchor.parentNode;
+  if(anchor && anchor !== box){ range = document.createRange(); range.setStartAfter(anchor); range.collapse(true); }
+  range.insertNode(s);
+  const sp = document.createTextNode('\u00A0'); s.parentNode.insertBefore(sp, s.nextSibling);
+  const r = document.createRange(); r.setStartAfter(sp); r.collapse(true);
+  sel.removeAllRanges(); sel.addRange(r); lyricsSavedRange = r.cloneRange();
+  box.dispatchEvent(new Event('input', {bubbles:true}));
+}
+function openXModal(el){ xEdit = el; $id('x-custom').value = ''; $id('x-modal').classList.add('active'); }
+function xClose(){ $id('x-modal').classList.remove('active'); xEdit = null; }
+function xSet(n){
+  n = parseInt(n, 10); if(!(n >= 2)) n = 2; if(n > 99) n = 99;
+  xLast = n; xUpdateBtn();
+  if(xEdit){ xEdit.setAttribute('data-x', n); xEdit.textContent = '] ×' + n; $id('input-lyrics').dispatchEvent(new Event('input', {bubbles:true})); }
+  xClose();
+}
+function xDelete(){
+  if(xEdit){
+    const nx = xEdit.nextSibling;
+    if(nx && nx.nodeType === 3 && nx.textContent === '\u00A0') nx.remove();
+    xEdit.remove(); $id('input-lyrics').dispatchEvent(new Event('input', {bubbles:true}));
+  }
+  xClose();
+}
+(function(){
+  const box = $id('input-lyrics'); if(!box) return;
+  box.addEventListener('click', function(e){
+    const x = e.target.closest ? e.target.closest('.xmark') : null;
+    if(!x || !box.contains(x)) return;
+    if(box.classList.contains('note-mode-active')) return;
+    e.preventDefault(); openXModal(x);
+  });
+  xUpdateBtn();
+})();
+
+/* menus déroulants : un seul ouvert à la fois (dans chaque écran / fenêtre) */
+document.addEventListener('toggle', function(e){
+  const d = e.target; if(!d || d.tagName !== 'DETAILS' || !d.open || d.classList.contains('pa-mus')) return;
+  const scope = d.closest('.modal-sheet, .screen') || document;
+  scope.querySelectorAll('details[open]').forEach(function(o){
+    if(o === d || o.contains(d) || d.contains(o) || o.classList.contains('pa-mus')) return;
+    o.open = false;
+  });
+}, true);
+
 /* ============ APPLI CAPACITOR : sauvegardes envoyées vers « Enregistrer / Partager » ============ */
 (function(){
   const P = window.Capacitor && Capacitor.Plugins;
