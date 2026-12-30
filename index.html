@@ -1217,6 +1217,65 @@ body[data-screen="home"] #back-fab{display:none;}
 #screen-medley #medley-tab-random>.btn-primary:first-of-type{background:linear-gradient(120deg,#2563eb,#7c3aed) !important; color:#fff !important;}
 #screen-medley .mm-sticky{border-top:3px solid #7c3aed;}
 #screen-medley .field>label{color:var(--text);}
+
+/* ===== v6 : réglages, thèmes, nom, fond, artistes ===== */
+body.theme-dark.lyr-white{--lyric:#ffffff;}
+body.theme-dark.lyr-white .fs-content,body.theme-dark.lyr-white .fs-body{color:#ffffff;}
+body.has-bg .app{background:transparent;}
+#spell-toast{position:fixed; left:50%; bottom:calc(150px + var(--safe-bottom)); transform:translateX(-50%) translateY(16px); z-index:90; background:#111827; color:#fff; padding:8px 12px; border-radius:14px; font-size:.8rem; font-weight:700; display:flex; gap:10px; align-items:center; opacity:0; pointer-events:none; transition:.2s; text-transform:none; max-width:92vw;}
+#spell-toast.show{opacity:1; pointer-events:auto; transform:translateX(-50%) translateY(0);}
+#spell-toast button{border:none; background:#f59e0b; color:#1f1300; border-radius:10px; padding:4px 10px; font-weight:800; font-size:.75rem;}
+.set-seg{display:flex; gap:8px; margin-bottom:8px;}
+.set-seg button{flex:1; padding:11px 6px; border-radius:12px; border:1px solid var(--border); background:var(--card); color:var(--text-dim); font-family:'Baloo 2',sans-serif; font-weight:800;}
+.set-seg button.on{background:var(--accent); color:#fff; border-color:transparent;}
+.set-sw{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0;}
+.set-sw i{width:34px; height:34px; border-radius:50%; border:3px solid var(--border); cursor:pointer; display:block;}
+.set-sw i.on{border-color:var(--text); box-shadow:0 0 0 2px var(--bg), 0 0 0 4px var(--accent);}
+.name-prev{padding:12px; text-align:center; border-radius:14px; background:var(--card2); border:1px dashed var(--border); margin:8px 0; font-size:1.6rem; letter-spacing:3px; font-weight:800; text-transform:uppercase; overflow:hidden;}
+.theme-row{display:flex; align-items:center; gap:8px; padding:8px 10px; border:1px solid var(--border); border-radius:12px; margin:6px 0; background:var(--card); font-size:.85rem;}
+.theme-row b{flex:1; text-transform:none; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.theme-dots{display:flex; gap:3px;} .theme-dots i{width:14px; height:14px; border-radius:50%; display:block; border:1px solid rgba(0,0,0,.2);}
+.bg-thumb{width:100%; height:110px; border-radius:14px; background:var(--card2) center/cover no-repeat; border:1px solid var(--border); margin:6px 0 10px;}
+#bg-canvas{touch-action:none; border-radius:14px; border:3px solid var(--accent); max-width:100%; background:#222; cursor:grab;}
+.br-tabs.br3{grid-template-columns:repeat(3,1fr); gap:6px;}
+.br-tabs.br3 .br-tab{font-size:.74rem; padding:6px 4px;}
+#screen-mychansons[data-tab="artist"] .fab-style{display:none !important;}
+.art-item{display:flex; align-items:center; gap:12px; width:100%; text-align:left; padding:12px; border-radius:16px; border:1px solid var(--border); border-left:6px solid var(--ac,#16a34a); background:var(--card); color:var(--text); margin-bottom:8px; cursor:pointer; font:inherit;}
+.art-av{flex:none; width:46px; height:46px; border-radius:50%; background:var(--ac,#16a34a); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Baloo 2',sans-serif; font-weight:800; font-size:1.2rem; text-transform:uppercase; overflow:hidden; background-size:cover; background-position:center;}
+.art-main{flex:1; min-width:0; display:flex; flex-direction:column;}
+.art-main b{font-family:'Baloo 2',sans-serif; font-size:1rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.art-main small{font-size:.72rem; color:var(--text-dim); text-transform:none;}
+.bdg{display:inline-block; font-size:.62rem; font-weight:800; padding:1px 7px; border-radius:9px; margin:2px 3px 0 0; background:var(--card2); color:var(--text-dim); border:1px solid var(--border); text-transform:none;}
+.bdg.ok{background:#dcfce7; color:#166534; border-color:#86efac;} .bdg.todo{background:#fef3c7; color:#92400e; border-color:#fcd34d;} .bdg.tv{background:#dbeafe; color:#1e40af; border-color:#93c5fd;} .bdg.rd{background:#fce7f3; color:#9d174d; border-color:#f9a8d4;}
+.mt-sec{font-family:'Baloo 2',sans-serif; font-weight:800; font-size:.85rem; margin:14px 0 6px; padding:4px 10px; border-radius:8px; color:#fff; text-transform:uppercase;}
+.mt-cand{display:block; width:100%; text-align:left; margin:4px 0; padding:8px 10px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); font:inherit; font-size:.8rem; text-transform:none;}
+.mt-diff{display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:10px; background:var(--card2); margin:4px 0; font-size:.8rem; text-transform:none;}
+.mt-diff span{flex:1;}
+#meta-modal .modal-sheet{max-height:94vh; overflow-y:auto;}
+#meta-modal textarea,#art-bio-txt{width:100%; min-height:70px; border-radius:12px; padding:10px; border:1px solid var(--border); background:var(--card); color:var(--text); font:inherit; text-transform:none;}
+#screen-artist textarea{text-transform:none;}
+
+.ly-bio-btn{border:none; background:linear-gradient(120deg,#16a34a,#0d9488); color:#fff; border-radius:12px; padding:3px 11px; font-size:.72rem; font-weight:800; margin-left:6px; vertical-align:middle;}
+#ly-artist{display:flex; flex-wrap:wrap; align-items:center; gap:4px;}
+
+/* v8 : notes sur la ligne, orthographe, auteur-compositeur */
+.nt{display:inline; font:inherit !important; font-size:1em !important; font-weight:800; text-transform:none !important; letter-spacing:0; color:var(--nc,#06d6a0); background:color-mix(in srgb,var(--nc,#06d6a0) 16%,transparent); border-radius:6px; padding:0 4px; margin:0 3px; cursor:pointer; white-space:nowrap; -webkit-user-select:none; user-select:none;}
+.nt:active{filter:brightness(1.3);}
+br + .nt, .lyrics-box > .nt:first-child, .fs-body > .nt:first-child{margin-left:0;}
+body.notes-off .lyrics-box .nt, body.notes-off .fs-body .nt, body.notes-off .lyrics-box rt, body.notes-off .fs-body rt{display:none !important;}
+.lyrics-box,.fs-body,.editable,#input-lyrics{text-indent:0;}
+.spell-row{display:flex; align-items:center; gap:8px; padding:8px 4px; border-bottom:1px solid var(--border);}
+.spell-row input{width:auto; flex:none;}
+.spell-row .spell-w{flex:1; font-size:.95rem; text-transform:none;}
+.spell-row small{color:var(--text-dim); font-size:.7rem; max-width:90px; text-align:right;}
+.spell-row .btn{padding:4px 8px; flex:none;}
+#spell-modal .modal-sheet{max-height:92vh; overflow-y:auto;}
+#spell-rev-list{max-height:48vh; overflow-y:auto; margin:8px 0;}
+#nt-colors{display:flex; flex-wrap:wrap; gap:10px; margin:10px 0;}
+#nt-colors i{width:34px; height:34px; border-radius:50%; border:2px solid rgba(128,128,128,.5); display:inline-flex; align-items:center; justify-content:center; font-style:normal; font-size:.6rem; font-weight:800;}
+#fs-notes-btn.on,#ly-notes-btn.on{box-shadow:0 0 0 2px var(--accent) inset;}
+.set-seg button.on{background:var(--accent); color:#fff;}
+#input-lyrics .nt{outline:1px dashed rgba(128,128,128,.4);}
 </style>
 </head>
 <body class="theme-light" data-screen="home">
@@ -1704,16 +1763,49 @@ body[data-screen="home"] #back-fab{display:none;}
         <div class="song-list" id="search-results-list"></div>
       </div>
       <div id="style-browser">
-        <div class="br-tabs">
+        <div class="br-tabs br3">
           <button type="button" class="br-tab" id="br-tab-style" style="--tc:#7c3aed;" onclick="setBrowseTab('style')">🎼 Parcourir par style</button>
           <button type="button" class="br-tab" id="br-tab-folder" style="--tc:#f97316;" onclick="setBrowseTab('folder')">📁 Parcourir par dossier</button>
+          <button type="button" class="br-tab" id="br-tab-artist" style="--tc:#16a34a;" onclick="setBrowseTab('artist')">🎤 Artistes</button>
         </div>
         <div id="br-pane-style"><div class="style-grid" id="style-grid"></div></div>
         <div id="br-pane-folder" style="display:none;"><div class="style-grid" id="folder-grid"></div></div>
+        <div id="br-pane-artist" style="display:none;">
+          <button type="button" class="btn btn-primary btn-full" style="margin-bottom:10px; background:linear-gradient(120deg,#16a34a,#0d9488);" onclick="artNew()">➕ Nouvel artiste</button>
+          <div class="search-wrap" style="margin-bottom:10px;"><span class="sic">🔎</span><input type="text" id="art-q" placeholder="Rechercher un artiste..." oninput="renderArtists()"></div>
+          <div id="art-list"></div>
+        </div>
       </div>
     </div>
     <button type="button" class="btn btn-primary add-style-fab fab-style" onclick="openAddStyleModal()">➕ Ajouter un style</button>
     <button type="button" class="btn btn-primary add-style-fab fab-folder" onclick="openFolderModal()">➕ Nouveau dossier</button>
+  </div>
+
+  <!-- ===== ARTISTE ===== -->
+  <div class="screen" id="screen-artist">
+    <div class="topbar">
+      <button class="back-btn" onclick="back()">←</button>
+      <div class="title" id="art-title">🎤 Artiste</div>
+      <button class="home-btn" onclick="artSave()" title="Enregistrer">💾</button>
+      <button class="home-btn" onclick="goto('home',true)">🏠</button>
+    </div>
+    <div style="padding:18px 18px 120px;">
+      <details class="opt acc acc-green" id="art-bio" open><summary>📖 Biographie</summary><div class="opt-body">
+        <div class="field"><label>Nom d’artiste / groupe</label><input type="text" id="art-name" autocomplete="off"></div>
+        <div class="row2"><div class="field"><label>Prénom</label><input type="text" id="art-first"></div><div class="field"><label>Nom</label><input type="text" id="art-last"></div></div>
+        <div class="row2"><div class="field"><label>Naissance (année)</label><input type="text" id="art-born" inputmode="numeric" maxlength="4"></div><div class="field"><label>Décès (année)</label><input type="text" id="art-died" inputmode="numeric" maxlength="4"></div></div>
+        <div class="field"><label>Origine (lieu)</label><input type="text" id="art-origin"></div>
+        <div class="field"><label>Biographie</label><textarea id="art-bio-txt" rows="7" placeholder="Parcours, style, anecdotes…"></textarea></div>
+        <button type="button" class="btn btn-primary btn-full" style="background:linear-gradient(120deg,#16a34a,#0d9488);" onclick="artSearch()">🌐 Rechercher sur internet et remplir</button>
+        <label style="display:flex; gap:6px; align-items:center; margin:8px 0; font-size:.78rem;"><input type="checkbox" id="art-over" style="width:auto;"> Remplacer aussi les champs déjà remplis</label>
+        <div class="hint" id="art-msg" style="margin-top:0;"></div>
+        <div class="row2"><button type="button" class="btn btn-secondary btn-sm" onclick="artOpenWeb('google')">🔎 Google</button><button type="button" class="btn btn-secondary btn-sm" onclick="artOpenWeb('wiki')">📚 Wikipédia</button></div>
+        <button type="button" class="btn btn-primary btn-full" style="margin-top:10px;" onclick="artSave()">💾 Enregistrer la fiche</button>
+        <button type="button" class="btn btn-danger btn-full btn-sm" style="margin-top:8px;" onclick="artDelete()">🗑️ Supprimer la fiche</button>
+      </div></details>
+      <details class="opt acc acc-violet" id="art-songs"><summary id="art-songs-sum">🎵 Ses chansons</summary><div class="opt-body"><div id="art-song-list"></div></div></details>
+      <details class="opt acc acc-orange" id="art-track" hidden><summary>📡 Suivi TV · radio · SACEM</summary><div class="opt-body"><div id="art-track-sum"></div><div id="art-track-list"></div></div></details>
+    </div>
   </div>
 
   <!-- ===== DOSSIER ===== -->
@@ -1776,6 +1868,9 @@ body[data-screen="home"] #back-fab{display:none;}
       <div class="lyrics-actions">
         <button class="btn btn-secondary" id="ly-youtube-btn" onclick="">▶️ Voir le clip YouTube</button>
         <button class="btn btn-secondary" onclick="editCurrentSong()">✏️ Modifier</button>
+        <button class="btn btn-secondary" id="ly-notes-btn" onclick="toggleNotes()">🎼 Notes : OUI</button>
+        <button class="btn btn-secondary" onclick="spellReviewOpen('song')">✎ Orthographe</button>
+        <button class="btn btn-secondary" onclick="openMeta(currentSongId)">🎼 Auteur · Compositeur</button>
         <button class="btn btn-danger" onclick="deleteCurrentSong()">🗑️ Supprimer</button>
         <button class="btn btn-secondary btn-full" onclick="openAddToMedley([currentSongId])">🎶 Ajouter à un medley</button>
         <button class="btn btn-primary btn-full" onclick="enterFullscreen()">⛶ Plein écran</button>
@@ -1859,6 +1954,8 @@ body[data-screen="home"] #back-fab{display:none;}
             <div class="grp" style="width:100%;">
               <div class="lbl">🧹 Mise en forme</div>
               <button type="button" class="btn btn-secondary btn-sm" onmousedown="event.preventDefault()" onclick="cleanAllFormatting()">🧹 Nettoyer les couleurs du texte</button>
+              <button type="button" class="btn btn-secondary btn-sm" onmousedown="event.preventDefault()" onclick="spellFixAll()">✎ Corriger l'orthographe</button>
+              <button type="button" class="btn btn-secondary btn-sm" onmousedown="event.preventDefault()" onclick="ntInsert()">➕ Note sur la ligne (au curseur)</button>
             </div>
             <div class="grp" style="width:100%;">
               <div class="lbl">🖊️ Couleur du texte (sélectionner du texte puis choisir une couleur)</div>
@@ -1941,6 +2038,13 @@ body[data-screen="home"] #back-fab{display:none;}
         </div>
       </div>
 
+      <details class="opt acc acc-green" id="acc-bio"><summary>🎼 Auteur · Compositeur</summary><div class="opt-body">
+    <div class="row2"><div class="field"><label>Année</label><input type="text" id="ed-year" inputmode="numeric" maxlength="4"></div><div class="field"><label>Auteur</label><input type="text" id="ed-author" autocomplete="off"></div></div>
+    <div class="field"><label>Compositeur</label><input type="text" id="ed-composer" autocomplete="off"></div>
+    <button type="button" class="btn btn-secondary btn-full" onclick="metaSearchFrom('ed-')">🌐 Rechercher sur internet</button>
+    <label style="display:flex; gap:6px; align-items:center; margin:8px 0; font-size:.78rem;"><input type="checkbox" id="ed-over" style="width:auto;"> Remplacer aussi les champs déjà remplis</label>
+    <div class="hint" id="ed-msg" style="margin-top:0;"></div><div id="ed-cands"></div>
+      </div></details>
       <details class="opt acc acc-blue" id="acc-link"><summary>🔗 Clip YouTube et recherche</summary><div class="opt-body">
           <div class="field">
             <label>Lien YouTube du clip</label>
@@ -2025,6 +2129,58 @@ body[data-screen="home"] #back-fab{display:none;}
         <div class="lbl-w"><strong>🌗 Thème</strong><span id="theme-desc">Sombre — lagon de nuit</span></div>
         <div class="switch" id="theme-switch" onclick="toggleTheme()"><div class="knob"></div></div>
       </div>
+      <details class="opt acc acc-teal" id="set-aff"><summary>🌗 Affichage, paroles et orthographe</summary><div class="opt-body">
+        <div class="field"><label>🎨 Couleur des paroles · mode sombre uniquement</label>
+          <div class="set-seg" id="lyr-seg"><button type="button" data-v="yellow" onclick="setLyrDark('yellow')">🟡 Jaune</button><button type="button" data-v="white" onclick="setLyrDark('white')">⚪ Blanc</button></div>
+          <div class="hint" style="margin:0;">Les couleurs que tu poses toi-même sur un mot ne changent pas. En mode clair, rien ne change.</div></div>
+        <div class="settings-row" style="margin:10px 0 0;">
+          <div class="lbl-w"><strong>✍️ Correction automatique</strong><span>Remet les accents (é è ê à ç…) pendant que tu écris, sauf si tu touches « Ignorer ».</span></div>
+          <div class="switch on" id="spell-switch" onclick="toggleSpell()"><div class="knob"></div></div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-full btn-sm" style="margin-top:8px;" onclick="spellReviewOpen('all')">✎ Vérifier l'orthographe de toutes mes chansons</button>
+        <button type="button" class="btn btn-secondary btn-full btn-sm" id="spell-reset" style="margin-top:8px;" onclick="spellResetIgnored()">🧹 Oublier les mots ignorés (0)</button>
+      </div></details>
+      <details class="opt acc acc-purple" id="set-notes"><summary>🎼 Notes sur la ligne</summary><div class="opt-body">
+        <button type="button" class="btn btn-secondary btn-full" id="set-notes-show" onclick="toggleNotes()">🎼 Notes : OUI</button>
+        <div class="field" style="margin-top:10px;"><label>Position</label><div class="set-seg" id="set-ninline"><button type="button" data-v="inline" onclick="setNotesInline('inline')">Sur la ligne</button><button type="button" data-v="above" onclick="setNotesInline('above')">Au-dessus</button></div></div>
+        <div class="field"><label>Couleur des notes</label><div class="set-seg" id="set-ncolor"><button type="button" data-v="red" onclick="setNoteColorMode('red')">🔴 Rouge</button><button type="button" data-v="rainbow" onclick="setNoteColorMode('rainbow')">🌈 1 couleur / note</button><button type="button" data-v="single" onclick="setNoteColorMode('single')">🎯 Ma couleur</button></div>
+        <label style="font-size:.78rem;">Ma couleur pour toutes les notes (gardée jusqu’à réinitialisation)</label>
+        <input type="color" id="set-ncolor-one" value="#ef4444" onchange="setNoteColorOne(this.value)" style="width:100%; height:40px;">
+        <button type="button" class="btn btn-secondary btn-full btn-sm" style="margin-top:8px;" onclick="resetNoteColors()">↺ Réinitialiser (rouge)</button></div>
+        <div class="hint">Touche une note dans une chanson (même en plein écran) pour voir l’accord au ukulélé, à la guitare, à la basse ou au piano.</div>
+      </div></details>
+      <details class="opt acc acc-orange" id="set-theme"><summary>🎉 Thèmes et fêtes</summary><div class="opt-body">
+        <div class="hint" id="theme-now" style="margin-top:0;"></div>
+        <div class="field"><label>Thème utilisé</label><select id="theme-pick" onchange="setThemePick(this.value)"></select></div>
+        <button type="button" class="btn btn-secondary btn-full btn-sm" onclick="setThemePick('default')">🌺 Rester au thème par défaut</button>
+        <div class="row2" style="margin-top:8px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('theme-file').click()">⬆️ Charger un thème</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="themeTemplate()">⬇️ Modèle à remplir</button>
+        </div>
+        <input type="file" id="theme-file" accept="application/json,.json" style="display:none;" onchange="themeImport(event)">
+        <div class="hint">Un thème ne change que les couleurs de l’accueil et des boutons, jamais la lisibilité. Les fêtes (Noël, Nouvel An, Pâques, Heiva…) s’activent seules selon la date de ton appareil.</div>
+        <div id="theme-user-list"></div>
+      </div></details>
+      <details class="opt acc acc-blue" id="set-name"><summary>🪪 Nom, police et fond d’écran</summary><div class="opt-body">
+        <div class="field"><label>Nom affiché sur l’accueil</label><input type="text" id="set-appname" maxlength="24" placeholder="Hitihaunui" oninput="setAppName(this.value)"></div>
+        <div class="row2">
+          <div class="field"><label>Police</label><select id="set-font" onchange="setAppFont(this.value)"></select></div>
+          <div class="field"><label>Forme</label><select id="set-shape" onchange="setAppShape(this.value)"><option value="gradient">Dégradé</option><option value="solid">Couleur unie</option><option value="outline">Contour</option><option value="shadow">Ombre lumineuse</option><option value="badge">Pastille</option></select></div>
+        </div>
+        <div class="field"><label>Couleur</label><div class="set-sw" id="set-name-colors"></div>
+          <input type="color" id="set-name-color" value="#06d6a0" oninput="setAppColor(this.value)" style="width:100%; height:38px; padding:2px;"></div>
+        <div class="name-prev" id="name-prev">Hitihaunui</div>
+        <button type="button" class="btn btn-secondary btn-full btn-sm" onclick="brandReset()">↺ Nom et style d’origine</button>
+        <div class="mt-sec" style="background:#2563eb; margin-top:16px;">🖼️ Fond d’écran</div>
+        <div class="bg-thumb" id="bg-thumb"></div>
+        <div class="row2">
+          <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('bg-file').click()">🖼️ Choisir et rogner</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="bgRemove()">🗑️ Retirer le fond</button>
+        </div>
+        <input type="file" id="bg-file" accept="image/*" style="display:none;" onchange="bgPick(event)">
+        <div class="field" style="margin-top:10px;"><label>Voile de lisibilité</label><input type="range" id="bg-veil" min="30" max="95" value="75" oninput="setBgVeil(this.value)"></div>
+      </div></details>
+
       <div class="settings-row">
         <div class="lbl-w"><strong>☁️ Sauvegarde</strong><span>Ton répertoire est sauvegardé automatiquement et retrouvable sur tes autres appareils.</span></div>
       </div>
@@ -2164,6 +2320,51 @@ body[data-screen="home"] #back-fab{display:none;}
     <button type="button" class="btn btn-secondary btn-full" style="margin-top:8px;" onclick="closeSecModal()">Fermer</button>
   </div>
 </div>
+
+<div class="modal-overlay" id="meta-modal">
+  <div class="modal-sheet">
+    <h3>🎼 Auteur · Compositeur</h3>
+    <div class="field"><label>🎵 Chanson</label><div id="mt-title" style="padding:10px 12px; border-radius:12px; background:var(--card2); font-weight:800;"></div></div>
+    <div class="row2"><div class="field"><label>Année</label><input type="text" id="mt-year" inputmode="numeric" maxlength="4"></div><div class="field"><label>Auteur</label><input type="text" id="mt-author" autocomplete="off"></div></div>
+    <div class="field"><label>Compositeur</label><input type="text" id="mt-composer" autocomplete="off"></div>
+    <button type="button" class="btn btn-secondary btn-full" onclick="metaSearchFrom('mt-')">🌐 Rechercher sur internet</button>
+    <label style="display:flex; gap:6px; align-items:center; margin:8px 0; font-size:.78rem;"><input type="checkbox" id="mt-over" style="width:auto;"> Remplacer aussi les champs déjà remplis</label>
+    <div class="hint" id="mt-msg" style="margin-top:0;"></div><div id="mt-cands"></div>
+    <button type="button" class="btn btn-primary btn-full" style="margin-top:14px;" onclick="metaSave()">💾 Enregistrer</button>
+    <div class="row2" style="margin-top:8px;"><button type="button" class="btn btn-secondary btn-sm" onclick="metaGoogle()">🔎 Google</button><button type="button" class="btn btn-secondary btn-sm" onclick="metaClose()">Fermer</button></div>
+  </div>
+</div>
+<div class="modal-overlay" id="spell-modal">
+  <div class="modal-sheet">
+    <h3>✎ Orthographe : propositions</h3>
+    <div class="hint" style="margin-top:0;">Décoche ce que tu ne veux pas changer. 🚫 = ne plus jamais proposer ce mot. Rien n’est modifié avant ta validation.</div>
+    <div class="row2"><button type="button" class="btn btn-secondary btn-sm" onclick="spellToggleAll(true)">Tout cocher</button><button type="button" class="btn btn-secondary btn-sm" onclick="spellToggleAll(false)">Tout décocher</button></div>
+    <div id="spell-rev-list"></div>
+    <button type="button" class="btn btn-primary btn-full" id="spell-rev-go" onclick="spellReviewApply()">✅ Corriger</button>
+    <button type="button" class="btn btn-secondary btn-full btn-sm" style="margin-top:8px;" onclick="spellReviewClose()">Annuler</button>
+  </div>
+</div>
+<div class="modal-overlay" id="nt-modal">
+  <div class="modal-sheet">
+    <h3 id="nt-title">🎼 Note</h3>
+    <button type="button" class="btn btn-primary btn-full" onclick="ntShow()">🎸 Voir l’accord (ukulélé, guitare, basse, piano)</button>
+    <div class="hint">Couleur de cette note :</div><div id="nt-colors"></div>
+    <div class="row2"><button type="button" class="btn btn-secondary btn-sm" onclick="ntReplace()">🔁 Remplacer par la note choisie</button><button type="button" class="btn btn-danger btn-sm" onclick="ntDelete()">🗑️ Supprimer</button></div>
+    <button type="button" class="btn btn-secondary btn-full btn-sm" style="margin-top:8px;" onclick="ntClose()">Fermer</button>
+  </div>
+</div>
+<div class="modal-overlay" id="bg-modal">
+  <div class="modal-sheet" style="text-align:center;">
+    <h3>🖼️ Fond d’écran</h3>
+    <div class="hint" style="margin-bottom:10px;">Glisse l’image pour la cadrer et règle le zoom. Le cadre a la forme de l’écran de cet appareil.</div>
+    <canvas id="bg-canvas"></canvas>
+    <input type="range" id="bg-zoom" min="100" max="400" value="100" oninput="bgZoom(this.value)" style="width:100%; margin-top:10px;">
+    <button type="button" class="btn btn-secondary btn-full btn-sm" onclick="bgFit()">↺ Adapter à l’écran</button>
+    <button type="button" class="btn btn-primary btn-full" style="margin-top:8px;" onclick="bgSave()">✅ Enregistrer ce fond</button>
+    <button type="button" class="btn btn-secondary btn-full" style="margin-top:8px;" onclick="document.getElementById('bg-modal').classList.remove('active')">Annuler</button>
+  </div>
+</div>
+<div id="spell-toast"></div>
 
 <div class="modal-overlay" id="folder-modal">
   <div class="modal-sheet">
@@ -2335,6 +2536,7 @@ body[data-screen="home"] #back-fab{display:none;}
 <div class="fs-fontsize-ctrl" id="fs-fontsize-ctrl" style="display:none;">
   <span class="fs-tempo-badge" id="fs-tempo-badge" style="display:none;"></span>
   <button class="fontsize-btn fs-yt-btn" id="fs-yt-btn" title="YouTube">▶️</button>
+  <button class="fontsize-btn" id="fs-notes-btn" title="Afficher / masquer les notes" onclick="toggleNotes()">🎼</button>
   <button class="fontsize-btn" id="fs-edit-btn" title="Modifier la chanson">✏️</button>
   <button class="fontsize-btn" id="fs-minus-btn">A−</button>
   <button class="fontsize-btn" id="fs-plus-btn">A+</button>
@@ -2530,6 +2732,7 @@ function transposeLyricsNotes(container, shift, preferSharp){
   container.querySelectorAll('rt').forEach(rt=>{
     rt.textContent = transposeNoteToken(rt.textContent, shift, preferSharp);
   });
+  container.querySelectorAll('.nt').forEach(nt=>{ const t = transposeNoteToken(nt.getAttribute('data-n')||nt.textContent, shift, preferSharp); nt.setAttribute('data-n', t); nt.textContent = t; });
 }
 function transposeLyricsHtml(html, shift, preferSharp){
   if(!shift || !html) return html;
@@ -2805,6 +3008,8 @@ function confirmNotesImportModal(){
 let state = {
   theme:'light',
   suggestOn:true,
+  appName:'', appFont:'', appNameColor:'', appNameShape:'gradient', bgImage:'', bgVeil:75,
+  notesShow:true, notesInline:true, noteColorMode:'red', noteColorOne:'#ef4444', themePick:'auto', themes:[], lyrDark:'yellow', spellOn:true, spellIgnore:[], artists:[],
   themeDefaultV2:true,
   fsFontSize:1.7,
   edFontSize:1,
@@ -2861,7 +3066,7 @@ function migrateSongsToEnglish(songs){
       const newKey = normalizeChordToken(c.key);
       if(newKey && newKey !== c.key){ c.key = newKey; changed = true; }
     }
-    if(c.lyrics && c.lyrics.indexOf('<rt')!==-1){
+    if(c.lyrics && (c.lyrics.indexOf('<rt')!==-1 || c.lyrics.indexOf('class="nt"')!==-1)){
       const tmp = document.createElement('div');
       tmp.innerHTML = c.lyrics;
       let lyricsChanged = false;
@@ -2869,6 +3074,7 @@ function migrateSongsToEnglish(songs){
         const newTxt = normalizeChordToken(rt.textContent);
         if(newTxt && newTxt !== rt.textContent){ rt.textContent = newTxt; lyricsChanged = true; }
       });
+      tmp.querySelectorAll('.nt').forEach(nt=>{ const newTxt = normalizeChordToken(nt.textContent); if(newTxt && newTxt !== nt.textContent){ nt.textContent = newTxt; nt.setAttribute('data-n', newTxt); lyricsChanged = true; } });
       if(lyricsChanged){ c.lyrics = tmp.innerHTML; changed = true; }
     }
   });
@@ -2924,6 +3130,12 @@ async function loadData(){
     if(Array.isArray(data.medleys)) state.medleys = data.medleys;
     if(Array.isArray(data.langs)) state.langs = data.langs;
     if(typeof data.suggestOn === 'boolean') state.suggestOn = data.suggestOn;
+    ['noteColorMode','noteColorOne'].forEach(function(k){ if(typeof data[k] === 'string') state[k] = data[k]; });
+    ['notesShow','notesInline'].forEach(function(k){ if(typeof data[k] === 'boolean') state[k] = data[k]; });
+    ['appName','appFont','appNameColor','appNameShape','bgImage','themePick','lyrDark'].forEach(function(k){ if(typeof data[k] === 'string') state[k] = data[k]; });
+    if(typeof data.bgVeil === 'number') state.bgVeil = data.bgVeil;
+    if(typeof data.spellOn === 'boolean') state.spellOn = data.spellOn;
+    ['themes','spellIgnore','artists'].forEach(function(k){ if(Array.isArray(data[k])) state[k] = data[k]; });
     if(Array.isArray(data.customSecs)) state.customSecs = data.customSecs;
     if(Array.isArray(data.folders)) state.folders = data.folders;
     if(Array.isArray(data.gigs)) state.gigs = data.gigs;
@@ -3300,7 +3512,7 @@ function back(){
 
 /* ============ THEME ============ */
 function applyTheme(){
-  document.body.className = state.theme === 'light' ? 'theme-light' : 'theme-dark';
+  document.body.className = (state.theme === 'light' ? 'theme-light' : 'theme-dark') + (state.lyrDark === 'white' ? ' lyr-white' : '') + (state.bgImage ? ' has-bg' : '') + (state.notesShow === false ? ' notes-off' : '');
   const sw = document.getElementById('theme-switch');
   const desc = document.getElementById('theme-desc');
   if(state.theme === 'light'){
@@ -3311,6 +3523,7 @@ function applyTheme(){
     desc.textContent = 'Sombre — lagon de nuit';
   }
   if(typeof applyNotePrefs === 'function') applyNotePrefs();
+  try{ applyHomeTheme(); lyrUpdateUi(); }catch(e){}
 }
 function toggleTheme(){
   state.theme = state.theme === 'light' ? 'dark' : 'light';
@@ -4845,7 +5058,7 @@ function renderSongLyricsScreen(c){
   try{ const ch = document.getElementById('ly-chips'); if(ch) ch.innerHTML = songChipsHtml(c); }catch(e){}
   const st = styleById(c.styleId);
   document.getElementById('ly-title').textContent = c.title.toUpperCase();
-  document.getElementById('ly-artist').textContent = c.artist ? '🎤 '+c.artist : '';
+  document.getElementById('ly-artist').innerHTML = (c.artist ? '<span>🎤 '+esc(c.artist)+'</span> ' : '') + '<button type="button" class="ly-bio-btn" onclick="openMeta(currentSongId)">🎼 Auteur · Compositeur</button>';
   document.getElementById('ly-style').textContent = (st? st.emoji+' '+st.name : '🎼 —');
   const extraWrap = document.getElementById('ly-extra-styles');
   if(extraWrap){
@@ -4856,7 +5069,7 @@ function renderSongLyricsScreen(c){
   document.getElementById('ly-key').textContent = '🎹 '+c.key;
   const tpEl = document.getElementById('ly-tempo');
   if(tpEl){ tpEl.textContent = '🥁 '+(c.tempo||''); tpEl.style.display = c.tempo ? '' : 'none'; }
-  document.getElementById('ly-body').innerHTML = expandSectionRepeats(c.lyrics || '') || '<p style="color:var(--text-dim)">(paroles vides)</p>';
+  document.getElementById('ly-body').innerHTML = notesBodyHtml(c) || '<p style="color:var(--text-dim)">(paroles vides)</p>';
   renderChordsBar('ly-chords-bar', c.lyrics);
   try{ renderLyArr(c); }catch(e){}
   openYoutubeFromLyricsInit(c);
@@ -5037,7 +5250,7 @@ function applyFullscreenSong(c){
   document.getElementById('fs-title').textContent = c.title.toUpperCase();
   document.getElementById('fs-key-value').textContent = '🎹 '+c.key;
   const fsB = document.getElementById('fs-body');
-  fsB.innerHTML = fsFormatLines(expandSectionRepeats(c.lyrics || ''));
+  fsB.innerHTML = fsFormatLines(notesBodyHtml(c));
   fsB.classList.remove('fs-align-left','fs-align-right');
   if(c.fsAlign==='right') fsB.classList.add('fs-align-right');
   else if(c.fsAlign!=='center') fsB.classList.add('fs-align-left');
@@ -5060,8 +5273,8 @@ function fsShowIntro(c){
   k.textContent = c.key ? '🎹 '+c.key : '';
   k.style.display = c.key ? '' : 'none';
   el.classList.remove('fade'); el.classList.add('show');
-  fsIntroTimer = setTimeout(()=>{ el.classList.add('fade'); }, 650);
-  fsIntroTimer2 = setTimeout(()=>{ el.classList.remove('show','fade'); }, 1000);
+  fsIntroTimer = setTimeout(()=>{ el.classList.add('fade'); }, 1650);
+  fsIntroTimer2 = setTimeout(()=>{ el.classList.remove('show','fade'); }, 2000);
 }
 function fsHideIntro(){
   clearTimeout(fsIntroTimer); clearTimeout(fsIntroTimer2);
@@ -5430,7 +5643,7 @@ async function createOcrWorker(){
 function lyricsLineToPlain(h){
   const d = document.createElement('div');
   d.innerHTML = h;
-  d.querySelectorAll('rt').forEach(r=>r.remove());
+  d.querySelectorAll('rt,.nt').forEach(r=>r.remove());
   return (d.textContent || '').replace(/ /g,' ').trim();
 }
 const META_KEY_RE = /^(?:cl[ée]|tonalit[ée]|key)\s*[:\-]?\s*([A-Ga-g][♯#♭b]?)\s*$/i;
@@ -5672,7 +5885,7 @@ function saveSong(){
   const noteRefrain = document.getElementById('edit-note-refrain').value.trim();
   const noteSolo = document.getElementById('edit-note-solo').value.trim();
   const noteIntro = document.getElementById('edit-note-intro').value.trim();
-  const lyrics = document.getElementById('input-lyrics').innerHTML.trim();
+  const lyrics = trimLineStarts(document.getElementById('input-lyrics').innerHTML.trim());
   if(!title){ alert('Merci de donner un titre à la chanson.'); return; }
   { const _ex = editingSongId ? songById(editingSongId) : null;
     const _chg = !_ex || uNorm(_ex.title) !== uNorm(title) || uNorm(_ex.artist) !== uNorm(artist);
@@ -5690,6 +5903,7 @@ function saveSong(){
     if(!newSong.addedAt) newSong.addedAt = Date.now(); state.songs.push(newSong);
     editingSongId = newSong.id;
   }
+  try{ studioSaveMeta(songById(editingSongId)); }catch(e){}
   saveData();
   renderStyleGrid();
   currentSongId = editingSongId;
@@ -5727,6 +5941,7 @@ function cleanAllFormatting(){
         const tag = child.tagName;
         if(tag === 'BR'){ html += '<br>'; }
         else if(tag === 'RUBY'){ html += child.outerHTML; }
+        else if(child.classList && child.classList.contains('nt')){ html += child.outerHTML; }
         else if(child.classList && (child.classList.contains('sec-band') || child.classList.contains('xmark'))){ html += child.outerHTML; }
         else if(tag === 'DIV' || tag === 'P'){
           const inner = walk(child), nx = child.nextSibling;
@@ -5897,13 +6112,13 @@ function extractChordsFromLyrics(html){
   const tmp = document.createElement('div');
   tmp.innerHTML = html || '';
   const seen = [];
-  tmp.querySelectorAll('rt').forEach(rt=>{
+  tmp.querySelectorAll('rt,.nt').forEach(rt=>{
     const txt = (rt.textContent||'').trim();
     if(txt && seen.indexOf(txt)===-1) seen.push(txt);
   });
   return seen;
 }
-function renderChordsBar(elId, html){
+function renderChordsBar(elId, html){ setTimeout(function(){ try{ notesRecolorEditor(); }catch(e){} }, 0);
   const el = document.getElementById(elId);
   if(!el) return;
   const chords = extractChordsFromLyrics(html);
@@ -5942,7 +6157,7 @@ function renderCurrentChordDiagram(){
   }
   const {svg, fretsText} = chordDiagramSVG(instrument, chordInfo);
   wrap.innerHTML = `<div class="chord-diagram-wrap">${svg}<div class="chord-diagram-frets">${esc(fretsText)}</div></div>
-    <div class="hint" style="margin-top:10px;">🟡 point jaune = note fondamentale de l'accord · 🟢 point vert = autre note de l'accord · chiffre = numéro de la case (0 = corde à vide).</div>`;
+    <div class="hint" style="margin-top:10px;">${instrument.id==='piano' ? '🟡 touche jaune = note fondamentale · 🟢 touches vertes = autres notes de l\'accord.' : '🟡 point jaune = note fondamentale de l\'accord · 🟢 point vert = autre note de l\'accord · chiffre = numéro de la case (0 = corde à vide).'}</div>`;
 }
 
 /* ============ POSER / DÉPLACER / SUPPRIMER DES NOTES AU CLIC ============ */
@@ -6292,7 +6507,9 @@ function exportData(){
     medleys:state.medleys,
     folders:state.folders||[],
     gigs:state.gigs||[],
-    customSecs:state.customSecs||[]
+    customSecs:state.customSecs||[],
+    artists:state.artists||[],
+    themes:state.themes||[]
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
   const url = URL.createObjectURL(blob);
@@ -6327,6 +6544,7 @@ function importData(event){
       event.target.value = '';
       return;
     }
+    try{ importExtras(data); }catch(e){}
     const incomingStyles = data.styles;
     const incomingSongs = data.songs;
     const incomingMedleys = Array.isArray(data.medleys) ? data.medleys : [];
@@ -7699,7 +7917,7 @@ function buildArrangement(c){
       cur = {id:id, label:n.getAttribute('data-label') || secLabel(id), rep:n.getAttribute('data-rep') === '1', style:arrStyle(id), chords:[], bi:bi++};
       arr.push(cur);
     } else if(cur && n.nodeType === 1){
-      Array.prototype.forEach.call(n.querySelectorAll('rt'), function(r){ const t = r.textContent.trim(); if(t) cur.chords.push(t); });
+      Array.prototype.forEach.call(n.querySelectorAll('rt,.nt'), function(r){ const t = r.textContent.trim(); if(t) cur.chords.push(t); });
     }
   });
   arr.forEach(function(it){
@@ -7716,7 +7934,7 @@ function buildArrangement(c){
     arr.push({id:f[2], label:f[1], rep:false, style:'', chords:[], bi:-1, note:t});
   });
   if(!arr.length){
-    const all = []; Array.prototype.forEach.call(root.querySelectorAll('rt'), function(r){ const t = r.textContent.trim(); if(t && all.indexOf(t) === -1) all.push(t); });
+    const all = []; Array.prototype.forEach.call(root.querySelectorAll('rt,.nt'), function(r){ const t = r.textContent.trim(); if(t && all.indexOf(t) === -1) all.push(t); });
     if(all.length) arr.push({id:'x', label:'ACCORDS', rep:false, style:'--sb:#475569; --sbt:#fff;', chords:all, bi:-1, note:''});
   }
   return arr;
@@ -7953,7 +8171,7 @@ function uTokens(s){
 }
 function uLyricsText(html){
   const d = document.createElement('div'); d.innerHTML = html || '';
-  d.querySelectorAll('rt,.sec-band,.xmark,img').forEach(function(n){ n.remove(); });
+  d.querySelectorAll('rt,.sec-band,.xmark,.nt,img').forEach(function(n){ n.remove(); });
   return d.textContent || '';
 }
 const _lyCache = new Map();
@@ -8091,6 +8309,7 @@ function sugFillArtists(){
   openAddSong = function(){
     const r = _oas.apply(this, arguments);
     try{ sugFillArtists(); sugRefresh(); }catch(e){}
+    try{ MP = 'ed-'; bioFill('ed-', arguments[0] && arguments[0].id ? arguments[0] : null); }catch(e){}
     return r;
   };
   sugUpdateToggle();
@@ -8183,6 +8402,866 @@ document.addEventListener('toggle', function(e){
     o.open = false;
   });
 }, true);
+
+
+/* ============ v6 : orthographe, couleur des paroles, thèmes, nom/fond, artistes ============ */
+const SPELL_ACC = "abandonne:abandonné abandonnee:abandonnée abandonnees:abandonnées abces:abcès abonne:abonné abonnes:abonnés abreger:abréger absurdite:absurdité absurdites:absurdités abimer:abîmer abimee:abîmée acceptee:acceptée accompagnee:accompagnée accordee:accordée accrochee:accrochée accroitre:accroître accuses:accusés accusee:accusée acces:accès acceder:accéder accelerateur:accélérateur accelerer:accélérer acharne:acharné achete:acheté achetee:achetée achetees:achetées acheve:achevé achevee:achevée achetent:achètent achetera:achètera acheterai:achèterai acheterait:achèterait acquitte:acquitté acquerir:acquérir activite:activité activites:activités activee:activée adapte:adapté adaptes:adaptés adaptee:adaptée adherer:adhérer adhesif:adhésif administre:administré adopte:adopté adoptee:adoptée adoree:adorée adressee:adressée adultere:adultère adequat:adéquat affame:affamé affames:affamés affamee:affamée affectes:affectés affectee:affectée agacant:agaçant agitee:agitée agresse:agressé agressivite:agressivité agressee:agressée agreable:agréable agreablement:agréablement agreables:agréables aidee:aidée aigue:aiguë aimee:aimée aine:aîné aines:aînés aisement:aisément alignes:alignés allie:allié allies:alliés alliee:alliée alliees:alliées allonge:allongé allonges:allongés allongee:allongée allumee:allumée allumees:allumées alle:allé allee:allée allees:allées allegations:allégations allegeance:allégeance alleger:alléger alles:allés allo:allô alterer:altérer aleatoire:aléatoire aleatoires:aléatoires amene:amené amenee:amenée amenees:amenées amitie:amitié amities:amitiés amnesie:amnésie amnesique:amnésique ampute:amputé amuses:amusés amusee:amusée amenent:amènent amenera:amènera amenerai:amènerai amere:amère amelioration:amélioration ameliorations:améliorations ameliorer:améliorer amelioree:améliorée americain:américain americaine:américaine americaines:américaines americains:américains ancetre:ancêtre ancetres:ancêtres androide:androïde anesthesie:anesthésie animes:animés animee:animée annoncait:annonçait annoncant:annonçant annulee:annulée annee:année annees:années antidepresseurs:antidépresseurs antiquite:antiquité antiquites:antiquités antecedent:antécédent antecedents:antécédents anterieure:antérieure anxiete:anxiété aneanti:anéanti aneantie:anéantie aneantir:anéantir aneantis:anéantis anevrisme:anévrisme aout:août apercoit:aperçoit apercu:aperçu apercue:aperçue apercus:aperçus apparait:apparaît apparaitra:apparaîtra apparaitre:apparaître appele:appelé appelee:appelée appelees:appelées appeles:appelés appliquee:appliquée apportee:apportée apportees:apportées approchee:approchée approprie:approprié appropriee:appropriée approuvee:approuvée appreciait:appréciait apprecient:apprécient apprecier:apprécier appreciera:appréciera apprecierait:apprécierait apprecierez:apprécierez apprecies:apprécies appreciez:appréciez apprecions:apprécions appreciee:appréciée apprehende:appréhendé apprehender:appréhender appuye:appuyé appat:appât appats:appâts appetit:appétit apres:après aperitif:apéritif araignee:araignée araignees:araignées archeologues:archéologues argente:argenté armee:armée armees:armées arrachee:arrachée arrangee:arrangée arriverent:arrivèrent arrivee:arrivée arrivees:arrivées arriere:arrière arrieres:arrières arret:arrêt arretais:arrêtais arretait:arrêtait arretant:arrêtant arretent:arrêtent arreter:arrêter arretera:arrêtera arreterait:arrêterait arreteras:arrêteras arreterez:arrêterez arreterons:arrêterons arreteront:arrêteront arretez:arrêtez arretiez:arrêtiez arretons:arrêtons arrets:arrêts arretee:arrêtée arretees:arrêtées artere:artère arteres:artères arterielle:artérielle assassine:assassiné assassines:assassinés assassinee:assassinée assemblee:assemblée assigne:assigné assignes:assignés assignee:assignée associe:associé associes:associés associee:associée assoiffe:assoiffé assoiffes:assoiffés assomme:assommé assuree:assurée assurement:assurément asteroide:astéroïde athlete:athlète athletes:athlètes atmosphere:atmosphère atrocites:atrocités attache:attaché attachee:attachée attachees:attachées attaquee:attaquée attarde:attardé attentionne:attentionné attiree:attirée attirees:attirées attrapee:attrapée attenuer:atténuer aupres:auprès aussitot:aussitôt autorises:autorisés autorisee:autorisée autorisees:autorisées autorite:autorité autorites:autorités avancee:avancée avancees:avancées avancait:avançait avancons:avançons avise:avisé avere:avéré averee:avérée aerien:aérien aerienne:aérienne aeriennes:aériennes aeriens:aériens aeroport:aéroport aeroports:aéroports ainee:aînée bacterie:bactérie bacteries:bactéries baissee:baissée balancee:balancée balancait:balançait balancant:balançant balancoire:balançoire banniere:bannière bannieres:bannières baptisee:baptisée bapteme:baptême barbeles:barbelés barriere:barrière barrieres:barrières barree:barrée basee:basée basees:basées baionnette:baïonnette beaute:beauté beautes:beautés bibliotheque:bibliothèque bibliotheques:bibliothèques bibliothecaire:bibliothécaire bientot:bientôt biere:bière bieres:bières blaspheme:blasphème blesse:blessé blesses:blessés blessee:blessée blessees:blessées blinde:blindé blindes:blindés blindee:blindée bloquee:bloquée bloquees:bloquées blame:blâme blamer:blâmer blames:blâmes blamez:blâmez ble:blé boite:boîte boites:boîtes bonde:bondé bonte:bonté bouchee:bouchée bouchees:bouchées bouclee:bouclée bouffee:bouffée bouffees:bouffées bouleversee:bouleversée bourre:bourré bourres:bourrés bourree:bourrée bouee:bouée boitier:boîtier branchee:branchée brides:bridés brisee:brisée brisees:brisées brievement:brièvement brode:brodé brouilles:brouillés broye:broyé brutalite:brutalité breche:brèche breve:brève brulaient:brûlaient brulait:brûlait brulant:brûlant brulante:brûlante brulent:brûlent bruler:brûler brulera:brûlera brulerai:brûlerai bruleront:brûleront brules:brûlés brulez:brûlez brulons:brûlons brulure:brûlure brulures:brûlures brulee:brûlée brulees:brûlées babord:bâbord bache:bâche batard:bâtard batards:bâtards bati:bâti batie:bâtie batiment:bâtiment batiments:bâtiments batir:bâtir batit:bâtit baton:bâton batonnets:bâtonnets batons:bâtons bebe:bébé bebes:bébés becane:bécane beguin:béguin belier:bélier beni:béni benie:bénie benir:bénir benis:bénis benisse:bénisse benit:bénit benite:bénite benediction:bénédiction benedictions:bénédictions benefice:bénéfice benefices:bénéfices beneficiaire:bénéficiaire beneficier:bénéficier benefique:bénéfique benevolat:bénévolat benevole:bénévole benevoles:bénévoles bequilles:béquilles beret:béret betail:bétail beton:béton beta:bêta bete:bête betement:bêtement betes:bêtes betise:bêtise betises:bêtises buche:bûche bucher:bûcher bucheron:bûcheron cacahuete:cacahuète cacahuetes:cacahuètes cachee:cachée cachees:cachées cafetiere:cafetière cafe:café cafeine:caféine cafes:cafés cafeteria:cafétéria caissiere:caissière calecon:caleçon calecons:caleçons cambriole:cambriolé camee:camée camera:caméra cameras:caméras camescope:caméscope canape:canapé canapes:canapés canoe:canoë capacite:capacité capacites:capacités captivite:captivité captures:capturés capturee:capturée caractere:caractère caracteres:caractères caracteristique:caractéristique caracteristiques:caractéristiques carre:carré carres:carrés carriere:carrière carrieres:carrières carree:carrée carrement:carrément cassee:cassée cassees:cassées cathedrale:cathédrale catheter:cathéter categorie:catégorie categories:catégories categoriquement:catégoriquement causee:causée causees:causées cavaliere:cavalière cavite:cavité caid:caïd cense:censé censee:censée censees:censées censes:censés centimetre:centimètre centimetres:centimètres centieme:centième changee:changée changees:changées chantee:chantée chargee:chargée chargees:chargées charite:charité chassee:chassée chastete:chasteté chaudiere:chaudière chaine:chaîne chaines:chaînes cheminee:cheminée cheminees:cheminées cherchee:cherchée chimpanze:chimpanzé chimpanzes:chimpanzés cholesterol:cholestérol cholera:choléra choques:choqués choquee:choquée choregraphie:chorégraphie chretien:chrétien chretienne:chrétienne chretiens:chrétiens chale:châle chassis:châssis chateau:château chateaux:châteaux chatelain:châtelain chatiment:châtiment cheque:chèque cheques:chèques chere:chère cheres:chères chevre:chèvre chevres:chèvres chequier:chéquier cheri:chéri cherie:chérie cherir:chérir cheris:chéris chene:chêne chomage:chômage chomeurs:chômeurs cimetiere:cimetière cimetieres:cimetières cingle:cinglé cingles:cinglés cinglee:cinglée cinquieme:cinquième cineaste:cinéaste cinema:cinéma citoyennete:citoyenneté civilise:civilisé civilises:civilisés civiere:civière clairiere:clairière clarte:clarté classee:classée classees:classées clerge:clergé cliche:cliché cliches:clichés clientele:clientèle cle:clé clemence:clémence clement:clément cles:clés cloture:clôture clotures:clôtures cocaine:cocaïne cognee:cognée coherent:cohérent coiffee:coiffée coince:coincé coinces:coincés coincee:coincée coincees:coincées collateraux:collatéraux college:collège collegue:collègue collegues:collègues collee:collée collees:collées colore:coloré colere:colère comite:comité commandite:commandité commandee:commandée commencerent:commencèrent commencee:commencée commenca:commença commencaient:commençaient commencais:commençais commencait:commençait commencant:commençant commencons:commençons commercant:commerçant commercants:commerçants communaute:communauté communautes:communautés communement:communément commemoration:commémoration commerages:commérages comparaitre:comparaître comparee:comparée compatibilite:compatibilité complexite:complexité complicite:complicité compliquee:compliquée compliquees:compliquées complete:complète completement:complètement completes:complètes complement:complément completer:compléter comportee:comportée composes:composés composee:composée comprimes:comprimés comprehensible:compréhensible comprehensif:compréhensif comprehension:compréhension comptabilite:comptabilité competence:compétence competences:compétences competent:compétent competente:compétente competition:compétition competitions:compétitions comete:comète comedie:comédie comedien:comédien comediens:comédiens comedies:comédies concentree:concentrée concernes:concernés concernee:concernée concocte:concocté condamnes:condamnés condamnee:condamnée conditionne:conditionné condoleances:condoléances confidentialite:confidentialité confine:confiné confirmee:confirmée confiee:confiée conformement:conformément confronte:confronté confrontes:confrontés confrontee:confrontée confrere:confrère confreres:confrères confrerie:confrérie confere:confère conferes:conférés conference:conférence conferences:conférences congele:congelé conglomerat:conglomérat congres:congrès congregation:congrégation conge:congé congedie:congédié congelateur:congélateur conges:congés connait:connaît connaitra:connaîtra connaitrai:connaîtrai connaitrais:connaîtrais connaitrait:connaîtrait connaitras:connaîtras connaitre:connaître connaitrez:connaîtrez connaitrons:connaîtrons connaitront:connaîtront connectes:connectés connectee:connectée conquerant:conquérant conquerir:conquérir conquete:conquête conquetes:conquêtes consacree:consacrée conseillere:conseillère considerent:considèrent considerable:considérable considerablement:considérablement considerais:considérais considerait:considérait considerant:considérant consideration:considération considerations:considérations considerer:considérer considerez:considérez considerons:considérons consideree:considérée considerees:considérées constituee:constituée consequence:conséquence consequences:conséquences consequent:conséquent contactee:contactée contamines:contaminés contaminee:contaminée continuite:continuité contrariee:contrariée contrefacon:contrefaçon contremaitre:contremaître contree:contrée contrees:contrées controlais:contrôlais controlait:contrôlait controlant:contrôlant controle:contrôle controlent:contrôlent controler:contrôler controlera:contrôlera controles:contrôles controleur:contrôleur controleurs:contrôleurs controlez:contrôlez controlons:contrôlons controlee:contrôlée convoques:convoqués convoquee:convoquée concois:conçois concu:conçu concue:conçue concues:conçues concus:conçus coopere:coopère cooperation:coopération cooperative:coopérative cooperer:coopérer cooperez:coopérez coordonnees:coordonnées cortege:cortège corvee:corvée corvees:corvées cote:côté cotes:côtés couchee:couchée coulee:coulée coupee:coupée coupees:coupées couronnee:couronnée couturiere:couturière coequipier:coéquipier coequipiers:coéquipiers coincide:coïncide coincidence:coïncidence coincidences:coïncidences cout:coût coutait:coûtait coutent:coûtent couter:coûter coutera:coûtera couterait:coûterait couteux:coûteux couts:coûts cratere:cratère creve:crève crevee:crevée creves:crèves criminalite:criminalité critere:critère criteres:critères croises:croisés croisiere:croisière croisee:croisée croitre:croître croute:croûte cruaute:cruauté crane:crâne cranes:crânes cranien:crânien creche:crèche creme:crème cremes:crèmes crevent:crèvent crea:créa creait:créait creanciers:créanciers creant:créant createur:créateur createurs:créateurs creatif:créatif creatifs:créatifs creation:création creations:créations creative:créative creativite:créativité creatrice:créatrice creature:créature creatures:créatures crecher:crécher credibilite:crédibilité credible:crédible credit:crédit credits:crédits cree:créé creent:créent creer:créer creera:créera creerait:créerait crees:créés creez:créez creneau:créneau creons:créons crepuscule:crépuscule cretin:crétin cretins:crétins creee:créée creees:créées crepe:crêpe crepes:crêpes crete:crête cuillere:cuillère cuilleres:cuillères cuisiniere:cuisinière culpabilite:culpabilité cupidite:cupidité curiosite:curiosité cablage:câblage cable:câble cables:câbles calin:câlin calins:câlins cecite:cécité ceder:céder cedera:cédera cederai:céderai cedez:cédez celeste:céleste celibat:célibat celibataire:célibataire celibataires:célibataires celebre:célèbre celebrent:célèbrent celebres:célèbres celebration:célébration celebrer:célébrer celebrite:célébrité celebrites:célébrités celebrons:célébrons ceramique:céramique cereales:céréales cerebral:cérébral cerebrale:cérébrale cerebrales:cérébrales cerebraux:cérébraux ceremonie:cérémonie ceremonies:cérémonies cesarienne:césarienne cone:cône cotelette:côtelette cotelettes:côtelettes cotoie:côtoie cotoyer:côtoyer damne:damné damnes:damnés damnee:damnée degre:degré degres:degrés dela:delà demandee:demandée demis:démis densite:densité derniere:dernière dernierement:dernièrement dernieres:dernières derriere:derrière dessinee:dessinée dessinees:dessinées destine:destiné destines:destinés destinee:destinée destinees:destinées deuxieme:deuxième diabete:diabète diabetique:diabétique diademe:diadème diametre:diamètre diarrhee:diarrhée difficulte:difficulté difficultes:difficultés diffusee:diffusée differe:diffère different:différent differemment:différemment difference:différence differences:différences differencie:différencie differencier:différencier differend:différend differends:différends differente:différente differentes:différentes differents:différents dignite:dignité digerer:digérer diplome:diplôme diplomee:diplômée dirigee:dirigée discotheque:discothèque discrete:discrète discretement:discrètement discrediter:discréditer discretion:discrétion disgrace:disgrâce disparait:disparaît disparaitra:disparaîtra disparaitre:disparaître disparaitront:disparaîtront disperses:dispersés disposes:disposés disposee:disposée disputee:disputée dissequer:disséquer diversite:diversité divinite:divinité divises:divisés divisee:divisée divorcee:divorcée dixieme:dixième donnee:donnée donnees:données dore:doré doree:dorée dorees:dorées dorenavant:dorénavant dores:dorés dote:doté dotes:dotés dotee:dotée douzieme:douzième doue:doué douee:douée doues:doués draguee:draguée droguee:droguée drole:drôle drolement:drôlement droles:drôles duree:durée deballer:déballer debarquement:débarquement debarquent:débarquent debarquer:débarquer debarques:débarques debarquez:débarquez debarras:débarras debarrasser:débarrasser debarrassera:débarrassera debarrassez:débarrassez debarrassee:débarrassée debat:débat debats:débats debattre:débattre debattu:débattu debauche:débauche debile:débile debiles:débiles debit:débit debiter:débiter debloque:débloque debloquer:débloquer debloques:débloques deborder:déborder debordes:débordés debordee:débordée deboucher:déboucher debouler:débouler deboule:déboulé debrancher:débrancher debris:débris debrouille:débrouille debrouillent:débrouillent debrouiller:débrouiller debrouillera:débrouillera debrouillerai:débrouillerai debrouilles:débrouilles debrouillez:débrouillez debrouillee:débrouillée debusquer:débusquer debut:début debutant:débutant debutante:débutante debutants:débutants debuter:débuter debutera:débutera debuts:débuts debacle:débâcle decadence:décadence decalage:décalage decaler:décaler decapite:décapité decapiter:décapiter decapotable:décapotable deceler:déceler decele:décelé decembre:décembre decence:décence decennie:décennie decennies:décennies decent:décent decente:décente deception:déception decerne:décerné decevant:décevant decevez:décevez decevoir:décevoir decevrai:décevrai decharge:décharge decharger:décharger decharges:décharges dechainer:déchaîner dechet:déchet dechets:déchets dechiffre:déchiffré dechiffrer:déchiffrer dechiqueter:déchiqueter dechiquete:déchiqueté dechirent:déchirent dechirer:déchirer dechirure:déchirure dechiree:déchirée dechu:déchu decida:décida decidais:décidais decidait:décidait decide:décidé decident:décident decider:décider decidera:décidera deciderai:déciderai decideras:décideras decides:décides decidez:décidez decidiez:décidiez decidons:décidons deciderent:décidèrent decidee:décidée decidement:décidément decime:décimé decisif:décisif decision:décision decisions:décisions decisive:décisive declara:déclara declarant:déclarant declaration:déclaration declarations:déclarations declarent:déclarent declarer:déclarer declares:déclarés declarez:déclarez declarons:déclarons declaree:déclarée declenchement:déclenchement declenchent:déclenchent declencher:déclencher declenchera:déclenchera declencheur:déclencheur declenchee:déclenchée declin:déclin decliner:décliner decode:décodé decoder:décoder decollage:décollage decolle:décolle decoller:décoller decollete:décolleté decoloration:décoloration decombres:décombres decomposition:décomposition decompresser:décompresser decompte:décompte deconnecte:déconnecté deconnecter:déconnecter deconner:déconner decor:décor decorateur:décorateur decoration:décoration decorations:décorations decore:décoré decorer:décorer decors:décors decoule:découle decouper:découper decoupee:découpée decourage:décourage decourager:décourager decouvert:découvert decouverte:découverte decouvertes:découvertes decouverts:découverts decouvrais:découvrais decouvrait:découvrait decouvrant:découvrant decouvre:découvre decouvrent:découvrent decouvres:découvres decouvrez:découvrez decouvrir:découvrir decouvrira:découvrira decouvrirai:découvrirai decouvriras:découvriras decouvrirez:découvrirez decouvrirons:découvrirons decouvriront:découvriront decouvrit:découvrit decouvrons:découvrons decret:décret decrire:décrire decris:décris decrit:décrit decrite:décrite decrivant:décrivant decrivent:décrivent decrivez:décrivez decrocher:décrocher decroches:décroches decrochez:décrochez decrypter:décrypter decrete:décrété deces:décès decede:décédé decedee:décédée decedes:décédés dedicace:dédicace dedicacer:dédicacer dedie:dédié dedier:dédier dediee:dédiée deduction:déduction deduire:déduire deduis:déduis deduit:déduit deesse:déesse defaillance:défaillance defaire:défaire defais:défais defait:défait defaite:défaite defaites:défaites defaut:défaut defauts:défauts defectueux:défectueux defend:défend defendais:défendais defendait:défendait defendant:défendant defendent:défendent defendeur:défendeur defendez:défendez defendra:défendra defendrai:défendrai defendre:défendre defends:défends defendu:défendu defendue:défendue defense:défense defenses:défenses defenseur:défenseur defenseurs:défenseurs defensive:défensive defi:défi deficience:déficience deficit:déficit defient:défient defier:défier defigure:défiguré defile:défilé defiler:défiler defini:défini definir:définir definis:définis definit:définit definitif:définitif definition:définition definitive:définitive definitivement:définitivement defis:défis defoncer:défoncer defonces:défoncés defoncee:défoncée deformation:déformation deformer:déformer defouler:défouler defunt:défunt defunte:défunte defunts:défunts degage:dégage degagent:dégagent degager:dégager degages:dégages degagez:dégagez degagee:dégagée degainer:dégainer degommer:dégommer degoter:dégoter degourdir:dégourdir degout:dégoût degoutant:dégoûtant degoutante:dégoûtante degoutants:dégoûtants degoutes:dégoûtes degradation:dégradation deguerpir:déguerpir degueulasse:dégueulasse deguise:déguisé deguisement:déguisement deguisements:déguisements deguiser:déguiser deguises:déguisés deguisee:déguisée degustation:dégustation deguster:déguster degat:dégât degats:dégâts degenere:dégénéré degenerescence:dégénérescence degeneres:dégénérés dejeunait:déjeunait dejeuner:déjeuner dejeuners:déjeuners dejeunes:déjeunes dejeunons:déjeunons dejoue:déjoué dejouer:déjouer deja:déjà delai:délai delais:délais delibere:délibéré deliberement:délibérément delicat:délicat delicate:délicate delicatement:délicatement delicates:délicates delicatesse:délicatesse delice:délice delices:délices delicieuse:délicieuse delicieusement:délicieusement delicieuses:délicieuses delicieux:délicieux delinquant:délinquant delinquants:délinquants delirant:délirant delire:délire delirer:délirer delires:délires delit:délit delits:délits delivrance:délivrance delivrer:délivrer deloger:déloger deluge:déluge delegue:délégué delegues:délégués delegation:délégation demange:démange demanteler:démanteler demantele:démantelé demarche:démarche demarrage:démarrage demarre:démarre demarrer:démarrer demarrez:démarrez demasque:démasqué demasquer:démasquer demence:démence dement:dément dementi:démenti deminage:déminage demineurs:démineurs demission:démission demissionner:démissionner demissionnes:démissionnes democrate:démocrate democrates:démocrates democratie:démocratie democratique:démocratique demode:démodé demoli:démoli demolir:démolir demolis:démolis demolit:démolit demolition:démolition demon:démon demoniaque:démoniaque demoniaques:démoniaques demons:démons demonstration:démonstration demonter:démonter demontrer:démontrer demenagement:déménagement demenager:déménager demenages:déménages demenageurs:déménageurs demenagez:déménagez demeler:démêler deni:déni deniche:déniché denicher:dénicher denigrer:dénigrer denominateur:dénominateur denomme:dénommé denommee:dénommée denoncer:dénoncer denoncerai:dénoncerai denouement:dénouement denue:dénué denuee:dénuée deodorant:déodorant depanner:dépanner depanneuse:dépanneuse depart:départ departement:département departements:départements departs:départs depassait:dépassait depassant:dépassant depassent:dépassent depasser:dépasser depasses:dépasses depassez:dépassez depassee:dépassée depeint:dépeint depend:dépend dependait:dépendait dependance:dépendance dependant:dépendant dependante:dépendante dependants:dépendants dependent:dépendent dependra:dépendra dependre:dépendre depends:dépends depens:dépens depensent:dépensent depenser:dépenser depenses:dépenses depensez:dépensez depistage:dépistage depit:dépit deplacement:déplacement deplacements:déplacements deplacent:déplacent deplacer:déplacer deplacez:déplacez deplacee:déplacée deplaisant:déplaisant deplacait:déplaçait deplacant:déplaçant deplait:déplaît deploie:déploie deploiement:déploiement deplorable:déplorable deplore:déplore deployer:déployer deploye:déployé deployes:déployés deposent:déposent deposer:déposer deposera:déposera deposerai:déposerai deposez:déposez deposition:déposition depositions:dépositions deposee:déposée deposees:déposées depotoir:dépotoir depouille:dépouille depouiller:dépouiller depourvu:dépourvu depressif:dépressif depression:dépression deprimant:déprimant deprimer:déprimer deprimee:déprimée depute:député deputes:députés depeche:dépêche depecher:dépêcher depeches:dépêches depechez:dépêchez depechons:dépêchons depot:dépôt depots:dépôts derailler:dérailler derange:dérange derangeait:dérangeait derangement:dérangement derangent:dérangent deranger:déranger derangera:dérangera derangerai:dérangerai derangerait:dérangerait derangez:dérangez derangee:dérangée deriver:dériver derobe:dérobé derober:dérober deroulait:déroulait deroule:déroule deroulement:déroulement deroulent:déroulent derouler:dérouler deroulera:déroulera deroulee:déroulée deroutant:déroutant desaccord:désaccord desaccords:désaccords desactive:désactivé desactiver:désactiver desagreable:désagréable desagreables:désagréables desamorcer:désamorcer desapprouve:désapprouve desarme:désarmé desarmer:désarmer desastre:désastre desastreux:désastreux desert:désert deserteur:déserteur deserteurs:déserteurs deserts:déserts desespoir:désespoir desespere:désespéré desesperes:désespérés desesperee:désespérée desesperement:désespérément deshabiller:déshabiller deshonneur:déshonneur deshonore:déshonoré deshonorer:déshonorer designee:désignée desinfectant:désinfectant desinfecter:désinfecter desintoxication:désintoxication desir:désir desirais:désirais desirait:désirait desire:désire desirent:désirent desirer:désirer desires:désires desireux:désireux desirez:désirez desirons:désirons desirs:désirs desobei:désobéi desobeir:désobéir desobeissance:désobéissance desole:désolé desoles:désolés desolee:désolée desordre:désordre desormais:désormais destabiliser:déstabiliser desequilibre:déséquilibre detachement:détachement detacher:détacher detachee:détachée detachees:détachées detail:détail detaille:détaillé detaillee:détaillée details:détails detectent:détectent detecter:détecter detecteur:détecteur detecteurs:détecteurs detection:détection detective:détective detectives:détectives detectee:détectée deteint:déteint detenait:détenait detend:détend detendre:détendre detends:détends detendu:détendu detenez:détenez detenir:détenir detenons:détenons detente:détente detenteur:détenteur detention:détention detenu:détenu detenue:détenue detenues:détenues detenus:détenus determination:détermination determine:déterminé determiner:déterminer determinera:déterminera determines:déterminés determinee:déterminée deterre:déterré deterrer:déterrer detestable:détestable detestaient:détestaient detestais:détestais detestait:détestait deteste:déteste detestent:détestent detester:détester detesterais:détesterais detestes:détestes detestez:détestez detestiez:détestiez detiennent:détiennent detiens:détiens detient:détient detonateur:détonateur detonateurs:détonateurs detonation:détonation detour:détour detournement:détournement detourner:détourner detournez:détournez detournee:détournée detraque:détraqué detresse:détresse detriment:détriment detritus:détritus detroit:détroit detruira:détruira detruirai:détruirai detruirait:détruirait detruire:détruire detruirons:détruirons detruiront:détruiront detruis:détruis detruisant:détruisant detruise:détruise detruisent:détruisent detruisez:détruisez detruisons:détruisons detruit:détruit detruite:détruite detruites:détruites detruits:détruits deterioration:détérioration devalise:dévalisé devaliser:dévaliser devaste:dévasté devastee:dévastée developpement:développement developpent:développent developper:développer developpee:développée deverrouiller:déverrouiller deverser:déverser deviation:déviation devie:dévié devier:dévier devisage:dévisage devoiler:dévoiler devorent:dévorent devorer:dévorer devotion:dévotion devoue:dévoué devouement:dévouement devoues:dévoués devouee:dévouée decois:déçois decoit:déçoit decu:déçu decue:déçue decus:déçus dinait:dînait diner:dîner dinera:dînera diners:dîners dines:dînes dinez:dînez dinons:dînons dome:dôme dument:dûment effacee:effacée effectue:effectué efficacite:efficacité effleure:effleuré effondre:effondré effondree:effondrée effraye:effrayé effrayes:effrayés effrayee:effrayée emballee:emballée embarquee:embarquée embarrasse:embarrassé embarrassee:embarrassée embauche:embauché embauchee:embauchée embrassee:embrassée embetant:embêtant embete:embête embeter:embêter emmenee:emmenée emmenees:emmenées emmenent:emmènent emmenera:emmènera emmenerai:emmènerai emmenage:emménagé emmenager:emménager emmenages:emménages empare:emparé empares:emparés emparee:emparée employe:employé employee:employée employees:employées employes:employés empoisonne:empoisonné empoisonnee:empoisonnée emportee:emportée emprisonne:emprisonné emprisonnes:emprisonnés emprisonnee:emprisonnée emprunte:emprunté empruntee:empruntée empechait:empêchait empechant:empêchant empechent:empêchent empecher:empêcher empechera:empêchera empecherai:empêcherai empecherait:empêcherait empechez:empêchez empechee:empêchée encercles:encerclés enchante:enchanté enchantee:enchantée enchaine:enchaîné enchainer:enchaîner enchaines:enchaînés enchainee:enchaînée enchere:enchère encheres:enchères encouragee:encouragée endette:endetté endommage:endommagé endommagee:endommagée endure:enduré enferme:enfermé enfermes:enfermés enfermee:enfermée enfermees:enfermées enfoncee:enfoncée engage:engagé engages:engagés engagee:engagée enlevee:enlevée enlevees:enlevées enlevement:enlèvement enlevements:enlèvements enlevent:enlèvent enlevera:enlèvera ennuye:ennuyé ennuyee:ennuyée enquetait:enquêtait enquete:enquête enquetent:enquêtent enqueter:enquêter enquetes:enquêtes enqueteur:enquêteur enqueteurs:enquêteurs enquetez:enquêtez enquetons:enquêtons enrage:enragé enregistree:enregistrée enregistrees:enregistrées enrole:enrôlé ensoleille:ensoleillé ensorcele:ensorcelé entasses:entassés enterre:enterré enterres:enterrés enterree:enterrée enterrees:enterrées entite:entité entites:entités entiere:entière entierement:entièrement entieres:entières entoure:entouré entoures:entourés entouree:entourée entrainant:entraînant entraine:entraîné entrainement:entraînement entrainent:entraînent entrainer:entraîner entrainera:entraînera entraines:entraînés entraineur:entraîneur entraineurs:entraîneurs entrainee:entraînée entrepot:entrepôt entrepots:entrepôts entree:entrée entrees:entrées enveloppee:enveloppée envole:envolé envolee:envolée envoye:envoyé envoyee:envoyée envoyees:envoyées envoyes:envoyés escroque:escroqué espece:espèce especes:espèces espere:espère esperent:espèrent esperes:espères esperaient:espéraient esperais:espérais esperait:espérait esperance:espérance esperant:espérant esperer:espérer esperez:espérez esperiez:espériez esperions:espérions esperons:espérons essaye:essayé essuye:essuyé esthetique:esthétique estimee:estimée estropie:estropié euphemisme:euphémisme europeen:européen europeenne:européenne europeens:européens exagere:exagéré exageres:exagères exagerer:exagérer exagerez:exagérez examinee:examinée excepte:excepté excite:excité excites:excités excitee:excitée exclusivite:exclusivité excrements:excréments excusee:excusée exces:excès exile:exilé expose:exposé exposes:exposés exposee:exposée exposees:exposées expressement:expressément expres:exprès expulse:expulsé expulses:expulsés expulsee:expulsée expedie:expédié expedier:expédier expedition:expédition expeditions:expéditions experience:expérience experiences:expériences experimental:expérimental experimentale:expérimentale experimente:expérimenté experimenter:expérimenter extremistes:extrémistes extremite:extrémité extremites:extrémités extreme:extrême extremement:extrêmement extremes:extrêmes exterieur:extérieur exterieure:extérieure exterieures:extérieures exterieurs:extérieurs execute:exécuté executer:exécuter executes:exécutés executif:exécutif execution:exécution executions:exécutions executee:exécutée fabriquee:fabriquée fabriquees:fabriquées faculte:faculté facultes:facultés faineant:fainéant faineants:fainéants falsifie:falsifié familiere:familière fantome:fantôme fantomes:fantômes fascinee:fascinée fatiguee:fatiguée fauche:fauché fauches:fauchés fauchee:fauchée facade:façade facon:façon faconne:façonné faconner:façonner facons:façons fenetre:fenêtre fenetres:fenêtres fermete:fermeté fermee:fermée fermees:fermées ferree:ferrée fertilite:fertilité fessee:fessée festivites:festivités fiance:fiancé fiances:fiancés fiancee:fiancée fiancailles:fiançailles fidele:fidèle fidelement:fidèlement fideles:fidèles fidelite:fidélité fierte:fierté filiere:filière filmee:filmée financiere:financière financierement:financièrement financieres:financières fixee:fixée fiere:fière fierement:fièrement fieres:fières fievre:fièvre flanque:flanqué flattee:flattée flaner:flâner fleche:flèche fleches:flèches fleau:fléau flechette:fléchette flechettes:fléchettes flute:flûte fondee:fondée forcement:forcément forcee:forcée foret:forêt forets:forêts forgee:forgée formalite:formalité formalites:formalités formee:formée forcait:forçait forcant:forçant fouettee:fouettée fournee:fournée fourriere:fourrière fourree:fourrée fragilite:fragilité francais:français francaise:française francaises:françaises frappee:frappée fraternite:fraternité fraiche:fraîche fraichement:fraîchement fraiches:fraîches fraicheur:fraîcheur frontiere:frontière frontieres:frontières frustre:frustré frustree:frustrée frere:frère freres:frères fregate:frégate frenesie:frénésie frequemment:fréquemment frequence:fréquence frequences:fréquences frequent:fréquent frequentais:fréquentais frequentait:fréquentait frequentations:fréquentations frequentent:fréquentent frequenter:fréquenter frequentes:fréquentes frequentez:fréquentez frole:frôlé fumee:fumée fumees:fumées funebre:funèbre funebres:funèbres funerailles:funérailles funeraire:funéraire fusee:fusée fusees:fusées fute:futé futee:futée fache:fâché facher:fâcher faches:fâchés facheuse:fâcheuse facheux:fâcheux fachez:fâchez fachee:fâchée feves:fèves federal:fédéral federale:fédérale federales:fédérales federation:fédération federaux:fédéraux fee:fée fees:fées felicitation:félicitation felicitations:félicitations felicite:félicite feliciter:féliciter feminin:féminin feminine:féminine feminines:féminines feminins:féminins feministe:féministe femur:fémur ferie:férié feroce:féroce feroces:féroces fetichiste:fétichiste fevrier:février fele:fêlé fetait:fêtait fete:fête fetent:fêtent feter:fêter fetera:fêtera fetes:fêtes fetez:fêtez fetons:fêtons gagnee:gagnée gaiete:gaieté galere:galère galeres:galères gangrene:gangrène gardee:gardée gardees:gardées garcon:garçon garcons:garçons garee:garée gelee:gelée geles:gelés geolier:geôlier glaciere:glacière glacee:glacée glacees:glacées glacage:glaçage glacon:glaçon glacons:glaçons glissee:glissée gonflee:gonflée gorgee:gorgée gouttiere:gouttière gout:goût gouter:goûter goutes:goûtes goutez:goûtez gouts:goûts gravite:gravité gravee:gravée greve:grève grillee:grillée grievement:grièvement grossiere:grossière grace:grâce graces:grâces gre:gré grele:grêle guerriere:guerrière guidee:guidée guere:guère gueri:guéri guerie:guérie guerilla:guérilla guerir:guérir guerira:guérira gueris:guéris guerison:guérison guerissent:guérissent guerisseur:guérisseur guerit:guérit guepe:guêpe gynecologue:gynécologue gachent:gâchent gacher:gâcher gacherait:gâcherait gaches:gâches gachette:gâchette gachez:gâchez gachis:gâchis gachons:gâchons gachee:gâchée gateau:gâteau gateaux:gâteaux gater:gâter gaterie:gâterie gatee:gâtée gene:gêne genes:gènes gere:gère gerent:gèrent geres:gères geant:géant geante:géante geantes:géantes geants:géants gemir:gémir gemissements:gémissements gemit:gémit genial:génial geniale:géniale geniales:géniales geniaux:géniaux genie:génie genies:génies genitales:génitales genitaux:génitaux genocide:génocide genome:génome general:général generale:générale generalement:généralement generateur:générateur generateurs:générateurs generation:génération generations:générations generaux:généraux generer:générer genereuse:généreuse genereusement:généreusement genereux:généreux generique:générique generosite:générosité genetique:génétique genetiques:génétiques geographie:géographie geographique:géographique geometrie:géométrie gerais:gérais gerait:gérait gerant:gérant gerer:gérer gerez:gérez genait:gênait genant:gênant genent:gênent gener:gêner genera:gênera generait:gênerait genez:gênez genee:gênée git:gît gite:gîte habilete:habileté habilite:habilité habille:habillé habilles:habillés habillee:habillée habillees:habillées habitue:habitué habitues:habitués habituee:habituée habitee:habitée handicape:handicapé handicapee:handicapée handicapes:handicapés hantee:hantée harcele:harcelé harcelee:harcelée harcelement:harcèlement hai:haï hair:haïr haissais:haïssais haissait:haïssait haissent:haïssent haissez:haïssez heurte:heurté hierarchie:hiérarchie honnete:honnête honnetement:honnêtement honnetes:honnêtes honnetete:honnêteté honoree:honorée hospitalise:hospitalisé hospitalisee:hospitalisée hospitalite:hospitalité hostilite:hostilité huitieme:huitième humanite:humanité humilie:humilié humiliee:humiliée huitres:huîtres hygiene:hygiène hypnotise:hypnotisé hypothese:hypothèse hypotheses:hypothèses hypothetique:hypothétique hysterique:hystérique hate:hâte hater:hâter heberger:héberger hebreu:hébreu helas:hélas helicoptere:hélicoptère helicopteres:hélicoptères hematome:hématome hemorragie:hémorragie hepatique:hépatique heritage:héritage herite:hérité heriter:hériter heritera:héritera heritier:héritier heritiers:héritiers heritiere:héritière heros:héros heroine:héroïne heroique:héroïque heroiques:héroïques heretiques:hérétiques hesitation:hésitation hesite:hésité hesiter:hésiter hesites:hésites hopital:hôpital hopitaux:hôpitaux hote:hôte hotel:hôtel hotels:hôtels hotes:hôtes hotesse:hôtesse hotesses:hôtesses icone:icône identifie:identifié identifies:identifiés identifiee:identifiée identite:identité identites:identités ideal:idéal ideale:idéale idealiste:idéaliste ideaux:idéaux idee:idée idees:idées illimite:illimité illegal:illégal illegale:illégale illegalement:illégalement illegales:illégales illegaux:illégaux illegitime:illégitime imaginee:imaginée imbibe:imbibé imbecile:imbécile imbeciles:imbéciles immatriculee:immatriculée immigre:immigré immigres:immigrés immobiliere:immobilière immunise:immunisé immunite:immunité immediat:immédiat immediate:immédiate immediatement:immédiatement impermeable:imperméable implante:implanté impliques:impliqués impliquee:impliquée impliquees:impliquées imposee:imposée impressionne:impressionné impressionnes:impressionnés impressionnee:impressionnée imprimes:imprimés impregne:imprégné imprevisible:imprévisible imprevu:imprévu imperatif:impératif imperial:impérial imperiale:impériale impots:impôts inapercu:inaperçu inapproprie:inapproprié incapacite:incapacité incarcere:incarcéré incinere:incinéré incompetence:incompétence incompetent:incompétent incontrolable:incontrôlable inconvenient:inconvénient inconvenients:inconvénients incruste:incrusté inculpe:inculpé inculpee:inculpée indemnite:indemnité indemnites:indemnités indifferent:indifférent indifference:indifférence indigene:indigène indigenes:indigènes indiquee:indiquée indefiniment:indéfiniment independamment:indépendamment independance:indépendance independant:indépendant independante:indépendante independants:indépendants indesirables:indésirables infectes:infectés infectee:infectée infeste:infesté infestee:infestée infidele:infidèle infideles:infidèles infiltre:infiltré infiltres:infiltrés infiltree:infiltrée infirmiere:infirmière infirmieres:infirmières infligee:infligée infligees:infligées informes:informés informee:informée infame:infâme inferieur:inférieur inferieure:inférieure inferieures:inférieures inferieurs:inférieurs ingredient:ingrédient ingredients:ingrédients ingere:ingéré ingenieur:ingénieur ingenieurs:ingénieurs ingenieux:ingénieux initie:initié inne:inné inoui:inouï inquiete:inquiète inquietant:inquiétant inquietante:inquiétante inquieter:inquiéter inquietez:inquiétez inquietude:inquiétude inquietudes:inquiétudes inquietee:inquiétée insense:insensé insensee:insensée inspiree:inspirée installe:installé installes:installés installee:installée instantanement:instantanément instaure:instauré insultee:insultée insurges:insurgés insere:inséré inserer:insérer intensite:intensité intensement:intensément intercepte:intercepté interfere:interfère interference:interférence interferences:interférences interferer:interférer intermediaire:intermédiaire interpretation:interprétation interpreter:interpréter interpretee:interprétée interroges:interrogés interrogee:interrogée interviewe:interviewé intimite:intimité intitule:intitulé intitulee:intitulée intolerable:intolérable intrepide:intrépide integre:intégré integrante:intégrante integrer:intégrer integrite:intégrité integree:intégrée interessait:intéressait interessant:intéressant interessante:intéressante interessantes:intéressantes interessants:intéressants interessent:intéressent interesser:intéresser interessera:intéressera interesserait:intéresserait interesses:intéressés interessez:intéressez interessee:intéressée interieur:intérieur interieure:intérieure interimaire:intérimaire interet:intérêt interets:intérêts invente:inventé inventee:inventée invite:invité invites:invités invitee:invitée invitees:invitées inevitable:inévitable inevitablement:inévitablement irrefutable:irréfutable irresistible:irrésistible isole:isolé isoles:isolés isolee:isolée israeliens:israéliens itineraire:itinéraire itineraires:itinéraires jete:jeté jetee:jetée jetees:jetées jetes:jetés journee:journée journees:journées jouee:jouée jugee:jugée juvenile:juvénile jesus:jésus karaoke:karaoké karate:karaté kidnappe:kidnappé kidnappes:kidnappés kidnappee:kidnappée kilometre:kilomètre kilometres:kilomètres kerosene:kérosène laissee:laissée laissees:laissées lancee:lancée lancees:lancées lanca:lança lancait:lançait lancant:lançant lancons:lançons larguee:larguée laterale:latérale laureat:lauréat lavee:lavée leucemie:leucémie levee:levée leves:lèves lecon:leçon lecons:leçons liberte:liberté libertes:libertés libere:libéré liberent:libèrent liberes:libérés liberal:libéral liberant:libérant liberation:libération liberaux:libéraux liberer:libérer liberera:libérera libererai:libérerai liberez:libérez liberee:libérée licencie:licencié lie:lié lies:liés lignee:lignée ligote:ligoté ligotee:ligotée limitee:limitée limitees:limitées lisiere:lisière litiere:litière litteraire:littéraire litteralement:littéralement litterature:littérature livree:livrée livrees:livrées lievre:lièvre liee:liée liees:liées localise:localisé logee:logée louee:louée loyaute:loyauté lumiere:lumière lumieres:lumières lycee:lycée lyceen:lycéen lyceenne:lycéenne lyceens:lycéens lycees:lycées lachait:lâchait lache:lâche lachent:lâchent lacher:lâcher lachera:lâchera lacherai:lâcherai lacheront:lâcheront laches:lâches lachete:lâcheté lachez:lâchez lachee:lâchée leche:lèche leches:lèches levent:lèvent levera:lèvera leverai:lèverai levre:lèvre levres:lèvres lecher:lécher legal:légal legale:légale legalement:légalement legales:légales legaux:légaux legendaire:légendaire legende:légende legendes:légendes leger:léger legers:légers legion:légion legions:légions legislation:législation legiste:légiste legistes:légistes legitime:légitime legitimes:légitimes legitimite:légitimité leguer:léguer legume:légume legumes:légumes legere:légère legerement:légèrement legeres:légères legerete:légèreté leopard:léopard lepreux:lépreux lesion:lésion lesions:lésions lezard:lézard lezards:lézards magnetique:magnétique magnetiques:magnétiques magnetisme:magnétisme magneto:magnéto magnetophone:magnétophone magnetoscope:magnétoscope majeste:majesté majorite:majorité malgre:malgré malhonnete:malhonnête malediction:malédiction maledictions:malédictions malefique:maléfique malefiques:maléfiques mammiferes:mammifères mangee:mangée manipulee:manipulée maniere:manière manieres:manières manquee:manquée manege:manège maquillee:maquillée maries:mariés mariee:mariée mariees:mariées marquee:marquée marecage:marécage marechal:maréchal maree:marée marees:marées maternite:maternité mathematique:mathématique mathematiques:mathématiques matinee:matinée matiere:matière matieres:matières maturite:maturité materiau:matériau materiaux:matériaux materiel:matériel materiels:matériels mausolee:mausolée macon:maçon maitre:maître maitres:maîtres maitresse:maîtresse maitresses:maîtresses maitrise:maîtrise maitriser:maîtriser maitrises:maîtrises maitrisez:maîtrisez menacee:menacée menacait:menaçait menacant:menaçant mentalite:mentalité mentionne:mentionné mentionnee:mentionnée mene:mène menee:menée menees:menées meurtriere:meurtrière millimetre:millimètre millimetres:millimètres millenaire:millénaire ministere:ministère miniere:minière minorite:minorité minorites:minorités minerale:minérale mineraux:minéraux misere:misère miserable:misérable miserables:misérables misericorde:miséricorde misericordieux:miséricordieux modele:modèle modeles:modèles modifiee:modifiée moitie:moitié moities:moitiés moleculaire:moléculaire molecule:molécule molecules:molécules momentanement:momentanément monastere:monastère montree:montrée montee:montée montees:montées monetaire:monétaire moquee:moquée moralite:moralité mortalite:mortalité mosquee:mosquée motives:motivés motivee:motivée mouillee:mouillée mouillees:mouillées municipalite:municipalité mure:mûre mures:mûres musee:musée musees:musées mute:muté mutile:mutilé mystere:mystère mysteres:mystères mysterieuse:mystérieuse mysterieusement:mystérieusement mysterieuses:mystérieuses mysterieux:mystérieux macher:mâcher machoire:mâchoire machoires:mâchoires male:mâle males:mâles meche:mèche meches:mèches menent:mènent menera:mènera menerai:mènerai menerait:mènerait meneront:mèneront mere:mère meres:mères metre:mètre metres:mètres mecanicien:mécanicien mecanique:mécanique mecaniques:mécaniques mecanisme:mécanisme mecanismes:mécanismes mecano:mécano mechamment:méchamment mechancete:méchanceté mechant:méchant mechante:méchante mechantes:méchantes mechants:méchants mecontent:mécontent mecontents:mécontents medaille:médaille medailles:médailles medaillon:médaillon medecin:médecin medecine:médecine medecins:médecins media:média medias:médias mediateur:médiateur mediation:médiation mediatique:médiatique medical:médical medicale:médicale medicalement:médicalement medicales:médicales medicament:médicament medicaments:médicaments medicaux:médicaux mediocre:médiocre mediocrite:médiocrité meditation:méditation mediter:méditer medium:médium mediums:médiums meduse:méduse mefaits:méfaits mefiance:méfiance mefiant:méfiant mefie:méfie mefient:méfient mefier:méfier megot:mégot megots:mégots megere:mégère melancolie:mélancolie melancolique:mélancolique melange:mélange melangent:mélangent melanger:mélanger melangez:mélangez melangee:mélangée melodie:mélodie memoire:mémoire memoires:mémoires memorable:mémorable memorial:mémorial memorise:mémorisé memoriser:mémoriser menage:ménage menager:ménager menages:ménages menagere:ménagère menageres:ménagères meningite:méningite meprends:méprends meprenez:méprenez mepris:mépris meprisable:méprisable meprise:méprise meprisent:méprisent mepriser:mépriser meritaient:méritaient meritais:méritais meritait:méritait merite:mérite meritent:méritent meriter:mériter meriterais:mériterais meriterait:mériterait merites:mérites meritez:méritez meritiez:méritiez meritons:méritons metabolisme:métabolisme metal:métal metallique:métallique metalliques:métalliques metamorphose:métamorphose metaphore:métaphore metaphores:métaphores metaux:métaux methane:méthane methode:méthode methodes:méthodes metier:métier metiers:métiers metis:métis metro:métro meteo:météo meteore:météore meteorite:météorite meteorites:météorites melent:mêlent meler:mêler melez:mêlez melee:mêlée meme:même memes:mêmes muri:mûri nationalite:nationalité nausee:nausée nausees:nausées navre:navré navree:navrée nait:naît naitra:naîtra naitre:naître naif:naïf naive:naïve nettoye:nettoyé nettoyee:nettoyée neuvieme:neuvième niece:nièce nommee:nommée notoriete:notoriété nouveaute:nouveauté noye:noyé noyee:noyée noyes:noyés noel:noël nucleaire:nucléaire nucleaires:nucléaires nudite:nudité numerique:numérique numeriques:numériques numero:numéro numeros:numéros negre:nègre negres:nègres neanmoins:néanmoins neant:néant nebuleuse:nébuleuse necessaire:nécessaire necessairement:nécessairement necessaires:nécessaires necessitent:nécessitent nee:née nees:nées nefaste:néfaste negatif:négatif negatifs:négatifs negative:négative negatives:négatives neglige:négligé negligence:négligence negligent:négligent negliger:négliger negociant:négociant negociateur:négociateur negociation:négociation negociations:négociations negocier:négocier negresse:négresse neon:néon nes:nés notres:nôtres oblige:obligé obliges:obligés obligee:obligée obligees:obligées obscurite:obscurité obscene:obscène observee:observée obsede:obsédé obsedes:obsédés obseques:obsèques obsedee:obsédée obese:obèse obeses:obèses obei:obéi obeir:obéir obeis:obéis obeissance:obéissance obeissant:obéissant obeissent:obéissent obeissez:obéissez obeit:obéit occupee:occupée occupees:occupées ocean:océan oceans:océans opportunite:opportunité opportunites:opportunités opposes:opposés opposee:opposée opte:opté operent:opèrent opera:opéra operateur:opérateur operateurs:opérateurs operation:opération operationnel:opérationnel operationnelle:opérationnelle operationnels:opérationnels operations:opérations operatoire:opératoire operer:opérer operee:opérée orchidees:orchidées organisee:organisée oublie:oublié oubliee:oubliée oubliees:oubliées ouvriere:ouvrière ouie:ouïe oxygene:oxygène pale:pâle pancreas:pancréas panthere:panthère parait:paraît parallele:parallèle paralleles:parallèles paralysee:paralysée parametres:paramètres paranoia:paranoïa paranoiaque:paranoïaque paraitra:paraîtra paraitrait:paraîtrait paraitre:paraître pardonnee:pardonnée pares:parés parlee:parlée partagee:partagée particularite:particularité particuliere:particulière particulierement:particulièrement particulieres:particulières paree:parée passagere:passagère passionnes:passionnés passionnee:passionnée passionnement:passionnément passerent:passèrent passee:passée passees:passées pasteque:pastèque paternite:paternité pathogene:pathogène pathetique:pathétique pathetiques:pathétiques paupieres:paupières pauvrete:pauvreté pave:pavé payee:payée payees:payées paien:païen paiens:païens penchee:penchée pensee:pensée pensees:pensées percute:percuté percee:percée perfectionne:perfectionné perfore:perforé perpetre:perpétré perpetuel:perpétuel perpetuer:perpétuer perpetuite:perpétuité personnalite:personnalité personnalites:personnalités perspicacite:perspicacité persuade:persuadé persuades:persuadés persuadee:persuadée persecution:persécution perturbee:perturbée percois:perçois percoit:perçoit percu:perçu pese:pèse peses:pèses peuplee:peuplée phenomene:phénomène phenomenes:phénomènes pincee:pincée pincait:pinçait piquee:piquée piqure:piqûre piqures:piqûres pitie:pitié piece:pièce pieces:pièces pietre:piètre pieger:piéger piegee:piégée pietiner:piétiner placee:placée placees:placées plantee:plantée planete:planète planetes:planètes planetaire:planétaire plaquee:plaquée placant:plaçant plait:plaît plongee:plongée plutot:plutôt platre:plâtre poignarde:poignardé poignardee:poignardée poignee:poignée poignees:poignées pointee:pointée policiere:policière ponctualite:ponctualité popularite:popularité portiere:portière portee:portée portees:portées possibilite:possibilité possibilites:possibilités possede:possède possedent:possèdent possedes:possèdes possedaient:possédaient possedais:possédais possedait:possédait possedant:possédant posseder:posséder possedez:possédez possedons:possédons possedee:possédée postee:postée posterieur:postérieur posee:posée posees:posées poupee:poupée poupees:poupées poussiere:poussière poussee:poussée poussees:poussées poeme:poème poemes:poèmes poete:poète poetes:poètes poesie:poésie poetique:poétique poele:poêle premiere:première premierement:premièrement premieres:premières pressee:pressée priorite:priorité priorites:priorités prisonniere:prisonnière prisonnieres:prisonnières prive:privé prives:privés privilege:privilège privileges:privilèges privilegie:privilégié privilegies:privilégiés privee:privée privees:privées priere:prière prieres:prières priee:priée probabilite:probabilité probabilites:probabilités probleme:problème problemes:problèmes proces:procès proceder:procéder procedons:procédons procedure:procédure procedures:procédures profondement:profondément programmee:programmée progres:progrès progeniture:progéniture projete:projeté prolongee:prolongée promene:promène promenes:promènes promenent:promènent prophete:prophète prophetes:prophètes prophetie:prophétie propheties:prophéties proposee:proposée proprete:propreté proprietaire:propriétaire proprietaires:propriétaires propriete:propriété proprietes:propriétés propulse:propulsé prospere:prospère prosperite:prospérité prostituee:prostituée prostituees:prostituées prothese:prothèse protheses:prothèses protegent:protègent protegeais:protégeais protegeait:protégeait protegeant:protégeant protegeons:protégeons proteger:protéger protegera:protégera protegerai:protégerai protegez:protégez protegee:protégée protegees:protégées proteine:protéine proteines:protéines provoquee:provoquée proximite:proximité pres:près pre:pré prealable:préalable preavis:préavis precaution:précaution precautions:précautions precieuse:précieuse precieuses:précieuses precieux:précieux precipiter:précipiter precipitee:précipitée precis:précis precise:précise preciser:préciser precises:précises precision:précision precisions:précisions precisement:précisément precoce:précoce preconise:préconise precedent:précédent precedant:précédant precedemment:précédemment precedente:précédente precedentes:précédentes precedents:précédents predateur:prédateur predateurs:prédateurs prediction:prédiction predictions:prédictions predire:prédire predis:prédis predit:prédit predecesseur:prédécesseur prefecture:préfecture prefet:préfet prefere:préfère preferent:préfèrent preferes:préfères preferable:préférable preferais:préférais preferait:préférait preference:préférence preferences:préférences preferer:préférer prefererai:préférerai prefererais:préférerais prefererait:préférerait prefereriez:préféreriez preferez:préférez preferiez:préfériez preferons:préférons preferee:préférée preferees:préférées prejudice:préjudice prejuges:préjugés prelever:prélever preleve:prélevé preliminaire:préliminaire preliminaires:préliminaires prelevement:prélèvement prelevements:prélèvements premature:prématuré prematuree:prématurée premedite:prémédité prenom:prénom prenoms:prénoms preoccupation:préoccupation preoccupations:préoccupations preoccupe:préoccupe preoccuper:préoccuper preoccupez:préoccupez preoccupee:préoccupée preparaient:préparaient preparais:préparais preparait:préparait preparant:préparant preparatifs:préparatifs preparation:préparation preparations:préparations preparent:préparent preparer:préparer preparera:préparera preparerai:préparerai preparez:préparez preparons:préparons preparee:préparée prepose:préposé presage:présage presence:présence present:présent presentable:présentable presentait:présentait presentant:présentant presentateur:présentateur presentation:présentation presentations:présentations presentatrice:présentatrice presente:présente presentement:présentement presentent:présentent presenter:présenter presentera:présentera presenterai:présenterai presentes:présentes presentez:présentez presentons:présentons presents:présents presentee:présentée presentees:présentées preservatif:préservatif preservatifs:préservatifs preservation:préservation preserver:préserver preside:préside presidence:présidence president:président presidente:présidente presidentiel:présidentiel presidentielle:présidentielle presidents:présidents presider:présider presomption:présomption presume:présume presumer:présumer presumee:présumée pretend:prétend pretendais:prétendais pretendait:prétendait pretendant:prétendant pretendants:prétendants pretendent:prétendent pretendez:prétendez pretendre:prétendre pretends:prétends pretendu:prétendu pretendue:prétendue pretendument:prétendument pretendus:prétendus pretentieux:prétentieux pretention:prétention pretexte:prétexte prevenant:prévenant prevenez:prévenez prevenir:prévenir prevenons:prévenons prevention:prévention preventive:préventive prevenu:prévenu prevenue:prévenue prevenus:prévenus previendra:préviendra previendrai:préviendrai previenne:prévienne previens:préviens previent:prévient previsible:prévisible prevision:prévision previsions:prévisions prevoient:prévoient prevoir:prévoir prevois:prévois prevoit:prévoit prevoyais:prévoyais prevoyait:prévoyait prevoyez:prévoyez prevoyons:prévoyons prevu:prévu prevue:prévue prevues:prévues prevus:prévus preche:prêche precher:prêcher preches:prêches pret:prêt pretait:prêtait prete:prête pretent:prêtent preter:prêter pretera:prêtera preterai:prêterai pretes:prêtes preteur:prêteur pretez:prêtez pretre:prêtre pretres:prêtres pretresse:prêtresse prets:prêts prone:prône puberte:puberté publicite:publicité publicites:publicités publiee:publiée pulveriser:pulvériser purete:pureté puree:purée pueril:puéril paques:pâques patisserie:pâtisserie patisseries:pâtisseries patissier:pâtissier paturages:pâturages pature:pâture patee:pâtée pegre:pègre pelerin:pèlerin pelerinage:pèlerinage pelerins:pèlerins pere:père peres:pères pesent:pèsent petent:pètent peage:péage peches:péchés pecheur:pêcheur pedale:pédale pedales:pédales pediatre:pédiatre pediatrie:pédiatrie pedophile:pédophile pedophiles:pédophiles penal:pénal penible:pénible penibles:pénibles peniche:péniche penicilline:pénicilline peninsule:péninsule penis:pénis penitence:pénitence penitencier:pénitencier penitentiaire:pénitentiaire penurie:pénurie penetrent:pénètrent penetrant:pénétrant penetration:pénétration penetrer:pénétrer pepin:pépin pepins:pépins pepites:pépites peri:péri peril:péril perilleux:périlleux perimetre:périmètre periode:période periodes:périodes peripherie:périphérie periple:périple perir:périr petales:pétales petard:pétard petards:pétards peter:péter petition:pétition petrin:pétrin petrole:pétrole petrolier:pétrolier petroliers:pétroliers petroliere:pétrolière pole:pôle qualifie:qualifié qualifies:qualifiés qualifiee:qualifiée qualite:qualité qualites:qualités quantite:quantité quantites:quantités quatrieme:quatrième quittee:quittée quete:quête raccompagnee:raccompagnée raclee:raclée racontee:racontée radioactivite:radioactivité raffine:raffiné rafraichir:rafraîchir rafraichit:rafraîchit ragout:ragoût ramassee:ramassée ramenee:ramenée ramenes:ramènes ramenent:ramènent ramenera:ramènera ramenerai:ramènerai ramenerais:ramènerais ramenerait:ramènerait ramenerons:ramènerons rameneront:ramèneront randonnee:randonnée rangee:rangée rangees:rangées rancon:rançon rapidite:rapidité rappele:rappelé rappelee:rappelée rapportee:rapportée rapprochee:rapprochée rassembles:rassemblés rassuree:rassurée rasee:rasée ratee:ratée rayee:rayée rebatir:rebâtir recele:recèle recherchee:recherchée recommandee:recommandée recommencons:recommençons reconnait:reconnaît reconnaitra:reconnaîtra reconnaitrais:reconnaîtrais reconnaitrait:reconnaîtrait reconnaitras:reconnaîtras reconnaitre:reconnaître reconquerir:reconquérir reconsiderer:reconsidérer recrutee:recrutée recreation:récréation recreer:recréer redemarre:redémarre redemarrer:redémarrer reflete:reflète refletent:reflètent refleter:refléter reforme:réforme reformes:réformes refusee:refusée regardee:regardée rejete:rejeté rejetee:rejetée rejetes:rejetés relevee:relevée releves:relevés relies:reliés reliee:reliée reliees:reliées relacher:relâcher relaches:relâchés relachez:relâchez relachee:relâchée relevent:relèvent relevera:relèvera remarquee:remarquée remerciee:remerciée remontee:remontée remplacee:remplacée remplacant:remplaçant remplacante:remplaçante remplacants:remplaçants remede:remède remedes:remèdes remedier:remédier rememorer:remémorer renait:renaît renaitre:renaître rencontree:rencontrée rencontrees:rencontrées renforcee:renforcée renomme:renommé renommee:renommée renouvele:renouvelé renseignee:renseignée rentree:rentrée rentrees:rentrées renverse:renversé renversee:renversée renvoye:renvoyé renvoyee:renvoyée renvoyes:renvoyés repoussee:repoussée represailles:représailles representaient:représentaient representait:représentait representant:représentant representante:représentante representants:représentants representation:représentation representations:représentations represente:représente representent:représentent representer:représenter representera:représentera representes:représentes representez:représentez representons:représentons repere:repéré reperage:repérage reperer:repérer reperee:repérée repeche:repêché requierent:requièrent requete:requête requetes:requêtes rescapes:rescapés respectee:respectée responsabilite:responsabilité responsabilites:responsabilités restee:restée restees:restées retiree:retirée retombee:retombée retombees:retombées retournee:retournée retrouvee:retrouvée retrouvees:retrouvées revoila:revoilà revetement:revêtement recois:reçois recoit:reçoit recoive:reçoive recoivent:reçoivent recu:reçu recue:reçue recues:reçues recus:reçus recut:reçut rhetorique:rhétorique rigidite:rigidité risee:risée rivalite:rivalité riviere:rivière rivieres:rivières rode:rôde rodent:rôdent roder:rôder rodeo:rodéo rosee:rosée roulee:roulée routiere:routière royaute:royauté ruinee:ruinée ruee:ruée rythmee:rythmée rale:râle raler:râler rales:râles regle:règle reglement:règlement reglements:règlements reglent:règlent regles:règles regne:règne regnent:règnent reacteur:réacteur reacteurs:réacteurs reaction:réaction reactions:réactions reactiver:réactiver reagi:réagi reagir:réagir reagira:réagira reagirais:réagirais reagis:réagis reagissent:réagissent reagissez:réagissez reagit:réagit realisa:réalisa realisais:réalisais realisant:réalisant realisateur:réalisateur realisateurs:réalisateurs realisation:réalisation realise:réalisé realisent:réalisent realiser:réaliser realisera:réalisera realiseras:réaliseras realiseront:réaliseront realises:réalises realisez:réalisez realiste:réaliste realisee:réalisée realite:réalité realites:réalités reanimation:réanimation reanimer:réanimer reapparait:réapparaît reapparaitre:réapparaître reapparu:réapparu rebellion:rébellion recemment:récemment recent:récent recente:récente recentes:récentes recents:récents recepteur:récepteur recepteurs:récepteurs reception:réception receptionniste:réceptionniste receptions:réceptions rechauffe:réchauffe rechauffement:réchauffement rechauffer:réchauffer recif:récif recifs:récifs recipient:récipient reciproque:réciproque recit:récit recital:récital recite:récite reciter:réciter recits:récits reclamait:réclamait reclamation:réclamation reclame:réclame reclament:réclament reclamer:réclamer recolte:récolte recolter:récolter recoltes:récoltes recompense:récompense recompenser:récompenser recompenses:récompenses reconciliation:réconciliation reconcilier:réconcilier reconcilies:réconciliés reconfort:réconfort reconfortant:réconfortant reconforte:réconforte reconforter:réconforter recuperent:récupèrent recuperes:récupères recuperation:récupération recuperer:récupérer recuperera:récupérera recupererai:récupérerai recupereras:récupéreras recupererez:récupérerez recuperez:récupérez recuperons:récupérons recuperee:récupérée recurer:récurer redacteur:rédacteur redaction:rédaction redactrice:rédactrice redige:rédigé rediger:rédiger reduction:réduction reductions:réductions reduira:réduira reduire:réduire reduis:réduis reduisant:réduisant reduisent:réduisent reduit:réduit reduite:réduite reduites:réduites reduits:réduits reel:réel reelle:réelle reellement:réellement reelles:réelles reels:réels reessayer:réessayer reexaminer:réexaminer reflexe:réflexe reflexes:réflexes reflexion:réflexion reflexions:réflexions reflechi:réfléchi reflechir:réfléchir reflechis:réfléchis reflechissais:réfléchissais reflechissant:réfléchissant reflechisse:réfléchisse reflechissent:réfléchissent reflechissez:réfléchissez reflechissons:réfléchissons reflechit:réfléchit refrigerateur:réfrigérateur refugie:réfugié refugier:réfugier refugies:réfugiés refugiee:réfugiée refuter:réfuter refere:réfère reference:référence references:références referer:référer regal:régal regale:régale regaler:régaler regie:régie regime:régime regiment:régiment regiments:régiments regimes:régimes region:région regional:régional regions:régions regisseur:régisseur regit:régit reglage:réglage reglages:réglages reglait:réglait regler:régler reglera:réglera reglerai:réglerai reglerons:réglerons reglez:réglez reglons:réglons reglee:réglée regnait:régnait regner:régner regnera:régnera regression:régression regulateur:régulateur reguler:réguler regulier:régulier reguliers:réguliers reguliere:régulière regulierement:régulièrement regeneration:régénération rehabilitation:réhabilitation reintegrer:réintégrer rejouir:réjouir rejouis:réjouis rejouit:réjouit remission:rémission renale:rénale renovation:rénovation renover:rénover reorganiser:réorganiser reouverture:réouverture repand:répand repandent:répandent repandre:répandre repands:répands repandu:répandu repandue:répandue reparateur:réparateur reparation:réparation reparations:réparations reparent:réparent reparer:réparer reparera:réparera reparerai:réparerai repares:répares reparez:réparez repartition:répartition reparee:réparée repercussions:répercussions repertoire:répertoire repertorie:répertorié repit:répit replique:réplique repliquer:répliquer repliques:répliques repond:répond repondais:répondais repondait:répondait repondant:répondant reponde:réponde repondent:répondent repondes:répondes repondeur:répondeur repondez:répondez repondiez:répondiez repondit:répondit repondons:répondons repondra:répondra repondrai:répondrai repondrais:répondrais repondrait:répondrait repondras:répondras repondre:répondre repondrez:répondrez repondront:répondront reponds:réponds repondu:répondu reponse:réponse reponses:réponses repression:répression reprimer:réprimer republicain:républicain republicains:républicains republique:république repugnant:répugnant repugnante:répugnante repugne:répugne reputation:réputation repute:réputé reputee:réputée reputes:réputés repete:répète repetent:répètent repetes:répètes repetais:répétais repetait:répétait repetant:répétant repeter:répéter repeterai:répéterai repetez:répétez repetition:répétition repetitions:répétitions repetons:répétons requisitionner:réquisitionner reseau:réseau reseaux:réseaux reservation:réservation reservations:réservations reserver:réserver reserves:réserves reservoir:réservoir reservoirs:réservoirs reservee:réservée reservees:réservées reside:réside residence:résidence residences:résidences resident:résident residents:résidents residu:résidu residus:résidus resine:résine resistance:résistance resistant:résistant resistante:résistante resistants:résistants resistent:résistent resister:résister resistera:résistera resistez:résistez resolu:résolu resolue:résolue resolus:résolus resolution:résolution resolutions:résolutions resonance:résonance resonne:résonne resonnent:résonnent resoudra:résoudra resoudrait:résoudrait resoudre:résoudre resous:résous resout:résout resultat:résultat resultats:résultats resulte:résulte resumer:résumer resurrection:résurrection retabli:rétabli retablir:rétablir retablissement:rétablissement retablit:rétablit retention:rétention reticence:réticence reticent:réticent retro:rétro retrecir:rétrécir retrecit:rétrécit reuni:réuni reunie:réunie reunies:réunies reunion:réunion reunions:réunions reunir:réunir reunira:réunira reunis:réunis reunissent:réunissent reunit:réunit reussi:réussi reussie:réussie reussir:réussir reussira:réussira reussirai:réussirai reussiras:réussiras reussirez:réussirez reussis:réussis reussisse:réussisse reussissent:réussissent reussissez:réussissez reussit:réussit reussite:réussite reussites:réussites reveil:réveil reveillais:réveillais reveillait:réveillait reveillant:réveillant reveillent:réveillent reveiller:réveiller reveillera:réveillera reveillerai:réveillerai reveilleras:réveilleras reveilles:réveilles reveillez:réveillez reveillon:réveillon reveillee:réveillée reviser:réviser revision:révision revisions:révisions revolte:révolte revolution:révolution revolutionnaire:révolutionnaire revolutionnaires:révolutionnaires revolutionner:révolutionner revelent:révèlent revelait:révélait revelant:révélant revelateur:révélateur revelation:révélation revelations:révélations reveler:révéler revelera:révélera revelerai:révélerai revelee:révélée reverence:révérence reverend:révérend reecrire:réécrire reecrit:réécrit reeducation:rééducation reelection:réélection reevaluer:réévaluer renes:rênes revais:rêvais revait:rêvait revant:rêvant reve:rêve revent:rêvent rever:rêver reves:rêves reveur:rêveur reveurs:rêveurs revez:rêvez revons:rêvons revee:rêvée rodeur:rôdeur rodeurs:rôdeurs role:rôle roles:rôles roti:rôti rotir:rôtir sabote:saboté sacre:sacré sacres:sacrés sacrifiee:sacrifiée sacrilege:sacrilège sacree:sacrée sacrees:sacrées saintete:sainteté sake:saké salete:saleté saletes:saletés salee:salée samourai:samouraï samourais:samouraïs sante:santé satane:satané satanee:satanée satanees:satanées satanes:satanés sautee:sautée sauvee:sauvée sauvees:sauvées scarabee:scarabée scelle:scellé scelles:scellés scellee:scellée schizophrene:schizophrène schizophrenie:schizophrénie schema:schéma schemas:schémas sclerose:sclérose scolarite:scolarité scene:scène scenes:scènes scelerat:scélérat scenario:scénario scenarios:scénarios scenariste:scénariste scenaristes:scénaristes secrete:secrète secretement:secrètement secretes:secrètes secretaire:secrétaire secretaires:secrétaires secretariat:secrétariat sectionne:sectionné sensibilite:sensibilité sense:sensé sensee:sensée senses:sensés septieme:septième serpilliere:serpillière serree:serrée sexualite:sexualité sherif:shérif sherifs:shérifs signalee:signalée signee:signée signees:signées simplicite:simplicité simultanement:simultanément sincere:sincère sincerement:sincèrement sinceres:sincères sincerite:sincérité sirene:sirène sirenes:sirènes situes:situés situee:située sitot:sitôt sixieme:sixième siecle:siècle siecles:siècles siege:siège sieges:sièges sieger:siéger sobriete:sobriété societe:société societes:sociétés soignee:soignée soiree:soirée soirees:soirées solidarite:solidarité somnifere:somnifère somniferes:somnifères sophistique:sophistiqué sophistiquee:sophistiquée sorciere:sorcière sorcieres:sorcières sortilege:sortilège sortileges:sortilèges soudoye:soudoyé souille:souillé soulagee:soulagée soulevement:soulèvement soupcon:soupçon soupconnais:soupçonnais soupconnait:soupçonnait soupconne:soupçonne soupconnent:soupçonnent soupconner:soupçonner soupconnez:soupçonnez soupcons:soupçons souverainete:souveraineté sovietique:soviétique sovietiques:soviétiques soul:soûl soule:soûle souler:soûler sphere:sphère spheres:sphères spontane:spontané spontanee:spontanée spontanement:spontanément special:spécial speciale:spéciale specialement:spécialement speciales:spéciales specialise:spécialisé specialises:spécialisés specialiste:spécialiste specialistes:spécialistes specialisee:spécialisée specialite:spécialité specialites:spécialités speciaux:spéciaux specifications:spécifications specifique:spécifique specifiquement:spécifiquement specifiques:spécifiques specimen:spécimen specimens:spécimens speculation:spéculation speculations:spéculations speculer:spéculer stabilite:stabilité stratageme:stratagème stratege:stratège strategie:stratégie strategies:stratégies strategique:stratégique stresse:stressé stressee:stressée stupidite:stupidité stupefait:stupéfait stupefiant:stupéfiant stupefiants:stupéfiants sterile:stérile stereo:stéréo submergee:submergée subtilites:subtilités succes:succès succeder:succéder suggere:suggère suggerent:suggèrent suggeres:suggères suggerant:suggérant suggerer:suggérer suggerez:suggérez suicidee:suicidée supermarche:supermarché suppliee:suppliée supplement:supplément supplementaire:supplémentaire supplementaires:supplémentaires supposes:supposés supposee:supposée supposees:supposées suprematie:suprématie supreme:suprême superette:supérette superieur:supérieur superieure:supérieure superieures:supérieures superieurs:supérieurs superiorite:supériorité sure:sûre sures:sûres surnomme:surnommé surnommee:surnommée surs:sûrs surveillee:surveillée survecu:survécu suedois:suédois symptome:symptôme symptomes:symptômes synthese:synthèse synthetique:synthétique synthetiser:synthétiser systeme:système systemes:systèmes systematiquement:systématiquement seches:sèches sement:sèment seve:sève seance:séance seances:séances secher:sécher secheresse:sécheresse secretions:sécrétions securise:sécurisé securiser:sécuriser securisez:sécurisez securisee:sécurisée securite:sécurité sedatif:sédatif sedatifs:sédatifs seducteur:séducteur seduction:séduction seduire:séduire seduisant:séduisant seduisante:séduisante seduit:séduit seduite:séduite seisme:séisme sejour:séjour sejourner:séjourner sejours:séjours selection:sélection selectionne:sélectionné selectionner:sélectionner seminaire:séminaire senat:sénat senateur:sénateur senateurs:sénateurs senile:sénile separait:séparait separant:séparant separation:séparation separatistes:séparatistes separent:séparent separer:séparer separera:séparera separes:séparés separez:séparez separons:séparons separee:séparée separees:séparées separement:séparément sequelles:séquelles sequence:séquence sequences:séquences serie:série series:séries serieuse:sérieuse serieusement:sérieusement serieuses:sérieuses serieux:sérieux serum:sérum serenite:sérénité sevices:sévices sevit:sévit severe:sévère severement:sévèrement severes:sévères surement:sûrement surete:sûreté tacherai:tâcherai tachez:tâchez tachons:tâchons taniere:tanière tantot:tantôt tapee:tapée tare:taré tares:tarés taree:tarée tatoue:tatoué tatouee:tatouée temperament:tempérament temperature:température temperatures:températures tempete:tempête tempetes:tempêtes tentee:tentée terminee:terminée terminees:terminées terrifie:terrifié terrifies:terrifiés terrifiee:terrifiée testee:testée thermometre:thermomètre theme:thème themes:thèmes these:thèse the:thé theiere:théière theorie:théorie theories:théories theorique:théorique therapeute:thérapeute therapeutique:thérapeutique therapie:thérapie therapies:thérapies theatre:théâtre tiree:tirée tirees:tirées tiede:tiède tolere:tolère tolerance:tolérance tolerer:tolérer tolerera:tolérera tolererai:tolérerai tombee:tombée tombees:tombées torturee:torturée totalite:totalité touchee:touchée tournee:tournée tournees:tournées trachee:trachée tragedie:tragédie tragedies:tragédies traitee:traitée traitees:traitées tranchee:tranchée tranchees:tranchées tranquillite:tranquillité transformee:transformée transfere:transféré transferes:transférés transferer:transférer transferee:transférée transportee:transportée traumatise:traumatisé traversee:traversée trainaient:traînaient trainais:traînais trainait:traînait trainant:traînant traineau:traîneau trainent:traînent trainer:traîner traines:traînes trainez:traînez trainons:traînons trainee:traînée trainees:traînées traitre:traître traitres:traîtres traitresse:traîtresse traitrise:traîtrise trempee:trempée troisieme:troisième trompee:trompée tronconneuse:tronçonneuse trophee:trophée trophees:trophées troublee:troublée trouverent:trouvèrent trouvee:trouvée trouvees:trouvées truque:truqué trefle:trèfle tres:très trebuche:trébuché trebucher:trébucher trefonds:tréfonds tresor:trésor tresorier:trésorier tresors:trésors treve:trêve trone:trône tue:tué tuee:tuée tuees:tuées tater:tâter telescope:télescope tele:télé telecharge:téléchargé telechargement:téléchargement telecharger:télécharger telecommande:télécommande telegramme:télégramme telegrammes:télégrammes telepathie:télépathie telephone:téléphone telephoner:téléphoner telephonerai:téléphonerai telephones:téléphones telephonez:téléphonez telephonique:téléphonique telephoniques:téléphoniques teles:télés telespectateurs:téléspectateurs television:télévision televise:télévisé temoignage:témoignage temoignages:témoignages temoigner:témoigner temoignera:témoignera temoignerai:témoignerai temoignez:témoignez temoin:témoin temoins:témoins temeraire:téméraire tenacite:ténacité tenor:ténor tenebres:ténèbres tenebreux:ténébreux tete:tête tetes:têtes tetu:têtu tetue:têtue tole:tôle tot:tôt ulcere:ulcère unite:unité unites:unités universite:université universites:universités usurpe:usurpé utilisee:utilisée utilisees:utilisées utilite:utilité uterus:utérus vallee:vallée vallees:vallées vanite:vanité variete:variété varietes:variétés veillee:veillée verrouillee:verrouillée versee:versée vertebre:vertèbre vertebres:vertèbres vertebrale:vertébrale vexee:vexée videe:vidée video:vidéo videos:vidéos vingtieme:vingtième violee:violée violees:violées vipere:vipère virginite:virginité virilite:virilité viree:virée visibilite:visibilité visee:visée voila:voilà volonte:volonté volontes:volontés volee:volée volees:volées vouee:vouée voute:voûte vulgarite:vulgarité vulnerabilite:vulnérabilité vulnerable:vulnérable vulnerables:vulnérables vecu:vécu vecue:vécue vecurent:vécurent vecut:vécut vegetarien:végétarien vegetarienne:végétarienne vegetation:végétation vehicule:véhicule vehicules:véhicules velo:vélo velos:vélos venerent:vénèrent venerable:vénérable venerer:vénérer veranda:véranda vereux:véreux verifiais:vérifiais verifiait:vérifiait verification:vérification verifications:vérifications verifient:vérifient verifier:vérifier verifiera:vérifiera verifierai:vérifierai verifies:vérifies verifiez:vérifiez verifions:vérifions veritable:véritable veritablement:véritablement veritables:véritables verite:vérité verites:vérités vesicule:vésicule veteran:vétéran veterans:vétérans veterinaire:vétérinaire vetement:vêtement vetements:vêtements vetu:vêtu vetue:vêtue vetus:vêtus votres:vôtres zebre:zèbre zele:zèle zero:zéro zeros:zéros age:âge agee:âgée agees:âgées ame:âme ames:âmes ane:âne aneries:âneries anes:ânes eme:ème ere:ère ebats:ébats eboueurs:éboueurs ecailles:écailles ecarter:écarter ecartez:écartez echange:échange echangent:échangent echanger:échanger echanges:échanges echantillon:échantillon echantillons:échantillons echappe:échappé echappent:échappent echapper:échapper echappes:échappés echappee:échappée echarpe:écharpe echec:échec echecs:échecs echelle:échelle echelons:échelons echo:écho echoue:échoué echouer:échouer eclaboussures:éclaboussures eclair:éclair eclairage:éclairage eclaircir:éclaircir eclairer:éclairer eclaireur:éclaireur eclaireurs:éclaireurs eclairs:éclairs eclat:éclat eclatant:éclatant eclate:éclaté eclater:éclater eclats:éclats ecole:école ecoles:écoles ecoliers:écoliers economie:économie economies:économies economique:économique economiques:économiques economiser:économiser economisez:économisez ecossais:écossais ecoule:écoulé ecoutait:écoutait ecoutant:écoutant ecoute:écoute ecoutent:écoutent ecouter:écouter ecoutera:écoutera ecoutes:écoutes ecouteurs:écouteurs ecoutez:écoutez ecoutons:écoutons ecoutee:écoutée ecran:écran ecrans:écrans ecrase:écrasé ecraser:écraser ecrases:écrasés ecrasee:écrasée ecrire:écrire ecris:écris ecrit:écrit ecrite:écrite ecrites:écrites ecrits:écrits ecriture:écriture ecritures:écritures ecrivain:écrivain ecrivains:écrivains ecrivait:écrivait ecrivant:écrivant ecrive:écrive ecrivent:écrivent ecrivez:écrivez ecroule:écroulé ecureuil:écureuil ecureuils:écureuils ecuries:écuries editeur:éditeur editeurs:éditeurs edition:édition editions:éditions education:éducation egal:égal egale:égale egalement:également egales:égales egalite:égalité egard:égard egare:égaré egaux:égaux eglise:église eglises:églises egocentrique:égocentrique egouts:égouts egoiste:égoïste egoistes:égoïstes egratignure:égratignure egyptiens:égyptiens ejecter:éjecter elabore:élaboré elaborer:élaborer elan:élan electeurs:électeurs election:élection elections:élections electricite:électricité electrique:électrique electriques:électriques electrodes:électrodes electronique:électronique electroniques:électroniques elevage:élevage elever:élever eleveurs:éleveurs eleve:élevé elevee:élevée elevees:élevées eleves:élèves eliminant:éliminant eliminer:éliminer elire:élire eloges:éloges eloigner:éloigner eloignes:éloignés eloignez:éloignez eloignee:éloignée elu:élu elucider:élucider elue:élue elus:élus elegance:élégance elegant:élégant element:élément elementaire:élémentaire elements:éléments elephant:éléphant elephants:éléphants emet:émet emettent:émettent emetteur:émetteur emetteurs:émetteurs emeute:émeute emeutes:émeutes eminent:éminent eminents:éminents emis:émis emissaire:émissaire emissaires:émissaires emission:émission emissions:émissions emotion:émotion emotionnel:émotionnel emotionnels:émotionnels emotions:émotions emouvant:émouvant energie:énergie energies:énergies energetique:énergétique energetiques:énergétiques enervant:énervant enerve:énervé enerver:énerver enervez:énervez enervee:énervée enigme:énigme enigmes:énigmes enorme:énorme enormes:énormes enormement:énormément epais:épais epaisse:épaisse epargner:épargner epatant:épatant epater:épater epaule:épaule epaules:épaules epave:épave eperdument:éperdument epices:épices epidemie:épidémie epinards:épinards epine:épine epines:épines epingles:épingles episode:épisode episodes:épisodes eplucher:éplucher eponge:éponge epoque:époque epouser:épouser epouses:épouses epousee:épousée epouvantable:épouvantable epoux:époux epreuve:épreuve epreuves:épreuves eprouver:éprouver eprouves:éprouves epuise:épuisé epuisee:épuisée epee:épée epees:épées equation:équation equations:équations equilibre:équilibre equipage:équipage equipe:équipe equipement:équipement equipements:équipements equipes:équipes equipier:équipier equipiers:équipiers equipee:équipée equitable:équitable equivalent:équivalent erection:érection erotique:érotique erotiques:érotiques eruption:éruption eruptions:éruptions etabli:établi etablir:établir etablissement:établissement etablissements:établissements etage:étage etages:étages etageres:étagères etaient:étaient etais:étais etait:était etalage:étalage etalon:étalon etant:étant etape:étape etapes:étapes etat:état etats:états eteignez:éteignez eteindre:éteindre eteins:éteins eteint:éteint eteinte:éteinte eteintes:éteintes eteints:éteints etendre:étendre etendu:étendu etendue:étendue etendues:étendues eternel:éternel eternelle:éternelle eternellement:éternellement eternite:éternité ethique:éthique etiez:étiez etincelles:étincelles etions:étions etiquettes:étiquettes etoile:étoile etoiles:étoiles etonnamment:étonnamment etonnant:étonnant etouffe:étouffé etouffer:étouffer etrange:étrange etrangement:étrangement etranger:étranger etrangers:étrangers etranges:étranges etrangle:étranglé etrangler:étrangler etranglee:étranglée etrangere:étrangère etrangeres:étrangères etroit:étroit etroite:étroite etroitement:étroitement etude:étude etudes:études etudiant:étudiant etudiante:étudiante etudiantes:étudiantes etudiants:étudiants etudie:étudié etudient:étudient etudier:étudier etudies:étudies etudiez:étudiez etudions:étudions ete:été etes:êtes evacuation:évacuation evacuer:évacuer evacuez:évacuez evade:évadé evader:évader evades:évadés evaluation:évaluation evaluations:évaluations evaluer:évaluer evanoui:évanoui evanouie:évanouie evasion:évasion eveille:éveillé eveiller:éveiller eveillee:éveillée eventuellement:éventuellement evidemment:évidemment evidence:évidence evident:évident evidente:évidente evitant:évitant evitent:évitent eviter:éviter evitera:évitera evites:évites evitez:évitez evitons:évitons evolue:évolué evoluent:évoluent evoluer:évoluer evolution:évolution evoquer:évoquer evenement:événement evenements:événements etre:être etres:êtres ile:île iles:îles oter:ôter otez:ôtez";
+const SPELL_EXTRA = {"ca":"ça","coeur":"cœur","soeur":"sœur","oeuvre":"œuvre","boeuf":"bœuf","voeux":"vœux","jai":"j'ai","cest":"c'est","cetait":"c'était","nest":"n'est","dun":"d'un","jetais":"j'étais","parceque":"parce que","aujourdhui":"aujourd'hui","quil":"qu'il","quils":"qu'ils","lamour":"l'amour"};
+let _spM = null;
+function spMap(){
+  if(_spM) return _spM;
+  _spM = new Map();
+  SPELL_ACC.split(' ').forEach(function(p){ const i = p.indexOf(':'); if(i > 0) _spM.set(p.slice(0,i), p.slice(i+1)); });
+  Object.keys(SPELL_EXTRA).forEach(function(k){ _spM.set(k, SPELL_EXTRA[k]); });
+  return _spM;
+}
+function spellFix(w){
+  if(!state.spellOn || !/^[A-Za-z]{2,}$/.test(w)) return null;
+  const low = w.toLowerCase();
+  if((state.spellIgnore || []).indexOf(low) !== -1) return null;
+  const r = spMap().get(low); if(!r) return null;
+  if(w === w.toUpperCase()) return r.toUpperCase();
+  if(w.charAt(0) === w.charAt(0).toUpperCase()) return r.charAt(0).toUpperCase() + r.slice(1);
+  return r;
+}
+function spellLangOk(){
+  const ids = (typeof editLangIds !== 'undefined' && editLangIds) ? editLangIds : [];
+  if(!ids.length) return true;
+  return ids.some(function(id){ const l = (state.langs || []).find(function(x){ return x.id === id; }); return l && /fran[cç]/i.test(l.name); });
+}
+let _spBusy = false, _spToastT = null, _spLast = null;
+function spellToast(orig, fixed, revert){
+  const t = $id('spell-toast'); if(!t) return;
+  _spLast = revert;
+  t.innerHTML = '<span>✎ ' + esc(orig) + ' → <b>' + esc(fixed) + '</b></span><button type="button" onclick="spellIgnoreLast(\'' + esc(orig.toLowerCase()) + '\')">🚫 Ignorer</button>';
+  t.classList.add('show'); clearTimeout(_spToastT); _spToastT = setTimeout(function(){ t.classList.remove('show'); _spLast = null; }, 5200);
+}
+function spellIgnoreLast(low){
+  if(!Array.isArray(state.spellIgnore)) state.spellIgnore = [];
+  if(state.spellIgnore.indexOf(low) === -1) state.spellIgnore.push(low);
+  if(_spLast){ _spBusy = true; try{ _spLast(); }catch(e){} _spBusy = false; }
+  saveData(); spellUpdateUi();
+  const t = $id('spell-toast'); if(t) t.classList.remove('show');
+}
+function spellIsDelim(e){
+  const t = e.inputType || '', ch = e.data;
+  return (t === 'insertText' && ch && /^[\s.,;:!?…)»"]$/.test(ch)) || t === 'insertParagraph' || t === 'insertLineBreak';
+}
+function spellOnLyrics(e){
+  if(_spBusy || !state.spellOn || !spellIsDelim(e) || !spellLangOk()) return;
+  const box = $id('input-lyrics'); const sel = window.getSelection();
+  if(!sel.rangeCount || !box.contains(sel.anchorNode)) return;
+  let node = null, end = 0;
+  const bad = function(n){ const p = n.parentElement; return !p || p.closest('rt,.sec-band,.xmark,ruby'); };
+  if(e.inputType === 'insertText'){
+    node = sel.anchorNode; if(node.nodeType !== 3 || sel.anchorOffset < 1 || bad(node)) return; end = sel.anchorOffset - 1;
+  } else {
+    const pre = document.createRange(); pre.selectNodeContents(box); pre.setEnd(sel.anchorNode, sel.anchorOffset);
+    const tw = document.createTreeWalker(box, NodeFilter.SHOW_TEXT); let n, last = null;
+    while((n = tw.nextNode())){ if(!bad(n) && n.data.trim() && pre.intersectsNode(n) && !(n === sel.anchorNode && sel.anchorOffset === 0)) last = n; }
+    if(!last) return; node = last; end = node.data.length;
+  }
+  const m = /([A-Za-z]+)$/.exec(node.data.slice(0, end)); if(!m) return;
+  const word = m[1], fixed = spellFix(word); if(!fixed) return;
+  const start = end - word.length;
+  const saved = sel.getRangeAt(0).cloneRange();
+  _spBusy = true;
+  try{
+    const r = document.createRange(); r.setStart(node, start); r.setEnd(node, end);
+    sel.removeAllRanges(); sel.addRange(r);
+    document.execCommand('insertText', false, fixed);
+    const a = sel.getRangeAt(0); let rr = null;
+    if(a.startContainer.nodeType === 3 && a.startOffset >= fixed.length){
+      rr = document.createRange(); rr.setStart(a.startContainer, a.startOffset - fixed.length); rr.setEnd(a.startContainer, a.startOffset);
+    }
+    sel.removeAllRanges(); sel.addRange(saved);
+    spellToast(word, fixed, function(){
+      if(!rr) return; const s2 = window.getSelection(); s2.removeAllRanges(); s2.addRange(rr); document.execCommand('insertText', false, word);
+    });
+  }catch(err){}
+  _spBusy = false;
+}
+function spellOnTitle(e){
+  if(_spBusy || !state.spellOn || !spellIsDelim(e) || !spellLangOk()) return;
+  const el = e.target; const pos = el.selectionStart; if(!pos) return;
+  const m = /([A-Za-z]+)$/.exec(el.value.slice(0, pos - 1)); if(!m) return;
+  const fixed = spellFix(m[1]); if(!fixed) return;
+  const s = m.index, en = m.index + m[1].length;
+  el.value = el.value.slice(0, s) + fixed + el.value.slice(en);
+  const np = pos + (fixed.length - m[1].length); el.setSelectionRange(np, np);
+  const orig = m[1];
+  spellToast(orig, fixed, function(){ if(el.value.substr(s, fixed.length) === fixed) el.value = el.value.slice(0, s) + orig + el.value.slice(s + fixed.length); });
+}
+function spellFixAll(){
+  const box = $id('input-lyrics'); if(!box) return;
+  if(!state.spellOn){ alert('La correction automatique est désactivée dans Paramètres.'); return; }
+  const tw = document.createTreeWalker(box, NodeFilter.SHOW_TEXT); const nodes = []; let n;
+  while((n = tw.nextNode())){ const p = n.parentElement; if(p && !p.closest('rt,.sec-band,.xmark,ruby')) nodes.push(n); }
+  let count = 0; const ex = [];
+  const fixes = nodes.map(function(nd){
+    return nd.data.replace(/[A-Za-z]+/g, function(w){ const f = spellFix(w); if(f){ count++; if(ex.length < 6) ex.push(w + ' → ' + f); return f; } return w; });
+  });
+  if(!count){ alert('✅ Aucune faute d\u2019accent trouvée.'); return; }
+  if(!confirm('✎ ' + count + ' correction(s) trouvée(s) :\n' + ex.join('\n') + (count > ex.length ? '\n…' : '') + '\n\nCorriger tout le texte ?')) return;
+  nodes.forEach(function(nd, i){ if(nd.data !== fixes[i]) nd.data = fixes[i]; });
+  box.dispatchEvent(new Event('input', {bubbles:true}));
+}
+function toggleSpell(){ state.spellOn = !state.spellOn; saveData(); spellUpdateUi(); }
+function spellResetIgnored(){ state.spellIgnore = []; saveData(); spellUpdateUi(); }
+function spellUpdateUi(){
+  const sw = $id('spell-switch'); if(sw) sw.classList.toggle('on', !!state.spellOn);
+  const b = $id('spell-reset'); if(b) b.textContent = '🧹 Oublier les mots ignorés (' + (state.spellIgnore || []).length + ')';
+}
+(function(){
+  const ly = $id('input-lyrics'); if(ly) ly.addEventListener('input', spellOnLyrics);
+  const ti = $id('input-title'); if(ti) ti.addEventListener('input', spellOnTitle);
+})();
+
+/* couleur des paroles en mode sombre */
+function setLyrDark(v){ state.lyrDark = (v === 'white') ? 'white' : 'yellow'; saveData(); applyTheme(); }
+function lyrUpdateUi(){ document.querySelectorAll('#lyr-seg button').forEach(function(b){ b.classList.toggle('on', b.dataset.v === (state.lyrDark === 'white' ? 'white' : 'yellow')); }); }
+
+/* ---- thèmes ---- */
+function hexOk(s){ s = String(s || '').trim(); if(/^#[0-9a-f]{3}$/i.test(s)) s = '#' + s[1]+s[1]+s[2]+s[2]+s[3]+s[3]; return /^#[0-9a-f]{6}$/i.test(s) ? s.toLowerCase() : ''; }
+function hexLum(h){ const c = [1,3,5].map(function(i){ const v = parseInt(h.substr(i,2),16)/255; return v <= .03928 ? v/12.92 : Math.pow((v+.055)/1.055, 2.4); }); return .2126*c[0] + .7152*c[1] + .0722*c[2]; }
+function hexCr(a, b){ const x = hexLum(a), y = hexLum(b); return (Math.max(x,y)+.05) / (Math.min(x,y)+.05); }
+function hexMix(a, b, t){ const o = [1,3,5].map(function(i){ const v = Math.round(parseInt(a.substr(i,2),16)*(1-t) + parseInt(b.substr(i,2),16)*t); return ('0'+v.toString(16)).slice(-2); }); return '#' + o.join(''); }
+function fitColor(hex, bg, min){
+  let c = hex, k = 0; const target = hexLum(bg) > .5 ? '#000000' : '#ffffff';
+  while(hexCr(c, bg) < min && k < 10){ c = hexMix(c, target, .14); k++; }
+  return c;
+}
+function easterDate(y){
+  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;
+  return new Date(y, mo-1, da);
+}
+function dayDiff(a, b){ return Math.round((new Date(a.getFullYear(),a.getMonth(),a.getDate()) - new Date(b.getFullYear(),b.getMonth(),b.getDate())) / 864e5); }
+function nthSunday(y, m, n){ const d = new Date(y, m, 1); const off = (7 - d.getDay()) % 7; return new Date(y, m, 1 + off + (n-1)*7); }
+function lastSunday(y, m){ const d = new Date(y, m + 1, 0); return new Date(y, m, d.getDate() - d.getDay()); }
+function inWin(d, m1, d1, m2, d2){
+  const v = (d.getMonth()+1)*100 + d.getDate(), a = m1*100 + d1, b = m2*100 + d2;
+  return a <= b ? (v >= a && v <= b) : (v >= a || v <= b);
+}
+const FEST = [
+  {id:'newyear', name:'Nouvel An', emoji:'🎆', msg:'Bonne année !', c:{h1:'#f5b301',h2:'#8b5cf6',h3:'#ffd166',h4:'#ef476f',accent:'#d4a017',accent2:'#8b5cf6'}, test:function(d){ return inWin(d,12,28,1,2); }},
+  {id:'noel', name:'Noël', emoji:'🎄', msg:'Joyeux Noël !', c:{h1:'#16a34a',h2:'#dc2626',h3:'#fbbf24',h4:'#dc2626',accent:'#16a34a',accent2:'#dc2626'}, test:function(d){ return inWin(d,12,18,12,26); }},
+  {id:'valentin', name:'Saint-Valentin', emoji:'💝', msg:'Joyeuse Saint-Valentin !', c:{h1:'#ec4899',h2:'#be123c',h3:'#fb7185',h4:'#f43f5e',accent:'#e11d74',accent2:'#be123c'}, test:function(d){ return inWin(d,2,13,2,14); }},
+  {id:'evangile', name:'Arrivée de l\u2019Évangile', emoji:'🕊️', msg:'Arrivée de l\u2019Évangile', c:{h1:'#0ea5e9',h2:'#1d4ed8',h3:'#e0f2fe',h4:'#38bdf8',accent:'#0284c7',accent2:'#1d4ed8'}, test:function(d){ return inWin(d,3,5,3,5); }},
+  {id:'paques', name:'Pâques', emoji:'🐣', msg:'Joyeuses Pâques !', c:{h1:'#facc15',h2:'#a78bfa',h3:'#86efac',h4:'#f9a8d4',accent:'#a16207',accent2:'#7c3aed'}, test:function(d){ const x = dayDiff(d, easterDate(d.getFullYear())); return x >= -2 && x <= 1; }},
+  {id:'travail', name:'Fête du Travail', emoji:'🌼', msg:'Bonne fête du Travail', c:{h1:'#22c55e',h2:'#15803d',h3:'#f8fafc',h4:'#84cc16',accent:'#15803d',accent2:'#65a30d'}, test:function(d){ return inWin(d,5,1,5,1); }},
+  {id:'mere', name:'Fête des mères', emoji:'💐', msg:'Bonne fête maman !', c:{h1:'#f472b6',h2:'#c026d3',h3:'#fda4af',h4:'#fb7185',accent:'#c026d3',accent2:'#db2777'}, test:function(d){ let s = lastSunday(d.getFullYear(), 4); const pent = new Date(easterDate(d.getFullYear()).getTime() + 49*864e5); if(dayDiff(s, pent) === 0) s = nthSunday(d.getFullYear(), 5, 1); const x = dayDiff(d, s); return x >= -1 && x <= 0; }},
+  {id:'pere', name:'Fête des pères', emoji:'👔', msg:'Bonne fête papa !', c:{h1:'#3b82f6',h2:'#1e3a8a',h3:'#93c5fd',h4:'#0ea5e9',accent:'#1d4ed8',accent2:'#0369a1'}, test:function(d){ const x = dayDiff(d, nthSunday(d.getFullYear(), 5, 3)); return x >= -1 && x <= 0; }},
+  {id:'musique', name:'Fête de la musique', emoji:'🎶', msg:'Bonne fête de la musique !', c:{h1:'#a855f7',h2:'#06b6d4',h3:'#facc15',h4:'#f43f5e',accent:'#7c3aed',accent2:'#0891b2'}, test:function(d){ return inWin(d,6,21,6,21); }},
+  {id:'autonomie', name:'Autonomie', emoji:'🌺', msg:'Maeva ! Fête de l\u2019autonomie', c:{h1:'#ef4444',h2:'#b91c1c',h3:'#fef3c7',h4:'#f97316',accent:'#dc2626',accent2:'#ea580c'}, test:function(d){ return inWin(d,6,29,6,30); }},
+  {id:'quatorze', name:'Fête nationale', emoji:'🇫🇷', msg:'Bonne fête nationale !', c:{h1:'#2563eb',h2:'#1e3a8a',h3:'#f8fafc',h4:'#dc2626',accent:'#1d4ed8',accent2:'#dc2626'}, test:function(d){ return inWin(d,7,13,7,14); }},
+  {id:'heiva', name:'Heiva', emoji:'🥁', msg:'Heiva i Tahiti', c:{h1:'#ef4444',h2:'#f97316',h3:'#fde68a',h4:'#be123c',accent:'#dc2626',accent2:'#ea580c'}, test:function(d){ return inWin(d,7,1,7,19); }},
+  {id:'halloween', name:'Halloween', emoji:'🎃', msg:'Joyeux Halloween !', c:{h1:'#f97316',h2:'#7c3aed',h3:'#fbbf24',h4:'#a3e635',accent:'#ea580c',accent2:'#7c3aed'}, test:function(d){ return inWin(d,10,29,10,31); }},
+  {id:'toussaint', name:'Toussaint', emoji:'🕯️', msg:'Toussaint', c:{h1:'#a16207',h2:'#78716c',h3:'#fde68a',h4:'#a8a29e',accent:'#a16207',accent2:'#78716c'}, test:function(d){ return inWin(d,11,1,11,2); }}
+];
+function themeUserList(){ return Array.isArray(state.themes) ? state.themes : []; }
+function themeActive(){
+  const pick = state.themePick || 'auto';
+  if(pick === 'default') return null;
+  if(pick.indexOf('f:') === 0) return FEST.find(function(f){ return 'f:' + f.id === pick; }) || null;
+  if(pick.indexOf('u:') === 0) return themeUserList().find(function(t){ return 'u:' + t.id === pick; }) || null;
+  const now = new Date();
+  const u = themeUserList().find(function(t){ return t.from && t.to && inWin(now, +t.from.slice(0,2), +t.from.slice(3), +t.to.slice(0,2), +t.to.slice(3)); });
+  if(u) return u;
+  return FEST.find(function(f){ return f.test(now); }) || null;
+}
+function applyHomeTheme(){
+  const t = themeActive();
+  let st = $id('app-theme-style');
+  if(!st){ st = document.createElement('style'); st.id = 'app-theme-style'; document.head.appendChild(st); }
+  const dark = state.theme === 'dark';
+  const bg = dark ? '#000000' : '#eef8f6', card = dark ? '#141414' : '#ffffff';
+  let css = '';
+  if(t && t.c){
+    const v = function(k){ const x = hexOk(t.c[k]); return x ? fitColor(x, bg, 2.4) : ''; };
+    const rows = ['h1','h2','h3','h4'].map(function(k){ const x = v(k); return x ? '--' + k + ':' + x + ';' : ''; }).join('');
+    if(rows) css += '#screen-home{' + rows + '}';
+    const a = hexOk(t.c.accent), a2 = hexOk(t.c.accent2);
+    let acc = ''; if(a) acc += '--accent:' + fitColor(a, card, 3.2) + ';'; if(a2) acc += '--accent2:' + fitColor(a2, card, 3.2) + ';';
+    if(acc) css += 'body.theme-dark,body.theme-light{' + acc + '}';
+  }
+  st.textContent = css;
+  const sub = document.querySelector('#screen-home .hero .sub');
+  if(sub){ sub.textContent = t ? (t.emoji + ' ' + (t.msg || t.name) + ' ' + t.emoji) : '🎸 Répertoire de chansons · Polynésie 🏝️'; }
+  const nw = $id('theme-now'); if(nw) nw.textContent = t ? ('Thème actif : ' + t.emoji + ' ' + t.name) : 'Thème actif : par défaut';
+}
+function themeBuildUi(){
+  const sel = $id('theme-pick'); if(!sel) return;
+  let h = '<option value="auto">🎉 Automatique (fêtes du calendrier)</option><option value="default">🌺 Par défaut (toujours)</option><optgroup label="Essayer une fête">';
+  FEST.forEach(function(f){ h += '<option value="f:' + f.id + '">' + f.emoji + ' ' + esc(f.name) + '</option>'; });
+  h += '</optgroup>';
+  if(themeUserList().length){ h += '<optgroup label="Mes thèmes">'; themeUserList().forEach(function(t){ h += '<option value="u:' + t.id + '">' + esc((t.emoji || '🎨') + ' ' + t.name) + '</option>'; }); h += '</optgroup>'; }
+  sel.innerHTML = h; sel.value = state.themePick || 'auto';
+  if(sel.value !== (state.themePick || 'auto')) sel.value = 'auto';
+  const l = $id('theme-user-list');
+  if(l) l.innerHTML = themeUserList().map(function(t){
+    return '<div class="theme-row"><span class="theme-dots">' + ['h1','h2','h3','h4'].map(function(k){ return '<i style="background:' + (hexOk(t.c && t.c[k]) || '#888') + '"></i>'; }).join('') + '</span><b>' + esc((t.emoji || '🎨') + ' ' + t.name) + (t.from ? ' · ' + esc(t.from) + '→' + esc(t.to) : '') + '</b><button type="button" class="btn btn-secondary btn-sm" onclick="setThemePick(\'u:' + t.id + '\')">Utiliser</button><button type="button" class="btn btn-danger btn-sm" onclick="themeDelete(\'' + t.id + '\')">🗑️</button></div>';
+  }).join('');
+}
+function setThemePick(v){ state.themePick = v; saveData(); applyHomeTheme(); themeBuildUi(); }
+function themeDelete(id){
+  if(!confirm('Supprimer ce thème de ton appareil ?')) return;
+  state.themes = themeUserList().filter(function(t){ return t.id !== id; });
+  if(state.themePick === 'u:' + id) state.themePick = 'auto';
+  saveData(); applyHomeTheme(); themeBuildUi();
+}
+function themeImport(ev){
+  const f = ev.target.files && ev.target.files[0]; ev.target.value = ''; if(!f) return;
+  const r = new FileReader();
+  r.onload = function(){
+    let d; try{ d = JSON.parse(r.result); }catch(e){ alert('Ce fichier n\u2019est pas un thème valide (JSON illisible).'); return; }
+    if(!d || typeof d !== 'object' || !d.colors || typeof d.colors !== 'object'){ alert('Ce fichier n\u2019est pas un thème HITIHAUNUI valide (il manque « colors »).'); return; }
+    const c = {}; ['h1','h2','h3','h4','accent','accent2'].forEach(function(k){ const x = hexOk(d.colors[k]); if(x) c[k] = x; });
+    if(!Object.keys(c).length){ alert('Aucune couleur valide trouvée (format #rrggbb).'); return; }
+    const md = /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+    const dt = d.dates || {};
+    const t = {id:'t' + Date.now().toString(36), name:String(d.name || 'Mon thème').slice(0,30), emoji:String(d.emoji || '🎨').slice(0,4), msg:String(d.message || '').slice(0,40), c:c};
+    if(md.test(dt.from || '') && md.test(dt.to || '')){ t.from = dt.from; t.to = dt.to; }
+    if(!Array.isArray(state.themes)) state.themes = [];
+    state.themes.push(t); state.themePick = 'u:' + t.id;
+    saveData(); applyHomeTheme(); themeBuildUi();
+    alert('✅ Thème « ' + t.name + ' » chargé et activé.');
+  };
+  r.readAsText(f);
+}
+function themeTemplate(){
+  const tpl = {type:'hitihaunui-theme', _aide:'Remplace les couleurs (#rrggbb). h1..h4 = couleurs de l\u2019accueil, accent/accent2 = boutons. « dates » est facultatif (MM-JJ) : le thème s\u2019active alors tout seul sur cette période. Les couleurs trop pâles ou trop sombres sont ajustées automatiquement pour rester lisibles.', name:'Mon thème', emoji:'🌺', message:'Mon message d\u2019accueil', colors:{h1:'#06d6a0',h2:'#118ab2',h3:'#ffd166',h4:'#ef476f',accent:'#0a8f79',accent2:'#e0355a'}, dates:{from:'12-20', to:'12-26'}};
+  brandDownload('hitihaunui-theme-modele.json', JSON.stringify(tpl, null, 2));
+}
+function brandDownload(name, text){
+  const b = new Blob([text], {type:'application/json'}); const u = URL.createObjectURL(b); const a = document.createElement('a');
+  a.href = u; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function(){ URL.revokeObjectURL(u); }, 2000);
+}
+
+/* ---- nom, police, forme, couleur, fond ---- */
+const BRAND_FONTS = [['', 'Par défaut'], ["Georgia,serif", 'Georgia (élégante)'], ["'Trebuchet MS',sans-serif", 'Trebuchet'], ["'Courier New',monospace", 'Machine à écrire'], ["Impact,'Arial Black',sans-serif", 'Impact (grasse)'], ["'Brush Script MT','Segoe Script',cursive", 'Manuscrite'], ["'Comic Sans MS','Chalkboard SE',cursive", 'Ludique'], ["'Palatino Linotype',Palatino,serif", 'Palatino'], ["system-ui,sans-serif", 'Système'], ["'Quicksand',sans-serif", 'Quicksand']];
+const BRAND_SWATCH = ['#06d6a0','#118ab2','#ffd166','#ef476f','#ffffff','#111111','#f97316','#a855f7','#22c55e','#ec4899'];
+function applyBranding(){
+  const nm = (state.appName || '').trim() || 'Hitihaunui';
+  const h1 = document.querySelector('#screen-home .hero h1'); if(h1) h1.textContent = nm;
+  document.title = nm.toUpperCase() + ' — Répertoire de chansons';
+  let st = $id('brand-style'); if(!st){ st = document.createElement('style'); st.id = 'brand-style'; document.head.appendChild(st); }
+  const col = hexOk(state.appNameColor), shape = state.appNameShape || 'gradient';
+  let css = '';
+  const sel = '#screen-home .hero h1';
+  const fs = nm.length > 12 ? Math.max(.85, 1.6 * 12 / nm.length) : 0;
+  css += sel + '{white-space:nowrap; max-width:100%;' + (fs ? ' font-size:' + fs.toFixed(2) + 'rem !important;' : '') + '}';
+  if(state.appFont) css += sel + '{font-family:' + state.appFont.replace(/[;{}<>]/g,'') + ' !important;}';
+  if(shape !== 'gradient' || col){
+    const c = col || '#06d6a0';
+    if(shape === 'solid' || shape === 'gradient') css += sel + '{background:none !important; -webkit-text-fill-color:' + c + ' !important; color:' + c + ' !important;}';
+    else if(shape === 'outline') css += sel + '{background:none !important; -webkit-text-fill-color:transparent !important; -webkit-text-stroke:1.6px ' + c + ';}';
+    else if(shape === 'shadow') css += sel + '{background:none !important; -webkit-text-fill-color:' + c + ' !important; color:' + c + ' !important; text-shadow:2px 2px 0 rgba(0,0,0,.35), 0 0 14px ' + c + ';}';
+    else if(shape === 'badge'){ const tx = hexLum(c) > .45 ? '#111111' : '#ffffff'; css += sel + '{background:' + c + ' !important; -webkit-text-fill-color:' + tx + ' !important; color:' + tx + ' !important; padding:0 14px; border-radius:999px; display:inline-block; align-self:center; letter-spacing:1px !important;}'; }
+  }
+  st.textContent = css;
+  /* fond d'écran */
+  let bs = $id('bg-style'); if(!bs){ bs = document.createElement('style'); bs.id = 'bg-style'; document.head.appendChild(bs); }
+  if(state.bgImage){
+    const v = Math.max(30, Math.min(95, state.bgVeil || 75));
+    bs.textContent = 'body.has-bg::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(color-mix(in srgb,var(--bg) ' + v + '%,transparent),color-mix(in srgb,var(--bg) ' + v + '%,transparent)),url("' + state.bgImage + '") center/cover no-repeat;}';
+    document.body.classList.add('has-bg');
+  } else { bs.textContent = ''; document.body.classList.remove('has-bg'); }
+  const prev = $id('name-prev'); if(prev){ prev.textContent = nm; prev.style.fontFamily = state.appFont || ''; prev.style.color = ''; }
+  brandPrevStyle();
+}
+function brandPrevStyle(){
+  const p = $id('name-prev'); if(!p) return;
+  const col = hexOk(state.appNameColor) || '#06d6a0', shape = state.appNameShape || 'gradient';
+  p.style.cssText = '';
+  p.style.fontFamily = state.appFont || '';
+  if(shape === 'gradient' && !hexOk(state.appNameColor)){ p.style.background = 'linear-gradient(100deg,#118ab2,#06d6a0 55%,#ffd166)'; p.style.webkitBackgroundClip = 'text'; p.style.backgroundClip = 'text'; p.style.webkitTextFillColor = 'transparent'; }
+  else if(shape === 'outline'){ p.style.webkitTextFillColor = 'transparent'; p.style.webkitTextStroke = '1.6px ' + col; }
+  else if(shape === 'shadow'){ p.style.color = col; p.style.textShadow = '2px 2px 0 rgba(0,0,0,.35), 0 0 14px ' + col; }
+  else if(shape === 'badge'){ p.style.background = col; p.style.color = hexLum(col) > .45 ? '#111' : '#fff'; p.style.borderRadius = '999px'; }
+  else p.style.color = col;
+}
+function brandUi(){
+  const i = $id('set-appname'); if(i && document.activeElement !== i) i.value = state.appName || '';
+  const f = $id('set-font'); if(f){ if(!f.options.length) f.innerHTML = BRAND_FONTS.map(function(x){ return '<option value="' + esc(x[0]) + '">' + esc(x[1]) + '</option>'; }).join(''); f.value = state.appFont || ''; }
+  const s = $id('set-shape'); if(s) s.value = state.appNameShape || 'gradient';
+  const w = $id('set-name-colors'); if(w){ w.innerHTML = BRAND_SWATCH.map(function(c){ return '<i style="background:' + c + '" class="' + (hexOk(state.appNameColor) === c ? 'on' : '') + '" onclick="setAppColor(\'' + c + '\')"></i>'; }).join(''); }
+  const cc = $id('set-name-color'); if(cc && hexOk(state.appNameColor)) cc.value = hexOk(state.appNameColor);
+  const t = $id('bg-thumb'); if(t) t.style.backgroundImage = state.bgImage ? 'url("' + state.bgImage + '")' : 'none';
+  const vv = $id('bg-veil'); if(vv) vv.value = state.bgVeil || 75;
+}
+function setAppName(v){ state.appName = String(v || '').slice(0,24); saveData(); applyBranding(); }
+function setAppFont(v){ state.appFont = v; saveData(); applyBranding(); }
+function setAppShape(v){ state.appNameShape = v; saveData(); applyBranding(); }
+function setAppColor(v){ state.appNameColor = hexOk(v); saveData(); applyBranding(); brandUi(); }
+function brandReset(){ state.appName = ''; state.appFont = ''; state.appNameColor = ''; state.appNameShape = 'gradient'; saveData(); applyBranding(); brandUi(); }
+function setBgVeil(v){ state.bgVeil = parseInt(v,10) || 75; saveData(); applyBranding(); }
+function bgRemove(){ state.bgImage = ''; saveData(); applyBranding(); brandUi(); }
+/* rogner / adapter le fond à l'écran */
+let bgImg = null, bgS = 1, bgOx = 0, bgOy = 0, bgZ = 1, bgDW = 0, bgDH = 0, bgDrag = null;
+function bgPick(ev){
+  const f = ev.target.files && ev.target.files[0]; ev.target.value = ''; if(!f) return;
+  const url = URL.createObjectURL(f); const im = new Image();
+  im.onload = function(){ bgImg = im; bgOpen(); };
+  im.onerror = function(){ alert('Impossible de lire cette image.'); };
+  im.src = url;
+}
+function bgOpen(){
+  const aspect = window.innerWidth / window.innerHeight;
+  bgDW = Math.round(Math.min(280, window.innerHeight * 0.5 * aspect)); bgDH = Math.round(bgDW / aspect);
+  const cv = $id('bg-canvas'); cv.width = bgDW; cv.height = bgDH; cv.style.width = bgDW + 'px'; cv.style.height = bgDH + 'px';
+  $id('bg-zoom').value = 100; bgFit();
+  $id('bg-modal').classList.add('active');
+}
+function bgFit(){ bgZ = 1; $id('bg-zoom').value = 100; bgS = Math.max(bgDW / bgImg.width, bgDH / bgImg.height); bgOx = (bgDW - bgImg.width * bgS) / 2; bgOy = (bgDH - bgImg.height * bgS) / 2; bgDraw(); }
+function bgClamp(){ const w = bgImg.width * bgS * bgZ, h = bgImg.height * bgS * bgZ; bgOx = Math.min(0, Math.max(bgDW - w, bgOx)); bgOy = Math.min(0, Math.max(bgDH - h, bgOy)); }
+function bgDraw(){
+  bgClamp(); const cv = $id('bg-canvas'), x = cv.getContext('2d'); x.clearRect(0,0,bgDW,bgDH);
+  x.drawImage(bgImg, bgOx, bgOy, bgImg.width * bgS * bgZ, bgImg.height * bgS * bgZ);
+}
+function bgZoom(v){
+  const nz = parseInt(v,10) / 100; const cx = bgDW / 2, cy = bgDH / 2;
+  bgOx = cx - (cx - bgOx) * (nz / bgZ); bgOy = cy - (cy - bgOy) * (nz / bgZ); bgZ = nz; bgDraw();
+}
+function bgSave(){
+  const aspect = window.innerWidth / window.innerHeight;
+  const W = Math.min(1080, Math.round(window.innerWidth * (window.devicePixelRatio || 1))), H = Math.round(W / aspect);
+  const oc = document.createElement('canvas'); oc.width = W; oc.height = H; const r = W / bgDW;
+  oc.getContext('2d').drawImage(bgImg, bgOx * r, bgOy * r, bgImg.width * bgS * bgZ * r, bgImg.height * bgS * bgZ * r);
+  let q = .85, data = oc.toDataURL('image/jpeg', q);
+  while(data.length > 450000 && q > .4){ q -= .1; data = oc.toDataURL('image/jpeg', q); }
+  state.bgImage = data; saveData(); applyBranding(); brandUi(); $id('bg-modal').classList.remove('active');
+}
+(function(){
+  const cv = $id('bg-canvas'); if(!cv) return;
+  cv.addEventListener('pointerdown', function(e){ bgDrag = {x:e.clientX, y:e.clientY, ox:bgOx, oy:bgOy}; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', function(e){ if(!bgDrag) return; bgOx = bgDrag.ox + (e.clientX - bgDrag.x); bgOy = bgDrag.oy + (e.clientY - bgDrag.y); bgDraw(); });
+  ['pointerup','pointercancel'].forEach(function(n){ cv.addEventListener(n, function(){ bgDrag = null; }); });
+})();
+
+/* ============ ARTISTES : biographie, SACEM, TV / radio ============ */
+const SACEM_LBL = {none:'Non suivi', todo:'À déclarer', declared:'Déclarée', verified:'Vérifiée ✅'};
+function artKey(n){ return uNorm(n); }
+function artColor(n){ let h = 0; const s = artKey(n); for(let i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) % 360; return 'hsl(' + h + ',62%,42%)'; }
+function artFind(key){ return (state.artists || []).find(function(a){ return artKey(a.name) === key; }) || null; }
+function artSongs(key){ return state.songs.filter(function(c){ return c.artist && artKey(c.artist) === key; }); }
+function artNames(){
+  const m = new Map();
+  (state.artists || []).forEach(function(a){ m.set(artKey(a.name), a.name); });
+  state.songs.forEach(function(c){ const a = (c.artist || '').trim(); if(a && !m.has(artKey(a))) m.set(artKey(a), a); });
+  return Array.from(m.entries()).map(function(e){ return {key:e[0], name:e[1]}; }).sort(function(a,b){ return a.name.localeCompare(b.name, 'fr'); });
+}
+function artSummary(key){
+  const sg = artSongs(key); let dec = 0, tv = 0, rd = 0;
+  sg.forEach(function(c){ const m = c.meta || {}; if(m.sacemStatus === 'declared' || m.sacemStatus === 'verified') dec++; (m.diff || []).forEach(function(d){ if(d.type === 'tv') tv++; else rd++; }); });
+  return {n:sg.length, dec:dec, tv:tv, rd:rd};
+}
+function renderArtists(){
+  const l = $id('art-list'); if(!l) return;
+  const q = uNorm(($id('art-q') || {}).value || '');
+  const arr = artNames().filter(function(a){ return !q || a.key.indexOf(q) !== -1; });
+  if(!arr.length){ l.innerHTML = '<div class="hint">Aucun artiste. Renseigne l\u2019artiste dans tes chansons ou touche « ➕ Nouvel artiste ».</div>'; return; }
+  l.innerHTML = arr.map(function(a){
+    const s = artSummary(a.key), ar = artFind(a.key);
+    const av = ar && ar.photo ? ' style="background-image:url(\'' + esc(ar.photo) + '\')"' : '';
+    return '<button type="button" class="art-item" style="--ac:' + artColor(a.name) + '" onclick="openArtist(\'' + a.key.replace(/'/g,'') + '\')"><span class="art-av"' + av + '>' + (ar && ar.photo ? '' : esc(a.name.charAt(0))) + '</span><span class="art-main"><b>' + esc(a.name) + '</b><small>' + s.n + ' chanson' + (s.n > 1 ? 's' : '') + '</small><span>' +
+      (ar && ar.bio ? '<span class="bdg ok">📖 bio</span>' : '<span class="bdg">📖 à écrire</span>') +
+      '</span></span></button>';
+  }).join('');
+}
+function artNew(){
+  const n = prompt('Nom de l\u2019artiste ou du groupe :'); if(!n || !n.trim()) return;
+  const name = n.trim().replace(/\s+/g,' ');
+  if(!artFind(artKey(name))){ if(!Array.isArray(state.artists)) state.artists = []; state.artists.push({id:uid(), name:name, updatedAt:Date.now()}); saveData(); }
+  openArtist(artKey(name));
+}
+let artCur = '';
+function openArtist(key){
+  artCur = key;
+  const names = artNames().find(function(a){ return a.key === key; }); const name = names ? names.name : key;
+  let ar = artFind(key);
+  $id('art-title').textContent = '🎤 ' + name;
+  const f = function(id, v){ $id(id).value = v == null ? '' : v; };
+  f('art-name', ar ? ar.name : name); f('art-first', ar && ar.firstName); f('art-last', ar && ar.lastName);
+  f('art-born', ar && ar.birthYear); f('art-died', ar && ar.deathYear); f('art-origin', ar && ar.origin); f('art-bio-txt', ar && ar.bio);
+  $id('art-msg').innerHTML = ar && ar.source ? 'Source : ' + esc(ar.source) + ' — à vérifier.' : '';
+  artRenderSongs(); goto('artist');
+  const bio = $id('art-bio'); if(bio) bio.open = true;
+}
+function artReadForm(){
+  return {name:$id('art-name').value.trim(), firstName:$id('art-first').value.trim(), lastName:$id('art-last').value.trim(), birthYear:$id('art-born').value.replace(/\D/g,'').slice(0,4), deathYear:$id('art-died').value.replace(/\D/g,'').slice(0,4), origin:$id('art-origin').value.trim(), bio:$id('art-bio-txt').value.trim()};
+}
+function artSave(silent){
+  const d = artReadForm(); if(!d.name){ alert('Indique le nom de l\u2019artiste.'); return; }
+  if(!Array.isArray(state.artists)) state.artists = [];
+  let ar = artFind(artCur);
+  const oldName = ar ? ar.name : null;
+  if(!ar){ ar = {id:uid()}; state.artists.push(ar); }
+  Object.assign(ar, d, {updatedAt:Date.now()});
+  if(artPendingPhoto && !ar.photo){ ar.photo = artPendingPhoto; } artPendingPhoto = '';
+  if(oldName && artKey(oldName) !== artKey(d.name) && confirm('Renommer aussi l\u2019artiste dans ses chansons (« ' + oldName + ' » → « ' + d.name + ' ») ?')){
+    artSongs(artKey(oldName)).forEach(function(c){ c.artist = d.name; });
+  }
+  artCur = artKey(d.name); saveData();
+  $id('art-title').textContent = '🎤 ' + d.name; artRenderSongs(); renderArtists();
+  if(!silent) alert('✅ Fiche artiste enregistrée.');
+}
+function artDelete(){
+  const ar = artFind(artCur); if(!ar){ alert('Cette fiche n\u2019est pas encore enregistrée.'); return; }
+  if(!confirm('Supprimer la fiche (biographie) de ' + ar.name + ' ? Ses chansons ne sont pas touchées.')) return;
+  state.artists = state.artists.filter(function(a){ return a !== ar; }); saveData(); renderArtists(); back();
+}
+function artRenderSongs(){
+  const sg = artSongs(artCur), s = artSummary(artCur);
+  $id('art-songs-sum').textContent = '🎵 Ses chansons (' + sg.length + ')';
+  $id('art-song-list').innerHTML = sg.length ? sg.map(function(c){
+    const m = c.meta || {}; const nd = (m.diff || []);
+    return '<button type="button" class="art-item" style="--ac:' + artColor(c.title) + '" onclick="openMeta(\'' + c.id + '\')"><span class="art-av" style="font-size:.85rem;">' + (c.num || '') + '</span><span class="art-main"><b>' + esc(c.title) + '</b><small>' + esc([m.year, m.author ? 'auteur : ' + m.author : ''].filter(Boolean).join(' · ') || 'Fiche à compléter') + '</small><span>' +
+      (m.composer ? '<span class="bdg">🎼 ' + esc(m.composer) + '</span>' : '') + '</span></span></button>';
+  }).join('') : '<div class="hint">Aucune chanson de cet artiste dans ton répertoire.</div>';
+  $id('art-track-sum').innerHTML = '<div class="hint" style="margin-top:0;">🏛️ SACEM : <b>' + s.dec + '</b> déclarée(s) sur ' + s.n + ' · 📺 ' + s.tv + ' passage(s) TV · 📻 ' + s.rd + ' passage(s) radio. Touche une chanson dans « Ses chansons » pour mettre à jour son suivi.</div>';
+  $id('art-track-list').innerHTML = sg.filter(function(c){ const m = c.meta || {}; return (m.diff || []).length || (m.sacemStatus && m.sacemStatus !== 'none'); }).map(function(c){
+    const m = c.meta || {}; const rows = (m.diff || []).slice().sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); }).map(function(d){ return '<div class="mt-diff"><span>' + (d.type === 'tv' ? '📺' : '📻') + ' ' + esc(d.channel || '') + ' · ' + esc(d.date || '') + (d.note ? ' — ' + esc(d.note) : '') + '</span></div>'; }).join('');
+    return '<div class="mt-sec" style="background:' + artColor(c.title) + '">' + esc(c.title) + ' · ' + SACEM_LBL[m.sacemStatus || 'none'] + (m.sacemNo ? ' · n° ' + esc(m.sacemNo) : '') + '</div>' + rows;
+  }).join('') || '<div class="hint">Aucun suivi pour le moment.</div>';
+}
+function artOpenWeb(kind){
+  const n = ($id('art-name').value || artCur).trim(); if(!n) return;
+  const u = kind === 'wiki' ? 'https://fr.wikipedia.org/w/index.php?search=' + encodeURIComponent(n) : 'https://www.google.com/search?q=' + encodeURIComponent(n + ' biographie artiste');
+  window.open(u, '_blank');
+}
+async function netJson(url){
+  const ac = new AbortController(); const t = setTimeout(function(){ ac.abort(); }, 12000);
+  try{ const r = await fetch(url, {signal:ac.signal}); if(!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
+  finally{ clearTimeout(t); }
+}
+const sleepMs = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
+function fillIf(id, v, over){ const e = $id(id); if(!e || v == null || v === '') return false; if(e.value.trim() && !over) return false; e.value = v; return true; }
+async function artSearch(){
+  const name = $id('art-name').value.trim(); const msg = $id('art-msg');
+  if(!name){ alert('Écris d\u2019abord le nom de l\u2019artiste.'); return; }
+  if(!navigator.onLine){ msg.textContent = '📴 Pas de connexion internet.'; return; }
+  const over = $id('art-over').checked; let found = [], src = [];
+  msg.textContent = '🔎 Recherche en cours…';
+  try{
+    const mb = await netJson('https://musicbrainz.org/ws/2/artist/?query=' + encodeURIComponent('artist:"' + name.replace(/"/g,'') + '"') + '&fmt=json&limit=3');
+    const a = (mb.artists || []).find(function(x){ return x.score >= 85 && artKey(x.name) === artKey(name); }) || (mb.artists || []).find(function(x){ return x.score >= 90; });
+    if(a){
+      src.push('MusicBrainz');
+      const ls = a['life-span'] || {};
+      if(fillIf('art-born', (ls.begin || '').slice(0,4), over)) found.push('naissance');
+      if(fillIf('art-died', (ls.end || '').slice(0,4), over)) found.push('décès');
+      const area = (a['begin-area'] && a['begin-area'].name) || (a.area && a.area.name);
+      if(fillIf('art-origin', area, over)) found.push('origine');
+      if(a.type === 'Person' && a['sort-name'] && a['sort-name'].indexOf(', ') > 0){
+        const p = a['sort-name'].split(', ');
+        if(fillIf('art-last', p[0], over)) found.push('nom'); if(fillIf('art-first', p.slice(1).join(' '), over)) found.push('prénom');
+      }
+    }
+  }catch(e){}
+  try{
+    await sleepMs(300);
+    const s = await netJson('https://fr.wikipedia.org/w/api.php?action=query&list=search&srsearch=' + encodeURIComponent(name + ' chanteur OR musicien OR groupe') + '&srlimit=3&format=json&origin=*');
+    const hit = ((s.query || {}).search || []).find(function(x){ return artKey(x.title).indexOf(artKey(name).split(' ')[0]) !== -1; });
+    if(hit){
+      const ex = await netJson('https://fr.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&redirects=1&titles=' + encodeURIComponent(hit.title) + '&format=json&origin=*');
+      const pg = Object.values((ex.query || {}).pages || {})[0] || {};
+      const txt = (pg.extract || '').trim();
+      if(txt){
+        src.push('Wikipédia (« ' + hit.title + ' »)');
+        if(fillIf('art-bio-txt', txt.slice(0, 1800), over)) found.push('biographie');
+        const par = /\(([^)]{0,80})\)/.exec(txt.slice(0, 300)); if(par){ const ys = par[1].match(/\b(1[5-9]\d{2}|20\d{2})\b/g) || []; if(ys[0] && fillIf('art-born', ys[0], over)) found.push('naissance'); if(ys[1] && fillIf('art-died', ys[1], over)) found.push('décès'); }
+      }
+      try{ const sm = await netJson('https://fr.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(hit.title.replace(/ /g,'_'))); if(sm.thumbnail && sm.thumbnail.source){ const ar0 = artFind(artCur); if(ar0 && (!ar0.photo || over)) ar0.photo = sm.thumbnail.source; else if(!ar0) artPendingPhoto = sm.thumbnail.source; } }catch(e){}
+    }
+  }catch(e){}
+  if(!found.length){ msg.innerHTML = 'Rien trouvé automatiquement' + (navigator.onLine ? '.' : ' (hors connexion).') + ' Essaie « Google » ou « Wikipédia » ci-dessous, ou remplis à la main.'; return; }
+  msg.innerHTML = '✅ Rempli : ' + found.join(', ') + '. Source : ' + src.join(' + ') + '. <b>Vérifie</b> puis touche « Enregistrer ».';
+  const ar = artFind(artCur); if(ar) ar.source = src.join(' + ');
+}
+let artPendingPhoto = '';
+
+
+/* ============ v8 : Auteur·Compositeur, orthographe validée, début de ligne, notes sur la ligne ============ */
+/* ---- Fiche « Auteur · Compositeur » ---- */
+const BIO_KEYS = ['year','author','composer'];
+let metaId = '', metaCands = [], MP = 'mt-';
+function bioFill(px, c){
+  const m = (c && c.meta) || {};
+  BIO_KEYS.forEach(function(k){ const e = $id(px + k); if(e) e.value = m[k] || ''; });
+  $id(px + 'msg').textContent = ''; $id(px + 'cands').innerHTML = ''; $id(px + 'over').checked = false;
+}
+function bioRead(px){ const m = {}; BIO_KEYS.forEach(function(k){ m[k] = ($id(px + k).value || '').trim(); }); return m; }
+function bioTitle(){ return MP === 'mt-' ? ((songById(metaId) || {}).title || '') : ($id('input-title').value || '').trim(); }
+function bioArtist(){ return MP === 'mt-' ? ((songById(metaId) || {}).artist || '') : ($id('input-artist').value || '').trim(); }
+function openMeta(id){
+  const c = songById(id); if(!c) return; metaId = id; MP = 'mt-';
+  $id('mt-title').textContent = c.title; bioFill('mt-', c);
+  $id('meta-modal').classList.add('active');
+}
+function metaClose(){ $id('meta-modal').classList.remove('active'); }
+function metaSave(){
+  const c = songById(metaId); if(!c) return metaClose();
+  c.meta = Object.assign({}, c.meta || {}, bioRead('mt-'));
+  c.modifiedAt = Date.now(); saveData(); metaClose();
+  try{ artRenderSongs(); }catch(e){} try{ renderArtists(); }catch(e){}
+}
+function studioSaveMeta(c){
+  if(!c) return; const m = bioRead('ed-');
+  if(!BIO_KEYS.some(function(k){ return m[k]; }) && !c.meta) return;
+  c.meta = Object.assign({}, c.meta || {}, m);
+}
+function metaSearchFrom(px){ MP = px; return metaSearch(); }
+async function metaSearch(){
+  const px = MP, msg = $id(px + 'msg'), title = bioTitle(), artist = bioArtist();
+  if(!title){ msg.textContent = 'Écris d\u2019abord le titre de la chanson.'; return; }
+  if(!navigator.onLine){ msg.textContent = '📴 Pas de connexion internet.'; return; }
+  const q = 'recording:"' + title.replace(/"/g,'') + '"' + (artist ? ' AND artist:"' + artist.replace(/"/g,'') + '"' : '');
+  msg.textContent = '🔎 Recherche en cours…'; $id(px + 'cands').innerHTML = '';
+  const gl = 'https://www.google.com/search?q=' + encodeURIComponent(title + ' ' + artist + ' auteur compositeur');
+  try{
+    const js = await netJson('https://musicbrainz.org/ws/2/recording/?query=' + encodeURIComponent(q) + '&fmt=json&limit=6');
+    metaCands = js.recordings || [];
+    if(!metaCands.length){ msg.innerHTML = 'Rien trouvé. <a href="' + gl + '" target="_blank" style="color:var(--accent);">Chercher sur Google</a>'; return; }
+    $id(px + 'cands').innerHTML = metaCands.map(function(r, i){
+      const ac = (r['artist-credit'] || []).map(function(x){ return x.name; }).join(', ');
+      return '<button type="button" class="mt-cand" onclick="metaApply(' + i + ')">' + esc(r.title) + ' — ' + esc(ac) + (r['first-release-date'] ? ' (' + esc(r['first-release-date'].slice(0,4)) + ')' : '') + '</button>';
+    }).join('');
+    const first = metaCands[0];
+    if(first.score >= 95 && artKey(first.title) === artKey(title)){ msg.textContent = 'Meilleur résultat appliqué — choisis-en un autre dans la liste si besoin.'; metaApply(0); }
+    else msg.textContent = 'Touche le bon résultat pour remplir les champs.';
+  }catch(e){ msg.innerHTML = 'La recherche internet a échoué (' + esc(String(e.message || e)) + '). <a href="' + gl + '" target="_blank" style="color:var(--accent);">Chercher sur Google</a>'; }
+}
+async function metaApply(i){
+  const r = metaCands[i]; if(!r) return; const px = MP, msg = $id(px + 'msg'), over = $id(px + 'over').checked; const got = [];
+  msg.textContent = '⏳ Lecture de la fiche…';
+  if(fillIf(px + 'year', (r['first-release-date'] || '').slice(0,4), over)) got.push('année');
+  try{
+    await sleepMs(1100);
+    const rec = await netJson('https://musicbrainz.org/ws/2/recording/' + r.id + '?inc=work-rels&fmt=json');
+    let workId = ''; (rec.relations || []).forEach(function(x){ if(x['target-type'] === 'work' && x.work && !workId) workId = x.work.id; });
+    if(workId){
+      await sleepMs(1100);
+      const w = await netJson('https://musicbrainz.org/ws/2/work/' + workId + '?inc=artist-rels&fmt=json');
+      const comp = [], lyr = [];
+      (w.relations || []).forEach(function(x){
+        const nm = x.artist && x.artist.name; if(!nm) return;
+        if(x.type === 'composer' || x.type === 'writer'){ if(comp.indexOf(nm) === -1) comp.push(nm); }
+        if(x.type === 'lyricist' || x.type === 'writer'){ if(lyr.indexOf(nm) === -1) lyr.push(nm); }
+      });
+      if(fillIf(px + 'composer', comp.join(', '), over)) got.push('compositeur');
+      if(fillIf(px + 'author', lyr.join(', '), over)) got.push('auteur');
+    }
+    msg.innerHTML = got.length ? '✅ Rempli : ' + got.join(', ') + '. Source : MusicBrainz. <b>Vérifie</b> avant d\u2019enregistrer.' : 'Aucun champ vide à remplir (ou rien de plus trouvé).';
+  }catch(e){ msg.innerHTML = got.length ? '✅ Rempli : ' + got.join(', ') + ' (auteur/compositeur non lus). Vérifie.' : 'La lecture a échoué (' + esc(String(e.message || e)) + ').'; }
+}
+function metaGoogle(){ const c = songById(metaId); if(!c) return; window.open('https://www.google.com/search?q=' + encodeURIComponent(c.title + ' ' + (c.artist || '') + ' auteur compositeur'), '_blank'); }
+
+/* ---- orthographe validée avant correction (français + anglais) ---- */
+const SPELL_EN = {"cant":"can't","wont":"won't","didnt":"didn't","doesnt":"doesn't","isnt":"isn't","wasnt":"wasn't","couldnt":"couldn't","wouldnt":"wouldn't","shouldnt":"shouldn't","youre":"you're","theyre":"they're","thats":"that's","whats":"what's","ill":"","teh":"the","recieve":"receive","definately":"definitely","seperate":"separate","wich":"which","becuase":"because","thier":"their","freind":"friend","beleive":"believe","untill":"until","alot":"a lot","tonite":"tonight","wanna_":"","gonna_":"","truely":"truly","belive":"believe","hapiness":"happiness","happyness":"happiness","forver":"forever","foreva":"","evrything":"everything","everythin":""};
+Object.keys(SPELL_EN).forEach(function(k){ if(!SPELL_EN[k]) delete SPELL_EN[k]; });
+function spellFlags(ids){
+  ids = ids || [];
+  if(!ids.length) return {fr:true, en:true};
+  const names = ids.map(function(id){ const l = (state.langs || []).find(function(x){ return x.id === id; }); return l ? l.name : ''; });
+  return {fr:names.some(function(n){ return /fran[cç]/i.test(n); }), en:names.some(function(n){ return /angl|engl/i.test(n); })};
+}
+function spellCase(w, r){
+  if(w.length > 1 && w === w.toUpperCase()) return r.toUpperCase();
+  if(w.charAt(0) === w.charAt(0).toUpperCase()) return r.charAt(0).toUpperCase() + r.slice(1);
+  return r;
+}
+function spellFixCtx(w, fl){
+  if(!/^[A-Za-z]{2,}$/.test(w)) return null;
+  const low = w.toLowerCase();
+  if((state.spellIgnore || []).indexOf(low) !== -1) return null;
+  let r = null; if(fl.fr) r = spMap().get(low); if(!r && fl.en) r = SPELL_EN[low];
+  return r ? spellCase(w, r) : null;
+}
+function spellEachText(root, fn){
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const nodes = []; let n;
+  while((n = tw.nextNode())){ const p = n.parentElement; if(p && !p.closest('rt,.sec-band,.xmark,.nt,ruby')) nodes.push(n); }
+  nodes.forEach(fn);
+}
+function spellScanRoot(root, fl, acc, title){
+  spellEachText(root, function(nd){
+    nd.data.replace(/[A-Za-z]+/g, function(w){
+      const f = spellFixCtx(w, fl); if(!f) return w;
+      const k = w.toLowerCase(); let e = acc.get(k);
+      if(!e){ e = {low:k, from:w, to:f, n:0, songs:new Set()}; acc.set(k, e); }
+      e.n++; if(title) e.songs.add(title); return w;
+    });
+  });
+}
+function spellApplyRoot(root, fl, chosen){
+  let n = 0;
+  spellEachText(root, function(nd){
+    const t = nd.data.replace(/[A-Za-z]+/g, function(w){
+      if(!chosen.has(w.toLowerCase())) return w; const f = spellFixCtx(w, fl); if(f){ n++; return f; } return w;
+    });
+    if(t !== nd.data) nd.data = t;
+  });
+  return n;
+}
+let spellRev = null;
+function spellReviewOpen(scope){
+  if(!state.spellOn){ alert('La correction automatique est désactivée dans Paramètres.'); return; }
+  const acc = new Map(); let targets = [];
+  if(scope === 'editor'){
+    const box = $id('input-lyrics'); const fl = spellFlags(typeof editLangIds !== 'undefined' ? editLangIds : []);
+    spellScanRoot(box, fl, acc, ''); targets = [{root:box, fl:fl, editor:true}];
+  } else {
+    const list = scope === 'all' ? state.songs : [songById(currentSongId)].filter(Boolean);
+    list.forEach(function(c){
+      const d = document.createElement('div'); d.innerHTML = c.lyrics || ''; const fl = spellFlags(c.langIds);
+      const before = acc.size; spellScanRoot(d, fl, acc, c.title);
+      targets.push({song:c, fl:fl});
+    });
+  }
+  const items = Array.from(acc.values()).sort(function(a,b){ return b.n - a.n; });
+  if(!items.length){ alert('✅ Aucune faute trouvée' + (scope === 'all' ? ' dans tes chansons.' : ' dans ces paroles.')); return; }
+  spellRev = {items:items, targets:targets, scope:scope, off:new Set()};
+  spellReviewRender(); $id('spell-modal').classList.add('active');
+}
+function spellReviewRender(){
+  const r = spellRev; if(!r) return;
+  $id('spell-rev-list').innerHTML = r.items.map(function(it, i){
+    const sg = it.songs.size ? ' · ' + (it.songs.size > 1 ? it.songs.size + ' chansons' : esc(Array.from(it.songs)[0])) : '';
+    return '<label class="spell-row"><input type="checkbox" ' + (r.off.has(it.low) ? '' : 'checked') + ' onchange="spellToggleItem(' + i + ',this.checked)"><span class="spell-w"><s>' + esc(it.from) + '</s> → <b>' + esc(it.to) + '</b></span><small>' + it.n + '×' + sg + '</small><button type="button" class="btn btn-secondary btn-sm" onclick="spellNeverItem(' + i + ');event.preventDefault();">🚫</button></label>';
+  }).join('');
+  const n = r.items.filter(function(it){ return !r.off.has(it.low); }).length;
+  $id('spell-rev-go').textContent = '✅ Corriger la sélection (' + n + ' mot' + (n > 1 ? 's' : '') + ')';
+  $id('spell-rev-go').disabled = !n;
+}
+function spellToggleItem(i, on){ const it = spellRev.items[i]; if(on) spellRev.off.delete(it.low); else spellRev.off.add(it.low); spellReviewRender(); }
+function spellToggleAll(on){ spellRev.items.forEach(function(it){ if(on) spellRev.off.delete(it.low); else spellRev.off.add(it.low); }); spellReviewRender(); }
+function spellNeverItem(i){
+  const it = spellRev.items[i]; if(!Array.isArray(state.spellIgnore)) state.spellIgnore = [];
+  if(state.spellIgnore.indexOf(it.low) === -1) state.spellIgnore.push(it.low);
+  saveData(); spellRev.items.splice(i, 1); spellUpdateUi(); if(!spellRev.items.length) spellReviewClose(); else spellReviewRender();
+}
+function spellReviewClose(){ $id('spell-modal').classList.remove('active'); spellRev = null; }
+function spellReviewApply(){
+  const r = spellRev; if(!r) return;
+  const chosen = new Set(r.items.filter(function(it){ return !r.off.has(it.low); }).map(function(it){ return it.low; }));
+  let total = 0, songs = 0;
+  r.targets.forEach(function(t){
+    if(t.editor){ total += spellApplyRoot(t.root, t.fl, chosen); $id('input-lyrics').dispatchEvent(new Event('input', {bubbles:true})); }
+    else {
+      const d = document.createElement('div'); d.innerHTML = t.song.lyrics || ''; const n = spellApplyRoot(d, t.fl, chosen);
+      if(n){ t.song.lyrics = d.innerHTML; t.song.modifiedAt = Date.now(); total += n; songs++; }
+    }
+  });
+  if(!r.targets[0] || !r.targets[0].editor){ saveData(); try{ const c = songById(currentSongId); if(c && $id('screen-lyrics').classList.contains('active')) renderSongLyricsScreen(c); }catch(e){} }
+  spellReviewClose();
+  alert('✅ ' + total + ' correction(s) faite(s)' + (songs > 1 ? ' dans ' + songs + ' chansons.' : '.'));
+}
+spellFixAll = function(){ spellReviewOpen('editor'); };
+
+/* ---- les paroles commencent toujours au début de la ligne ---- */
+function trimLineStarts(html){
+  if(!html || !/[ \t\u00A0\u200B]/.test(html)) return html;
+  const root = document.createElement('div'); root.innerHTML = html; let atStart = true;
+  const walk = function(node){
+    node.childNodes.forEach(function(ch){
+      if(ch.nodeType === 3){
+        if(atStart){ const t = ch.data.replace(/^[ \t\u00A0\u200B]+/, ''); if(t !== ch.data) ch.data = t; if(t.replace(/[\n\r]/g,'').length) atStart = false; }
+        else if(ch.data.replace(/[\n\r]/g,'').length) atStart = false;
+      } else if(ch.nodeType === 1){
+        const tag = ch.tagName;
+        if(tag === 'BR'){ atStart = true; }
+        else if(/^(P|DIV|LI|H[1-6]|UL|OL)$/.test(tag)){ atStart = true; walk(ch); atStart = true; }
+        else if(ch.classList.contains('sec-band')){ atStart = true; }
+        else if(tag === 'RT'){ /* note : ne compte pas */ }
+        else if(tag === 'RUBY' && ch.classList.contains('line-note')){ /* note de ligne : on reste au début */ }
+        else if(tag === 'RUBY' || tag === 'IMG' || ch.classList.contains('xmark') || ch.classList.contains('nt')){ atStart = false; }
+        else walk(ch);
+      }
+    });
+  };
+  walk(root);
+  return root.innerHTML;
+}
+
+/* ---- notes sur la ligne, couleurs, diagrammes ---- */
+const NOTE_PC_COL = ['#ef4444','#f97316','#f59e0b','#eab308','#84cc16','#22c55e','#14b8a6','#06b6d4','#3b82f6','#6366f1','#a855f7','#ec4899'];
+const NOTE_RED = '#ef4444';
+const NOTE_CYCLE = NOTE_PC_COL;
+function ntBg(){ return state.theme === 'dark' ? '#141414' : '#ffffff'; }
+function ntColor(label, idx){
+  const mode = state.noteColorMode || 'red'; let c = NOTE_RED;
+  if(mode === 'single') c = hexOk(state.noteColorOne) || NOTE_RED;
+  else if(mode === 'rainbow'){ const info = parseChordForDiagram((label || '').trim()); c = info ? NOTE_PC_COL[info.rootPc] : NOTE_RED; }
+  return fitColor(c, ntBg(), 3);
+}
+function ntMake(label, custom){
+  const s = document.createElement('span');
+  s.className = 'nt'; s.setAttribute('contenteditable', 'false'); s.setAttribute('data-n', label); s.textContent = label;
+  if(custom) s.setAttribute('data-c', custom);
+  return s;
+}
+/* prépare les notes pour l'affichage : ancien format (au-dessus) -> sur la ligne, couleurs */
+function notesDecorate(html){
+  if(!html || (html.indexOf('<ruby') < 0 && html.indexOf('class="nt"') < 0)) return html;
+  const root = document.createElement('div'); root.innerHTML = html;
+  if(state.notesInline !== false){
+    root.querySelectorAll('ruby').forEach(function(r){
+      const rt = r.querySelector('rt'); const n = rt ? (rt.textContent || '').trim() : '';
+      if(!n) return;
+      const frag = document.createDocumentFragment(); frag.appendChild(ntMake(n));
+      if(!r.classList.contains('line-note')){ Array.prototype.slice.call(r.childNodes).forEach(function(b){ if(b !== rt) frag.appendChild(b); }); }
+      r.replaceWith(frag);
+    });
+  }
+  root.querySelectorAll('rt').forEach(function(rt){ rt.style.color = ntColor(rt.textContent, 0); });
+  let i = 0;
+  root.querySelectorAll('.nt').forEach(function(s){
+    const lab = s.getAttribute('data-n') || s.textContent; const cc = hexOk(s.getAttribute('data-c'));
+    s.style.setProperty('--nc', cc ? fitColor(cc, ntBg(), 3) : ntColor(lab, i)); i++;
+  });
+  return root.innerHTML;
+}
+function notesBodyHtml(c){ return notesDecorate(trimLineStarts(expandSectionRepeats(c.lyrics || ''))); }
+function setNotesShow(v){ state.notesShow = !!v; saveData(); applyTheme(); notesUiUpdate(); }
+function toggleNotes(){ setNotesShow(state.notesShow === false); }
+function notesUiUpdate(){
+  const t = state.notesShow === false ? '🎼 Notes : NON' : '🎼 Notes : OUI';
+  ['ly-notes-btn','fs-notes-btn','set-notes-show'].forEach(function(id){ const b = $id(id); if(b){ b.textContent = id === 'fs-notes-btn' ? (state.notesShow === false ? '🎼✕' : '🎼') : t; b.classList.toggle('on', state.notesShow !== false); } });
+  document.querySelectorAll('#set-ncolor button').forEach(function(b){ b.classList.toggle('on', b.dataset.v === (state.noteColorMode || 'rainbow')); });
+  document.querySelectorAll('#set-ninline button').forEach(function(b){ b.classList.toggle('on', b.dataset.v === (state.notesInline === false ? 'above' : 'inline')); });
+  const ci = $id('set-ncolor-one'); if(ci && hexOk(state.noteColorOne)) ci.value = hexOk(state.noteColorOne);
+  try{ notesRecolorEditor(); }catch(e){}
+}
+function setNoteColorMode(v){ state.noteColorMode = v; saveData(); notesRefreshView(); notesUiUpdate(); }
+function resetNoteColors(){ state.noteColorMode = 'red'; state.noteColorOne = NOTE_RED; saveData(); notesRefreshView(); notesUiUpdate(); }
+function notesRecolorEditor(){
+  document.querySelectorAll('#input-lyrics .nt').forEach(function(n){ const cc = hexOk(n.getAttribute('data-c')); n.style.setProperty('--nc', cc || ntColor(n.getAttribute('data-n') || n.textContent, 0)); });
+  document.querySelectorAll('#input-lyrics rt').forEach(function(r){ r.style.color = ntColor(r.textContent, 0); });
+  document.querySelectorAll('.chord-badge').forEach(function(b){ b.style.color = ntColor(b.textContent, 0); b.style.borderColor = ntColor(b.textContent, 0); });
+}
+function setNoteColorOne(v){ state.noteColorOne = hexOk(v) || NOTE_RED; state.noteColorMode = 'single'; saveData(); notesRefreshView(); notesUiUpdate(); }
+function setNotesInline(v){ state.notesInline = (v !== 'above'); saveData(); notesRefreshView(); notesUiUpdate(); }
+function notesRefreshView(){
+  try{ notesRecolorEditor(); }catch(e){}
+  const c = songById(currentSongId); if(!c) return;
+  const lb = $id('ly-body'); if(lb && c.lyrics != null) lb.innerHTML = notesBodyHtml(c) || '<p style="color:var(--text-dim)">(paroles vides)</p>';
+  const fv = $id('fullscreen-view'); const fb = $id('fs-body');
+  if(fv && fb && fv.style.display === 'flex') fb.innerHTML = fsFormatLines(notesBodyHtml(c));
+}
+/* toucher une note dans la chanson : diagramme d'accord */
+document.addEventListener('click', function(e){
+  const t = e.target.closest ? e.target.closest('.nt') : null; if(!t) return;
+  if(t.closest('#input-lyrics')){ if(noteMode === 'off') ntEdit(t); return; }
+  if(!t.closest('.lyrics-box, .fs-body')) return;
+  e.stopPropagation(); e.preventDefault(); openChordDiagram(t.getAttribute('data-n') || t.textContent);
+}, true);
+/* poser une note sur la ligne, au curseur (même police et même taille que les paroles) */
+function ntInsert(){
+  const box = $id('input-lyrics'); const sel = window.getSelection();
+  const note = ($id('note-select') || {}).value; if(!note){ alert('Choisis d\u2019abord une note (en haut du panneau).'); return; }
+  cbRemember(note);
+  let range = null;
+  if(sel.rangeCount && box.contains(sel.anchorNode) && document.activeElement === box) range = sel.getRangeAt(0).cloneRange();
+  else if(lyricsSavedRange && box.contains(lyricsSavedRange.startContainer)) range = lyricsSavedRange.cloneRange();
+  else { range = document.createRange(); range.selectNodeContents(box); range.collapse(false); }
+  range.collapse(true); box.focus();
+  let anchor = range.startContainer;
+  while(anchor && anchor !== box && !(anchor.nodeType === 1 && (anchor.classList.contains('sec-band') || anchor.classList.contains('nt')))) anchor = anchor.parentNode;
+  if(anchor && anchor !== box){ range = document.createRange(); range.setStartAfter(anchor); range.collapse(true); }
+  const s = ntMake(note); s.style.setProperty('--nc', ntColor(note, 0));
+  range.insertNode(s);
+  const sp = document.createTextNode('\u00A0'); s.parentNode.insertBefore(sp, s.nextSibling);
+  const r = document.createRange(); r.setStartAfter(sp); r.collapse(true); sel.removeAllRanges(); sel.addRange(r); lyricsSavedRange = r.cloneRange();
+  box.dispatchEvent(new Event('input', {bubbles:true}));
+}
+let ntEl = null;
+function ntEdit(el){
+  ntEl = el; $id('nt-title').textContent = '🎼 Note : ' + (el.getAttribute('data-n') || el.textContent);
+  $id('nt-colors').innerHTML = '<i class="auto" onclick="ntSetColor(\'\')">auto</i>' + NOTE_CYCLE.concat(['#ffffff','#111111']).map(function(c){ return '<i style="background:' + c + '" onclick="ntSetColor(\'' + c + '\')"></i>'; }).join('');
+  $id('nt-modal').classList.add('active');
+}
+function ntClose(){ $id('nt-modal').classList.remove('active'); ntEl = null; }
+function ntSetColor(c){
+  if(!ntEl) return;
+  if(c){ ntEl.setAttribute('data-c', c); ntEl.style.setProperty('--nc', c); }
+  else { ntEl.removeAttribute('data-c'); ntEl.style.setProperty('--nc', ntColor(ntEl.getAttribute('data-n'), 0)); }
+  $id('input-lyrics').dispatchEvent(new Event('input', {bubbles:true})); ntClose();
+}
+function ntReplace(){
+  if(!ntEl) return; const note = ($id('note-select') || {}).value; if(!note){ alert('Choisis d\u2019abord une note dans le panneau.'); return; }
+  ntEl.setAttribute('data-n', note); ntEl.textContent = note; cbRemember(note);
+  $id('input-lyrics').dispatchEvent(new Event('input', {bubbles:true})); ntClose();
+}
+function ntDelete(){
+  if(!ntEl) return; const nx = ntEl.nextSibling;
+  if(nx && nx.nodeType === 3 && nx.data.charAt(0) === '\u00A0'){ nx.data = nx.data.slice(1); if(!nx.data) nx.remove(); }
+  ntEl.remove(); $id('input-lyrics').dispatchEvent(new Event('input', {bubbles:true})); ntClose();
+}
+function ntShow(){ if(!ntEl) return; const n = ntEl.getAttribute('data-n') || ntEl.textContent; ntClose(); openChordDiagram(n); }
+
+/* piano */
+const PIANO_NAMES = ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+function pianoSVG(info){
+  const WK = [0,2,4,5,7,9,11], BK = {0:1, 1:3, 3:6, 4:8, 5:10};   /* index blanche -> pc noire à sa droite */
+  const kw = 24, n = 14, W = n * kw + 4, H = 118;
+  const col = function(pc){ return pc === info.rootPc ? '#ffd60a' : '#06d6a0'; };
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:340px">';
+  for(let i = 0; i < n; i++){
+    const pc = WK[i % 7], on = info.pcs.has(pc);
+    s += '<rect x="' + (2 + i*kw) + '" y="2" width="' + kw + '" height="' + (H-4) + '" rx="3" fill="' + (on ? col(pc) : '#fdfbf5') + '" stroke="#555" stroke-width="1"/>';
+    if(on) s += '<text x="' + (2 + i*kw + kw/2) + '" y="' + (H-12) + '" font-size="9" font-weight="800" text-anchor="middle" fill="#04262f">' + PIANO_NAMES[pc].charAt(0) + '</text>';
+  }
+  for(let i = 0; i < n; i++){
+    const k = i % 7; if(!(k in BK) ) continue; if(i === n - 1) continue;
+    const pc = BK[k], on = info.pcs.has(pc);
+    s += '<rect x="' + (2 + (i+1)*kw - 8) + '" y="2" width="16" height="70" rx="2" fill="' + (on ? col(pc) : '#1b1b1b') + '" stroke="#000"/>';
+    if(on) s += '<text x="' + (2 + (i+1)*kw) + '" y="60" font-size="8" font-weight="800" text-anchor="middle" fill="#04262f">' + PIANO_NAMES[pc] + '</text>';
+  }
+  s += '</svg>';
+  const names = Array.from(info.pcs).sort(function(a,b){ return ((a - info.rootPc + 12) % 12) - ((b - info.rootPc + 12) % 12); }).map(function(pc){ return PIANO_NAMES[pc]; });
+  return {svg:s, fretsText:names.join(' – ')};
+}
+if(!INSTRUMENTS.some(function(i){ return i.id === 'piano'; })) INSTRUMENTS.push({id:'piano', label:'🎹 Piano', tuning:[]});
+(function(){
+  const old = chordDiagramSVG;
+  chordDiagramSVG = function(instrument, info){ return instrument.id === 'piano' ? pianoSVG(info) : old(instrument, info); };
+})();
+
+/* ---- 2 secondes d'introduction en plein écran ---- */
+function v8Boot(){ try{ notesUiUpdate(); }catch(e){} }
+v8Boot();
+
+/* onglet Artistes dans « Mes chansons » */
+(function(){
+  const old = setBrowseTab;
+  setBrowseTab = function(t){
+    old(t === 'artist' ? 'style' : t);
+    const scr = $id('screen-mychansons'); scr.setAttribute('data-tab', t);
+    $id('br-pane-style').style.display = t === 'style' ? '' : 'none';
+    $id('br-pane-folder').style.display = t === 'folder' ? '' : 'none';
+    $id('br-pane-artist').style.display = t === 'artist' ? '' : 'none';
+    ['style','folder','artist'].forEach(function(k){ const b = $id('br-tab-' + k); if(b) b.classList.toggle('on', k === t); });
+    if(t === 'artist') renderArtists();
+  };
+})();
+
+/* import / export des nouveautés */
+function importExtras(data){
+  if(Array.isArray(data.artists)){
+    if(!Array.isArray(state.artists)) state.artists = [];
+    data.artists.forEach(function(a){ if(a && a.name && !artFind(artKey(a.name))) state.artists.push(a); });
+  }
+  if(Array.isArray(data.themes)){
+    if(!Array.isArray(state.themes)) state.themes = [];
+    data.themes.forEach(function(t){ if(t && t.id && !state.themes.some(function(x){ return x.id === t.id; })) state.themes.push(t); });
+  }
+}
+
+function v6Boot(){
+  try{ spellUpdateUi(); lyrUpdateUi(); themeBuildUi(); brandUi(); applyBranding(); applyHomeTheme(); }catch(e){}
+}
+v6Boot();
+document.addEventListener('visibilitychange', function(){ if(!document.hidden){ try{ applyHomeTheme(); }catch(e){} } });
+setInterval(function(){ try{ applyHomeTheme(); }catch(e){} }, 30*60*1000);
 
 /* ============ APPLI CAPACITOR : sauvegardes envoyées vers « Enregistrer / Partager » ============ */
 (function(){
