@@ -1276,6 +1276,21 @@ body.notes-off .lyrics-box .nt, body.notes-off .fs-body .nt, body.notes-off .lyr
 #fs-notes-btn.on,#ly-notes-btn.on{box-shadow:0 0 0 2px var(--accent) inset;}
 .set-seg button.on{background:var(--accent); color:#fff;}
 #input-lyrics .nt{outline:1px dashed rgba(128,128,128,.4);}
+.spell-row{align-items:flex-start;}
+.spell-main{flex:1; min-width:0;}
+.spell-ctx{font-size:.8rem; text-transform:none; background:var(--card2); border-radius:8px; padding:5px 8px; margin:4px 0; overflow-wrap:anywhere;}
+.spell-ctx mark{background:#ffd60a; color:#111; border-radius:4px; padding:0 3px; font-weight:800;}
+.spell-st{font-size:.7rem;}
+.sp-ok{color:#16a34a; font-weight:800;}.sp-no{color:#dc2626; font-weight:800;}.sp-na{color:var(--text-dim);}
+.spell-st a{color:var(--accent);}
+.spell-w small{max-width:none; text-align:left; margin-left:4px;}
+#kt-modal .modal-sheet{max-height:94vh; overflow-y:auto;}
+.kt-title{font-family:'Baloo 2',sans-serif; font-weight:800; font-size:1.5rem; line-height:1.15; text-transform:uppercase; color:var(--accent); margin:4px 0;}
+.kt-artist{color:var(--text-dim); font-size:.85rem; margin-bottom:8px;}
+.kt-frame{position:relative; width:100%; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#000; margin:8px 0 12px;}
+.kt-frame iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+#kt-instr button{flex:1 1 30%; padding:8px 4px; font-size:.78rem;}
+#kt-url{width:100%; box-sizing:border-box; padding:11px 12px; border-radius:12px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:.9rem;}
 </style>
 </head>
 <body class="theme-light" data-screen="home">
@@ -1868,6 +1883,8 @@ body.notes-off .lyrics-box .nt, body.notes-off .fs-body .nt, body.notes-off .lyr
       <div class="lyrics-actions">
         <button class="btn btn-secondary" id="ly-youtube-btn" onclick="">▶️ Voir le clip YouTube</button>
         <button class="btn btn-secondary" onclick="editCurrentSong()">✏️ Modifier</button>
+        <button class="btn btn-secondary" id="ly-karaoke-btn" onclick="openKT('karaoke')">🎤 Karaoké</button>
+        <button class="btn btn-secondary" id="ly-tuto-btn" onclick="openKT('tuto')">🎓 Tuto</button>
         <button class="btn btn-secondary" id="ly-notes-btn" onclick="toggleNotes()">🎼 Notes : OUI</button>
         <button class="btn btn-secondary" onclick="spellReviewOpen('song')">✎ Orthographe</button>
         <button class="btn btn-secondary" onclick="openMeta(currentSongId)">🎼 Auteur · Compositeur</button>
@@ -2052,6 +2069,16 @@ body.notes-off .lyrics-box .nt, body.notes-off .fs-body .nt, body.notes-off .lyr
             <div style="margin-top:8px;">
               <button type="button" class="btn btn-secondary btn-sm" onclick="searchYoutubeClip()">🔎 Chercher le clip sur YouTube</button>
             </div>
+          </div>
+          <div class="field">
+            <label>🎤 Lien karaoké</label>
+            <input type="url" id="input-karaoke" placeholder="https://www.youtube.com/watch?v=...">
+            <div style="margin-top:8px;"><button type="button" class="btn btn-secondary btn-sm" onclick="ktSearchFromEditor('karaoke')">🔎 Chercher le karaoké sur YouTube</button></div>
+          </div>
+          <div class="field">
+            <label>🎓 Lien tuto pour apprendre</label>
+            <input type="url" id="input-tuto" placeholder="https://www.youtube.com/watch?v=...">
+            <div style="margin-top:8px;"><button type="button" class="btn btn-secondary btn-sm" onclick="ktSearchFromEditor('tuto')">🔎 Chercher un tuto sur YouTube</button></div>
           </div>
           <div class="field" style="margin-bottom:0;">
             <label>Chercher les paroles et accords</label>
@@ -2334,10 +2361,21 @@ body.notes-off .lyrics-box .nt, body.notes-off .fs-body .nt, body.notes-off .lyr
     <div class="row2" style="margin-top:8px;"><button type="button" class="btn btn-secondary btn-sm" onclick="metaGoogle()">🔎 Google</button><button type="button" class="btn btn-secondary btn-sm" onclick="metaClose()">Fermer</button></div>
   </div>
 </div>
+<div class="modal-overlay" id="kt-modal" style="z-index:100020;">
+  <div class="modal-sheet kt-sheet">
+    <h3 id="kt-head">🎤 Karaoké</h3>
+    <div id="kt-song"></div>
+    <div id="kt-instr" class="set-seg" style="display:none; flex-wrap:wrap;"></div>
+    <div id="kt-player"></div>
+    <div class="field"><label>Lien YouTube</label><input type="url" id="kt-url" placeholder="Colle ici le lien trouvé sur YouTube"><button type="button" class="btn btn-primary btn-full btn-sm" style="margin-top:6px;" onclick="ktSave()">💾 Enregistrer ce lien pour la chanson</button></div>
+    <div class="row2"><button type="button" class="btn btn-secondary btn-sm" onclick="ktSearch()">🔎 Chercher sur YouTube</button><button type="button" class="btn btn-secondary btn-sm" onclick="ktOpenExt()">▶️ Ouvrir dans YouTube</button></div>
+    <button type="button" class="btn btn-secondary btn-full btn-sm" style="margin-top:8px;" onclick="ktClose()">Fermer</button>
+  </div>
+</div>
 <div class="modal-overlay" id="spell-modal">
   <div class="modal-sheet">
-    <h3>✎ Orthographe : propositions</h3>
-    <div class="hint" style="margin-top:0;">Décoche ce que tu ne veux pas changer. 🚫 = ne plus jamais proposer ce mot. Rien n’est modifié avant ta validation.</div>
+    <h3>✎ Orthographe et ponctuation</h3>
+    <div class="hint" style="margin-top:0;">Décoche ce que tu ne veux pas changer. 🚫 = ne plus jamais proposer ce mot. Chaque mot est vérifié dans le dictionnaire libre Wiktionnaire (Wikimédia) ; un mot introuvable est décoché d’office. Rien n’est modifié avant ta validation.</div>
     <div class="row2"><button type="button" class="btn btn-secondary btn-sm" onclick="spellToggleAll(true)">Tout cocher</button><button type="button" class="btn btn-secondary btn-sm" onclick="spellToggleAll(false)">Tout décocher</button></div>
     <div id="spell-rev-list"></div>
     <button type="button" class="btn btn-primary btn-full" id="spell-rev-go" onclick="spellReviewApply()">✅ Corriger</button>
@@ -2536,6 +2574,7 @@ body.notes-off .lyrics-box .nt, body.notes-off .fs-body .nt, body.notes-off .lyr
 <div class="fs-fontsize-ctrl" id="fs-fontsize-ctrl" style="display:none;">
   <span class="fs-tempo-badge" id="fs-tempo-badge" style="display:none;"></span>
   <button class="fontsize-btn fs-yt-btn" id="fs-yt-btn" title="YouTube">▶️</button>
+  <button class="fontsize-btn" id="fs-karaoke-btn" title="Karaoké" onclick="openKT('karaoke')">🎤</button>
   <button class="fontsize-btn" id="fs-notes-btn" title="Afficher / masquer les notes" onclick="toggleNotes()">🎼</button>
   <button class="fontsize-btn" id="fs-edit-btn" title="Modifier la chanson">✏️</button>
   <button class="fontsize-btn" id="fs-minus-btn">A−</button>
@@ -4609,6 +4648,7 @@ function playMedley(id){
   const ids = (m.songIds||[]).filter(sid=>!!songById(sid));
   if(ids.length===0){ alert('Ce medley ne contient aucune chanson.'); return; }
   openSong(ids[0], 'medley-detail', ids);
+  try{ enterFullscreen(); }catch(e){}
 }
 function playLastMedley(){
   if(!state.medleys.length){ alert('Aucun medley enregistré pour l\'instant.'); return; }
@@ -5875,6 +5915,7 @@ function saveSong(){
   const title = document.getElementById('input-title').value.trim();
   const artist = document.getElementById('input-artist').value.trim();
   const youtubeUrl = document.getElementById('input-youtube').value.trim();
+  const karaokeUrl = ($id('input-karaoke') || {value:''}).value.trim(), tutoUrl = ($id('input-tuto') || {value:''}).value.trim();
   const styleId = document.getElementById('input-style').value;
   const extraStyleIds = Array.from(document.querySelectorAll('.extra-style-check:checked'))
     .map(el=>el.value)
@@ -5892,14 +5933,14 @@ function saveSong(){
     if(_chg && !dupConfirm(title, artist, lyrics, editingSongId, 'Tu enregistres')) return; }
   if(editingSongId){
     const c = songById(editingSongId);
-    c.title = title; c.artist = artist; c.youtubeUrl = youtubeUrl; c.styleId = styleId; c.extraStyleIds = extraStyleIds; c.key = key; c.tempo = tempo; c.lyrics = lyrics;
+    c.title = title; c.artist = artist; c.youtubeUrl = youtubeUrl; c.karaokeUrl = karaokeUrl; c.tutoUrl = tutoUrl; c.styleId = styleId; c.extraStyleIds = extraStyleIds; c.key = key; c.tempo = tempo; c.lyrics = lyrics;
     c.noteCouplet = noteCouplet; c.noteRefrain = noteRefrain; c.noteSolo = noteSolo; c.noteIntro = noteIntro;
     c.edFontSize = editSessionFontSize;
     c.fsAlign = editSongAlign;
     c.langIds = editLangIds.slice();
     c.modifiedAt = Date.now();
   } else {
-    const newSong = {langIds:editLangIds.slice(), id:uid(), title, artist, youtubeUrl, styleId, extraStyleIds, key, tempo, lyrics, noteCouplet, noteRefrain, noteSolo, noteIntro, edFontSize:editSessionFontSize, modifiedAt:Date.now()};
+    const newSong = {langIds:editLangIds.slice(), id:uid(), title, artist, youtubeUrl, karaokeUrl, tutoUrl, styleId, extraStyleIds, key, tempo, lyrics, noteCouplet, noteRefrain, noteSolo, noteIntro, edFontSize:editSessionFontSize, modifiedAt:Date.now()};
     if(!newSong.addedAt) newSong.addedAt = Date.now(); state.songs.push(newSong);
     editingSongId = newSong.id;
   }
@@ -8839,7 +8880,6 @@ function fillIf(id, v, over){ const e = $id(id); if(!e || v == null || v === '')
 async function artSearch(){
   const name = $id('art-name').value.trim(); const msg = $id('art-msg');
   if(!name){ alert('Écris d\u2019abord le nom de l\u2019artiste.'); return; }
-  if(!navigator.onLine){ msg.textContent = '📴 Pas de connexion internet.'; return; }
   const over = $id('art-over').checked; let found = [], src = [];
   msg.textContent = '🔎 Recherche en cours…';
   try{
@@ -8874,7 +8914,7 @@ async function artSearch(){
       try{ const sm = await netJson('https://fr.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(hit.title.replace(/ /g,'_'))); if(sm.thumbnail && sm.thumbnail.source){ const ar0 = artFind(artCur); if(ar0 && (!ar0.photo || over)) ar0.photo = sm.thumbnail.source; else if(!ar0) artPendingPhoto = sm.thumbnail.source; } }catch(e){}
     }
   }catch(e){}
-  if(!found.length){ msg.innerHTML = 'Rien trouvé automatiquement' + (navigator.onLine ? '.' : ' (hors connexion).') + ' Essaie « Google » ou « Wikipédia » ci-dessous, ou remplis à la main.'; return; }
+  if(!found.length){ msg.innerHTML = 'Rien trouvé automatiquement' + '.' + ' Essaie « Google » ou « Wikipédia » ci-dessous, ou remplis à la main.'; return; }
   msg.innerHTML = '✅ Rempli : ' + found.join(', ') + '. Source : ' + src.join(' + ') + '. <b>Vérifie</b> puis touche « Enregistrer ».';
   const ar = artFind(artCur); if(ar) ar.source = src.join(' + ');
 }
@@ -8914,7 +8954,6 @@ function metaSearchFrom(px){ MP = px; return metaSearch(); }
 async function metaSearch(){
   const px = MP, msg = $id(px + 'msg'), title = bioTitle(), artist = bioArtist();
   if(!title){ msg.textContent = 'Écris d\u2019abord le titre de la chanson.'; return; }
-  if(!navigator.onLine){ msg.textContent = '📴 Pas de connexion internet.'; return; }
   const q = 'recording:"' + title.replace(/"/g,'') + '"' + (artist ? ' AND artist:"' + artist.replace(/"/g,'') + '"' : '');
   msg.textContent = '🔎 Recherche en cours…'; $id(px + 'cands').innerHTML = '';
   const gl = 'https://www.google.com/search?q=' + encodeURIComponent(title + ' ' + artist + ' auteur compositeur');
@@ -8961,9 +9000,10 @@ const SPELL_EN = {"cant":"can't","wont":"won't","didnt":"didn't","doesnt":"doesn
 Object.keys(SPELL_EN).forEach(function(k){ if(!SPELL_EN[k]) delete SPELL_EN[k]; });
 function spellFlags(ids){
   ids = ids || [];
-  if(!ids.length) return {fr:true, en:true};
+  if(!ids.length) return {fr:true, en:true, frX:false, enX:false};
   const names = ids.map(function(id){ const l = (state.langs || []).find(function(x){ return x.id === id; }); return l ? l.name : ''; });
-  return {fr:names.some(function(n){ return /fran[cç]/i.test(n); }), en:names.some(function(n){ return /angl|engl/i.test(n); })};
+  const fr = names.some(function(n){ return /fran[cç]/i.test(n); }), en = names.some(function(n){ return /angl|engl/i.test(n); });
+  return {fr:fr, en:en, frX:fr && !en, enX:en && !fr};
 }
 function spellCase(w, r){
   if(w.length > 1 && w === w.toUpperCase()) return r.toUpperCase();
@@ -8982,25 +9022,94 @@ function spellEachText(root, fn){
   while((n = tw.nextNode())){ const p = n.parentElement; if(p && !p.closest('rt,.sec-band,.xmark,.nt,ruby')) nodes.push(n); }
   nodes.forEach(fn);
 }
-function spellScanRoot(root, fl, acc, title){
-  spellEachText(root, function(nd){
-    nd.data.replace(/[A-Za-z]+/g, function(w){
-      const f = spellFixCtx(w, fl); if(!f) return w;
-      const k = w.toLowerCase(); let e = acc.get(k);
-      if(!e){ e = {low:k, from:w, to:f, n:0, songs:new Set()}; acc.set(k, e); }
-      e.n++; if(title) e.songs.add(title); return w;
+function spellFlat(root){
+  /* texte "à plat" de la zone, un saut de ligne à chaque <br> ou bloc ; décalage de chaque noeud texte */
+  let flat = ''; const offs = new Map();
+  const walk = function(n){
+    n.childNodes.forEach(function(ch){
+      if(ch.nodeType === 3){ const p = ch.parentElement; if(p && !p.closest('rt,.sec-band,.xmark,.nt,ruby')){ offs.set(ch, flat.length); flat += ch.data; } }
+      else if(ch.nodeType === 1){
+        const t = ch.tagName;
+        if(t === 'BR'){ flat += '\n'; }
+        else if(ch.classList.contains('sec-band')){ flat += '\n'; }
+        else if(t === 'RT' || ch.classList.contains('nt')){ }
+        else if(/^(DIV|P|LI)$/.test(t)){ if(flat && flat.slice(-1) !== '\n') flat += '\n'; walk(ch); if(flat.slice(-1) !== '\n') flat += '\n'; }
+        else walk(ch);
+      }
     });
+  };
+  walk(root); return {flat:flat, offs:offs};
+}
+const SPELL_RULES = [
+  {id:'dbl', label:'Espaces en double', to:'un seul espace', re:/([ \u00A0]{2,})/g, fn:function(m){ return ' '; }},
+  {id:'tr', label:'Espace en fin de ligne', to:'supprimé', re:/([ \u00A0]+)$/g, fn:function(m){ return ''; }},
+  {id:'spb', label:'Espace avant une virgule ou un point', to:'espace supprimé', re:/(?<=[\p{L}\p{N}’'")»]) +([,.])(?![.,])/gu, fn:function(m, g){ return g; }},
+  {id:'spa', label:'Espace manquant après la ponctuation', to:'espace ajouté', re:/([,;:!?](?=\p{L})|(?<=\p{Ll}{2})\.(?=\p{Lu}))/gu, fn:function(m){ return m + ' '; }},
+  {id:'frp', fr:true, label:'Espace avant ; : ! ? (règle française)', to:'espace insécable', re:/(?<=[\p{L}\p{N}…’'")»])[ \u00A0]?([;:!?]+)(?![\/\d])/gu, fn:function(m, g){ return m === '\u00A0' + g ? m : '\u00A0' + g; }},
+  {id:'enp', en:true, label:'Espace avant ; : ! ? (règle anglaise)', to:'espace supprimé', re:/(?<=[\p{L}\p{N}’'")»]) +([;:!?]+)/gu, fn:function(m, g){ return g; }}
+];
+const SPELL_LINES = {id:'lines', label:'Retours à la ligne en trop', to:'une seule ligne vide au maximum'};
+function spellLineStart(nd){ const p = nd.previousSibling; return !p || p.nodeName === 'BR' || (p.nodeType === 1 && p.classList.contains('sec-band')); }
+function spellRuleRun(rule, nd, root, fl, onHit, data){
+  if(rule.fr && !fl.frX) return data; if(rule.en && !fl.enX) return data;
+  if(rule.id === 'tr'){ const nx = nd.nextSibling; if(!((nx && nx.nodeName === 'BR') || (!nx && nd.parentNode === root))) return data; }
+  return data.replace(rule.re, function(m){
+    const g = arguments[1], off = arguments[arguments.length - 2];
+    if(rule.id === 'dbl' && off === 0 && spellLineStart(nd)) return m;
+    const out = rule.fn(m, g); if(out === m) return m; if(onHit) onHit(off, m); return out;
   });
 }
-function spellApplyRoot(root, fl, chosen){
-  let n = 0;
+const SPELL_LINES_RE = /(?:<br\s*\/?>(?:\s|&nbsp;)*){3,}/gi, SPELL_LINES_LEAD = /^(?:<br\s*\/?>|\s|&nbsp;)+/i, SPELL_LINES_TAIL = /(?:<br\s*\/?>|\s|&nbsp;)+$/i;
+function spellFixLines(html){ return html.replace(SPELL_LINES_RE, '<br><br>').replace(SPELL_LINES_LEAD, '').replace(SPELL_LINES_TAIL, ''); }
+function spellLinesInfo(html){
+  let n = 0, pre = '';
+  const strip = function(h){ return h.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim(); };
+  let m; const re = new RegExp(SPELL_LINES_RE.source, 'gi');
+  while((m = re.exec(html))){ n++; if(!pre){ const lines = html.slice(0, m.index).split(/<br\s*\/?>/i).map(strip).filter(Boolean); pre = lines.length ? lines[lines.length - 1] : ''; } }
+  const lead = SPELL_LINES_LEAD.exec(html); if(lead && html.slice(lead[0].length).trim()){ n++; if(!pre) pre = '(début des paroles)'; }
+  const tail = SPELL_LINES_TAIL.exec(html); if(tail && html.slice(0, tail.index).trim() && tail[0].replace(/<br\s*\/?>/gi,'|').split('|').length > 1){ n++; if(!pre) pre = '(fin des paroles)'; }
+  return {n:n, pre:pre};
+}
+function spellAddItem(acc, key, init, w, ctxObj, title){
+  let e = acc.get(key); if(!e){ e = Object.assign({low:key, n:0, songs:new Set(), ok:null, ctx:null}, init); acc.set(key, e); }
+  e.n++; if(title) e.songs.add(title); if(!e.ctx && ctxObj) e.ctx = ctxObj; return e;
+}
+function spellCtx(F, pos, w){
+  let st = F.flat.lastIndexOf('\n', pos - 1) + 1; let en = F.flat.indexOf('\n', pos); if(en < 0) en = F.flat.length;
+  let line = F.flat.slice(st, en), rel = pos - st;
+  if(line.length > 120){ const s0 = Math.max(0, rel - 50); line = (s0 ? '… ' : '') + line.slice(s0, rel + w.length + 50) + '…'; rel = rel - s0 + (s0 ? 2 : 0); }
+  return {pre: line.slice(0, rel), word: w, post: line.slice(rel + w.length)};
+}
+function spellScanRoot(root, fl, acc, title){
+  const F = spellFlat(root);
   spellEachText(root, function(nd){
-    const t = nd.data.replace(/[A-Za-z]+/g, function(w){
-      if(!chosen.has(w.toLowerCase())) return w; const f = spellFixCtx(w, fl); if(f){ n++; return f; } return w;
+    const base = F.offs.get(nd); if(base == null) return;
+    nd.data.replace(/[A-Za-z]+/g, function(w, idx){
+      const f = spellFixCtx(w, fl); if(!f) return w;
+      const k = w.toLowerCase();
+      spellAddItem(acc, k, {from:w, to:f, lang:(fl.fr && spMap().get(k)) ? 'fr' : 'en'}, w, spellCtx(F, base + idx, w), title);
+      return w;
     });
+    SPELL_RULES.forEach(function(rule){
+      spellRuleRun(rule, nd, root, fl, function(off, m){
+        spellAddItem(acc, 'rule:' + rule.id, {rule:true, from:rule.label, to:rule.to}, m, spellCtx(F, base + off, m.replace(/[ \u00A0]/g, '␣')), title);
+      }, nd.data);
+    });
+  });
+  const li = spellLinesInfo(root.innerHTML);
+  for(let i = 0; i < li.n; i++) spellAddItem(acc, 'rule:lines', {rule:true, from:SPELL_LINES.label, to:SPELL_LINES.to}, '', i ? null : {pre:li.pre + ' ', word:'↵ ↵ ↵', post:''}, title);
+}
+function spellApplyRoot(root, fl, chosen){
+  const cnt = {n:0}; const hit = function(){ cnt.n++; };
+  spellEachText(root, function(nd){
+    let t = nd.data.replace(/[A-Za-z]+/g, function(w){
+      if(!chosen.has(w.toLowerCase())) return w; const f = spellFixCtx(w, fl); if(f){ cnt.n++; return f; } return w;
+    });
+    SPELL_RULES.forEach(function(rule){ if(chosen.has('rule:' + rule.id)) t = spellRuleRun(rule, nd, root, fl, hit, t); });
     if(t !== nd.data) nd.data = t;
   });
-  return n;
+  if(chosen.has('rule:lines')){ const h = root.innerHTML, f = spellFixLines(h); if(f !== h){ root.innerHTML = f; cnt.n++; } }
+  return cnt.n;
 }
 let spellRev = null;
 function spellReviewOpen(scope){
@@ -9017,20 +9126,50 @@ function spellReviewOpen(scope){
       targets.push({song:c, fl:fl});
     });
   }
-  const items = Array.from(acc.values()).sort(function(a,b){ return b.n - a.n; });
-  if(!items.length){ alert('✅ Aucune faute trouvée' + (scope === 'all' ? ' dans tes chansons.' : ' dans ces paroles.')); return; }
+  const items = Array.from(acc.values()).sort(function(a,b){ return (a.rule ? 1 : 0) - (b.rule ? 1 : 0) || b.n - a.n; });
+  if(!items.length){ alert('✅ Aucune faute (mots, ponctuation, espaces, retours à la ligne) trouvée' + (scope === 'all' ? ' dans tes chansons.' : ' dans ces paroles.')); return; }
   spellRev = {items:items, targets:targets, scope:scope, off:new Set()};
-  spellReviewRender(); $id('spell-modal').classList.add('active');
+  spellReviewRender(); $id('spell-modal').classList.add('active'); spellVerify(spellRev);
 }
 function spellReviewRender(){
   const r = spellRev; if(!r) return;
   $id('spell-rev-list').innerHTML = r.items.map(function(it, i){
     const sg = it.songs.size ? ' · ' + (it.songs.size > 1 ? it.songs.size + ' chansons' : esc(Array.from(it.songs)[0])) : '';
-    return '<label class="spell-row"><input type="checkbox" ' + (r.off.has(it.low) ? '' : 'checked') + ' onchange="spellToggleItem(' + i + ',this.checked)"><span class="spell-w"><s>' + esc(it.from) + '</s> → <b>' + esc(it.to) + '</b></span><small>' + it.n + '×' + sg + '</small><button type="button" class="btn btn-secondary btn-sm" onclick="spellNeverItem(' + i + ');event.preventDefault();">🚫</button></label>';
+    const cx = it.ctx ? '<div class="spell-ctx">' + esc(it.ctx.pre) + (it.ctx.word ? '<mark>' + esc(it.ctx.word) + '</mark>' : '') + esc(it.ctx.post) + '</div>' : '';
+    let head, st, tail = '';
+    if(it.rule){
+      head = '<b>' + (it.low === 'rule:lines' ? '↵ ' : '␣ ') + esc(it.from) + '</b> → ' + esc(it.to);
+      st = '<span class="sp-na">Règle de ponctuation / mise en page</span>';
+    } else {
+      head = '<s>' + esc(it.from) + '</s> → <b>' + esc(it.to) + '</b>';
+      st = it.ok === true ? '<span class="sp-ok">✔ Wiktionnaire</span>' : it.ok === false ? '<span class="sp-no">⚠ introuvable dans le dictionnaire</span>' : it.ok === 'off' ? '<span class="sp-na">⚠ non vérifié (pas d\u2019internet)</span>' : '<span class="sp-na">⏳ vérification…</span>';
+      st += ' <a href="https://' + it.lang + '.wiktionary.org/wiki/' + encodeURIComponent(it.to.toLowerCase()) + '" target="_blank">voir</a>';
+      tail = '<button type="button" class="btn btn-secondary btn-sm" onclick="spellNeverItem(' + i + ')">🚫</button>';
+    }
+    return '<div class="spell-row"><input type="checkbox" ' + (r.off.has(it.low) ? '' : 'checked') + ' onchange="spellToggleItem(' + i + ',this.checked)"><div class="spell-main"><div class="spell-w">' + head + ' <small>' + it.n + '×' + sg + '</small></div>' + cx + '<div class="spell-st">' + st + '</div></div>' + tail + '</div>';
   }).join('');
   const n = r.items.filter(function(it){ return !r.off.has(it.low); }).length;
-  $id('spell-rev-go').textContent = '✅ Corriger la sélection (' + n + ' mot' + (n > 1 ? 's' : '') + ')';
+  $id('spell-rev-go').textContent = '✅ Corriger la sélection (' + n + ' point' + (n > 1 ? 's' : '') + ')';
   $id('spell-rev-go').disabled = !n;
+}
+/* vérification dans le dictionnaire libre Wiktionnaire (Wikimédia) */
+async function spellVerify(r){
+  for(const lang of ['fr','en']){
+    const its = r.items.filter(function(it){ return !it.rule && it.lang === lang; });
+    for(let i = 0; i < its.length; i += 40){
+      if(spellRev !== r) return;
+      const chunk = its.slice(i, i + 40);
+      const titles = chunk.map(function(it){ return it.to.toLowerCase(); });
+      try{
+        const js = await netJson('https://' + lang + '.wiktionary.org/w/api.php?action=query&format=json&origin=*&titles=' + encodeURIComponent(titles.join('|')));
+        const miss = new Set(), norm = {};
+        ((js.query || {}).normalized || []).forEach(function(x){ norm[x.from.toLowerCase()] = x.to.toLowerCase(); });
+        Object.values((js.query || {}).pages || {}).forEach(function(p){ if('missing' in p) miss.add(p.title.toLowerCase()); });
+        chunk.forEach(function(it){ const t = it.to.toLowerCase(); it.ok = !(miss.has(t) || miss.has(norm[t] || '')); if(it.ok === false) r.off.add(it.low); });
+      }catch(e){ chunk.forEach(function(it){ it.ok = 'off'; }); }
+    }
+  }
+  if(spellRev === r) spellReviewRender();
 }
 function spellToggleItem(i, on){ const it = spellRev.items[i]; if(on) spellRev.off.delete(it.low); else spellRev.off.add(it.low); spellReviewRender(); }
 function spellToggleAll(on){ spellRev.items.forEach(function(it){ if(on) spellRev.off.delete(it.low); else spellRev.off.add(it.low); }); spellReviewRender(); }
@@ -9224,6 +9363,58 @@ if(!INSTRUMENTS.some(function(i){ return i.id === 'piano'; })) INSTRUMENTS.push(
 (function(){
   const old = chordDiagramSVG;
   chordDiagramSVG = function(instrument, info){ return instrument.id === 'piano' ? pianoSVG(info) : old(instrument, info); };
+})();
+
+
+/* ---- Karaoké et tuto (YouTube) : accès direct, titre de la chanson affiché ---- */
+let ktMode = 'karaoke', ktSongId = '', ktInstr = '';
+const KT_INSTR = [['','Tous'],['ukulélé','🪕 Ukulélé'],['guitare','🎸 Guitare'],['piano','🎹 Piano'],['basse','🎸 Basse']];
+function ktSong(){ return songById(ktSongId); }
+function ktQuery(){
+  const c = ktSong(); if(!c) return '';
+  return c.title + ' ' + (c.artist || '') + (ktMode === 'karaoke' ? ' karaoké' : ' tuto ' + (ktInstr || 'comment jouer'));
+}
+function ktUrlOf(c){ return ktMode === 'karaoke' ? (c.karaokeUrl || '') : (c.tutoUrl || ''); }
+function openKT(mode, id){
+  ktMode = mode; ktSongId = id || currentSongId; const c = ktSong(); if(!c) return;
+  $id('kt-head').textContent = mode === 'karaoke' ? '🎤 Karaoké' : '🎓 Apprendre avec un tuto';
+  $id('kt-song').innerHTML = '<div class="kt-title">' + esc(c.title) + '</div>' + (c.artist ? '<div class="kt-artist">' + esc(c.artist) + '</div>' : '');
+  const ib = $id('kt-instr');
+  if(mode === 'tuto'){ ib.style.display = 'flex'; ib.innerHTML = KT_INSTR.map(function(x){ return '<button type="button" class="' + (x[0] === ktInstr ? 'on' : '') + '" onclick="ktPickInstr(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join(''); }
+  else ib.style.display = 'none';
+  $id('kt-url').value = ktUrlOf(c);
+  ktRenderPlayer(); $id('kt-modal').classList.add('active');
+}
+function ktPickInstr(v){ ktInstr = v; openKT('tuto', ktSongId); }
+function ktRenderPlayer(){
+  const url = ($id('kt-url').value || '').trim(), id = audYtId(url), box = $id('kt-player');
+  box.innerHTML = id ? '<div class="kt-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>'
+    : '<div class="hint">' + (url ? 'Lien non reconnu pour la lecture intégrée : utilise « Ouvrir dans YouTube ».' : 'Aucun lien enregistré. Touche « Chercher sur YouTube », choisis la vidéo, copie son lien, colle-le ici puis enregistre : la prochaine fois elle se lance directement.') + '</div>';
+}
+function ktSave(){
+  const c = ktSong(); if(!c) return; const v = ($id('kt-url').value || '').trim();
+  if(ktMode === 'karaoke') c.karaokeUrl = v; else c.tutoUrl = v;
+  c.modifiedAt = Date.now(); saveData(); ktRenderPlayer(); ktBtnUpdate(c);
+}
+function ktSearch(){ openExternalUrl('https://www.youtube.com/results?search_query=' + encodeURIComponent(ktQuery())); }
+function ktSearchFromEditor(mode){
+  const t = ($id('input-title').value || '').trim(), a = ($id('input-artist').value || '').trim();
+  if(!t){ alert('Écris d\u2019abord le titre de la chanson.'); return; }
+  openExternalUrl('https://www.youtube.com/results?search_query=' + encodeURIComponent(t + ' ' + a + (mode === 'karaoke' ? ' karaoké' : ' tuto comment jouer')));
+}
+function ktOpenExt(){
+  const u = normalizeYoutubeUrl(($id('kt-url').value || '').trim());
+  if(u) openExternalUrl(u); else ktSearch();
+}
+function ktClose(){ $id('kt-player').innerHTML = ''; $id('kt-modal').classList.remove('active'); }
+function ktBtnUpdate(c){
+  const k = $id('ly-karaoke-btn'), t = $id('ly-tuto-btn');
+  if(k) k.textContent = '🎤 Karaoké' + (c && c.karaokeUrl ? ' ✓' : '');
+  if(t) t.textContent = '🎓 Tuto' + (c && c.tutoUrl ? ' ✓' : '');
+}
+(function(){
+  const o = renderSongLyricsScreen; renderSongLyricsScreen = function(c){ o.apply(this, arguments); try{ ktBtnUpdate(c); }catch(e){} };
+  const oa = openAddSong; openAddSong = function(ex){ oa.apply(this, arguments); try{ $id('input-karaoke').value = (ex && ex.karaokeUrl) || ''; $id('input-tuto').value = (ex && ex.tutoUrl) || ''; }catch(e){} };
 })();
 
 /* ---- 2 secondes d'introduction en plein écran ---- */
